@@ -16,6 +16,7 @@ import {
 import { useWorkspace } from '../context/WorkspaceContext';
 import { NumericInput } from '../components/NumericInput';
 import { formatRp, todayISO } from '../lib/format';
+import { apiRequest } from '../lib/api';
 import { Division, Material, MaterialCategory, PaymentMethod } from '../types';
 
 interface StockReceiptScanModalProps {
@@ -144,17 +145,7 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
           category: m.category,
         }));
 
-        const res = await fetch('/api/scan-stock-receipt', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            imageBase64: prepared.base64,
-            mimeType: prepared.mimeType,
-            existingMaterials: existingHints,
-          }),
-        });
-
-        const payload = (await res.json()) as {
+        const payload = await apiRequest<{
           error?: string;
           sourceType?: 'nota_supplier' | 'pembelian_online';
           supplier?: string;
@@ -170,11 +161,14 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
             matchedMaterialId: string;
             notes: string;
           }>;
-        };
-
-        if (!res.ok) {
-          throw new Error(payload.error || 'Gagal membaca nota/screenshot.');
-        }
+        }>('/api/scan-stock-receipt', {
+          method: 'POST',
+          body: JSON.stringify({
+            imageBase64: prepared.base64,
+            mimeType: prepared.mimeType,
+            existingMaterials: existingHints,
+          }),
+        });
 
         const extracted = payload.items || [];
         setSourceType(

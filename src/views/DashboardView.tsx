@@ -39,7 +39,6 @@ import {
   isDateInTimeframe,
   summarizeHppRecords,
 } from '../lib/format';
-import { seedSampleBusinessData } from '../lib/seed';
 import { NavTab, Order, TimeframeKey } from '../types';
 
 interface DashboardViewProps {
@@ -69,6 +68,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     hppRecords,
     loadingData,
     notify,
+    seedDemoData,
   } = useWorkspace();
   const [seeding, setSeeding] = useState(false);
   const [copiedOrderId, setCopiedOrderId] = useState<string | null>(null);
@@ -218,7 +218,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     if (!user || seeding) return;
     setSeeding(true);
     try {
-      await seedSampleBusinessData(user.uid);
+      await seedDemoData();
       notify('Data contoh percetakan & sablon berhasil dimuat.');
     } catch {
       notify('Gagal memuat data contoh.', 'error');

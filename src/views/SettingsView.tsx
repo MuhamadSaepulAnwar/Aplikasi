@@ -1,9 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Upload, Trash2, Save, LogOut, Database } from 'lucide-react';
+import { Upload, Trash2, Save, LogOut, Database, AlertTriangle } from 'lucide-react';
 import { useWorkspace } from '../context/WorkspaceContext';
 import { compressLogoImage } from '../lib/format';
 import { logoutUser } from '../lib/firebase';
-import { seedSampleBusinessData } from '../lib/seed';
 import { ShopLogo } from '../components/ShopLogo';
 
 const ACCENT_PRESETS = [
@@ -16,7 +15,21 @@ const ACCENT_PRESETS = [
 ];
 
 export const SettingsView: React.FC = () => {
-  const { user, shopProfile, orders, transactions, saveShopProfile, notify } = useWorkspace();
+  const {
+    user,
+    shopProfile,
+    products,
+    orders,
+    transactions,
+    materials,
+    employees,
+    payrollLogs,
+    hppRecords,
+    saveShopProfile,
+    seedDemoData,
+    resetWorkspaceData,
+    notify,
+  } = useWorkspace();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [shopName, setShopName] = useState(shopProfile.shopName);
@@ -31,6 +44,8 @@ export const SettingsView: React.FC = () => {
   const [invoicePrefix, setInvoicePrefix] = useState(shopProfile.invoicePrefix);
   const [saving, setSaving] = useState(false);
   const [seeding, setSeeding] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [resetting, setResetting] = useState(false);
 
   useEffect(() => {
     setShopName(shopProfile.shopName);
@@ -81,16 +96,36 @@ export const SettingsView: React.FC = () => {
     }
   };
 
+  const hasBusinessData =
+    products.length > 0 ||
+    orders.length > 0 ||
+    transactions.length > 0 ||
+    materials.length > 0 ||
+    employees.length > 0 ||
+    payrollLogs.length > 0 ||
+    hppRecords.length > 0;
+
   const handleSeedDemo = async () => {
     if (!user || seeding) return;
     setSeeding(true);
     try {
-      await seedSampleBusinessData(user.uid);
+      await seedDemoData();
       notify('Data contoh percetakan & sablon berhasil ditambahkan.');
     } catch {
       notify('Gagal memuat data contoh.', 'error');
     } finally {
       setSeeding(false);
+    }
+  };
+
+  const handleConfirmReset = async () => {
+    if (!user || resetting) return;
+    setResetting(true);
+    try {
+      await resetWorkspaceData();
+      setConfirmReset(false);
+    } finally {
+      setResetting(false);
     }
   };
 
@@ -390,6 +425,46 @@ export const SettingsView: React.FC = () => {
                 <Database className="w-4 h-4 text-sky-400" />
                 {seeding ? 'Memuat Data Contoh...' : 'Muat Data Contoh Percetakan & Sablon'}
               </button>
+            )}
+
+            {hasBusinessData && !confirmReset && (
+              <button
+                type="button"
+                onClick={() => setConfirmReset(true)}
+                className="w-full min-h-[42px] px-4 py-2 rounded-xl border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 font-semibold text-xs inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              >
+                <Trash2 className="w-4 h-4" />
+                Hapus Semua Data (Reset Kosong)
+              </button>
+            )}
+
+            {hasBusinessData && confirmReset && (
+              <div className="p-3.5 rounded-xl border border-rose-500/40 bg-rose-500/10 space-y-2.5">
+                <div className="flex items-start gap-2 text-xs text-rose-200 leading-relaxed">
+                  <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                  <span>
+                    Seluruh order, katalog produk, Buku Kas, stok bahan, karyawan, gaji, dan riwayat HPP akan dihapus permanen. Identitas &amp; logo toko tetap aman.
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={resetting}
+                    onClick={() => void handleConfirmReset()}
+                    className="flex-1 min-h-[38px] px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 disabled:opacity-60 text-slate-950 font-bold text-xs cursor-pointer"
+                  >
+                    {resetting ? 'Menghapus...' : 'Ya, Kosongkan Data'}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={resetting}
+                    onClick={() => setConfirmReset(false)}
+                    className="min-h-[38px] px-3 py-1.5 rounded-lg border border-[#232C3D] bg-[#0B0F17] text-xs font-semibold text-[#94A3B8] hover:text-white cursor-pointer"
+                  >
+                    Batal
+                  </button>
+                </div>
+              </div>
             )}
 
             <button

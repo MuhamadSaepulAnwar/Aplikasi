@@ -1,5 +1,3 @@
-import { Timestamp } from 'firebase/firestore';
-
 export type Division = 'percetakan' | 'sablon';
 export type CashDivision = 'percetakan' | 'sablon' | 'umum';
 export type PaymentMethod = 'tunai' | 'transfer' | 'qris';
@@ -32,6 +30,8 @@ export type NavTab =
   | 'reports'
   | 'settings';
 
+export type RecordTimestamp = string | number | Date;
+
 export interface ShopProfile {
   ownerId: string;
   shopName: string;
@@ -44,8 +44,8 @@ export interface ShopProfile {
   logoDataUrl: string;
   accentColor: string;
   invoicePrefix: string;
-  createdAt?: Timestamp;
-  updatedAt?: Timestamp;
+  createdAt?: RecordTimestamp;
+  updatedAt?: RecordTimestamp;
 }
 
 export interface HppComponent {
@@ -64,8 +64,8 @@ export interface Product {
   hppUnit: number;
   hppComponents: HppComponent[];
   notes: string;
-  createdAt?: Timestamp;
-  updatedAt?: Timestamp;
+  createdAt?: RecordTimestamp;
+  updatedAt?: RecordTimestamp;
 }
 
 export interface HppRecord {
@@ -90,8 +90,8 @@ export interface HppRecord {
   hppComponents: HppComponent[];
   syncToCash: boolean;
   notes: string;
-  createdAt?: Timestamp;
-  updatedAt?: Timestamp;
+  createdAt?: RecordTimestamp;
+  updatedAt?: RecordTimestamp;
 }
 
 export type ShirtPola = 'T-SHIRT' | 'RAGLAN' | '3/4' | 'B' | 'C';
@@ -167,8 +167,8 @@ export interface Order {
   paymentMethod: PaymentMethod;
   notes: string;
   shirtSpec?: ShirtProductionSpec;
-  createdAt?: Timestamp;
-  updatedAt?: Timestamp;
+  createdAt?: RecordTimestamp;
+  updatedAt?: RecordTimestamp;
 }
 
 export interface Transaction {
@@ -184,8 +184,8 @@ export interface Transaction {
   date: string; // YYYY-MM-DD
   referenceType: ReferenceType;
   referenceId: string;
-  createdAt?: Timestamp;
-  updatedAt?: Timestamp;
+  createdAt?: RecordTimestamp;
+  updatedAt?: RecordTimestamp;
 }
 
 export interface Material {
@@ -200,8 +200,8 @@ export interface Material {
   lastBuyPrice: number;
   supplier: string;
   notes: string;
-  createdAt?: Timestamp;
-  updatedAt?: Timestamp;
+  createdAt?: RecordTimestamp;
+  updatedAt?: RecordTimestamp;
 }
 
 export interface Employee {
@@ -213,8 +213,8 @@ export interface Employee {
   payScheme: PayScheme;
   defaultRate: number;
   isActive: boolean;
-  createdAt?: Timestamp;
-  updatedAt?: Timestamp;
+  createdAt?: RecordTimestamp;
+  updatedAt?: RecordTimestamp;
 }
 
 export interface PayrollLog {
@@ -235,8 +235,8 @@ export interface PayrollLog {
   status: PayrollStatus;
   paidDate: string; // YYYY-MM-DD or ''
   notes: string;
-  createdAt?: Timestamp;
-  updatedAt?: Timestamp;
+  createdAt?: RecordTimestamp;
+  updatedAt?: RecordTimestamp;
 }
 
 export interface MonthlyProfitRow {

@@ -1,9 +1,38 @@
 import 'dotenv/config';
-import express from 'express';
+import express, { type Response } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
+import { requireAuth, type AuthRequest } from './src/middleware/auth.ts';
+import {
+  HttpNotFoundError,
+  HttpValidationError,
+  adjustMaterialStockRepo,
+  createOrderRepo,
+  deleteEmployeeRepo,
+  deleteHppRecordRepo,
+  deleteMaterialRepo,
+  deleteOrderRepo,
+  deletePayrollLogRepo,
+  deleteProductRepo,
+  deleteTransactionRepo,
+  getWorkspaceData,
+  importMaterialsFromReceiptRepo,
+  markPayrollPaidAndLogCashRepo,
+  recordOrderPaymentRepo,
+  resetWorkspaceRepo,
+  saveEmployeeRepo,
+  saveHppRecordRepo,
+  saveMaterialRepo,
+  savePayrollLogRepo,
+  saveProductRepo,
+  saveTransactionRepo,
+  seedSampleBusinessDataRepo,
+  updateOrderProductionStatusRepo,
+  updateOrderRepo,
+  upsertShopProfile,
+} from './src/db/repository.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -15,6 +44,20 @@ const isProd =
   process.env.NODE_ENV === 'production' ||
   process.env.npm_lifecycle_event === 'start' ||
   (process.env.npm_lifecycle_event !== 'dev' && fs.existsSync(distIndex));
+
+function handleApiError(res: Response, err: unknown, fallbackMessage: string) {
+  if (err instanceof HttpValidationError) {
+    res.status(400).json({ error: err.message });
+    return;
+  }
+  if (err instanceof HttpNotFoundError) {
+    res.status(404).json({ error: err.message });
+    return;
+  }
+  console.error(fallbackMessage, err);
+  const message = err instanceof Error && err.message ? err.message : fallbackMessage;
+  res.status(500).json({ error: message });
+}
 
 function getGeminiClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -59,8 +102,332 @@ async function startServer() {
     res.status(200).json({ status: 'ok' });
   });
 
+  // --- Authenticated Workspace API (Cloud SQL PostgreSQL) ---
+
+  app.get('/api/workspace', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const uid = req.user!.uid;
+      const displayName = typeof req.user?.name === 'string' ? req.user.name : undefined;
+      const workspace = await getWorkspaceData(uid, displayName);
+      res.json(workspace);
+    } catch (err) {
+      handleApiError(res, err, 'Gagal memuat data toko dari server.');
+    }
+  });
+
+  app.put('/api/shop-profile', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const saved = await upsertShopProfile(req.user!.uid, req.body || {});
+      res.json(saved);
+    } catch (err) {
+      handleApiError(res, err, 'Gagal menyimpan identitas toko.');
+    }
+  });
+
+  app.post('/api/products', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const created = await saveProductRepo(req.user!.uid, req.body || {});
+      res.status(201).json(created);
+    } catch (err) {
+      handleApiError(res, err, 'Gagal menambahkan produk.');
+    }
+  });
+
+  app.put('/api/products/:id', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const updated = await saveProductRepo(req.user!.uid, req.body || {}, String(req.params.id));
+      res.json(updated);
+    } catch (err) {
+      handleApiError(res, err, 'Gagal memperbarui produk.');
+    }
+  });
+
+  app.delete('/api/products/:id', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      await deleteProductRepo(req.user!.uid, String(req.params.id));
+      res.json({ ok: true });
+    } catch (err) {
+      handleApiError(res, err, 'Gagal menghapus produk.');
+    }
+  });
+
+  app.post('/api/orders', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const { data, autoLogCash, hppOptions } = req.body || {};
+      if (!data || typeof data !== 'object') {
+        throw new HttpValidationError('Payload order tidak valid.');
+      }
+      const result = await createOrderRepo(
+        req.user!.uid,
+        data,
+        Boolean(autoLogCash),
+        hppOptions
+      );
+      res.status(201).json(result);
+    } catch (err) {
+      handleApiError(res, err, 'Gagal membuat order baru.');
+    }
+  });
+
+  app.put('/api/orders/:id', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const { data, hppOptions } = req.body || {};
+      if (!data || typeof data !== 'object') {
+        throw new HttpValidationError('Payload perubahan order tidak valid.');
+      }
+      const updated = await updateOrderRepo(
+        req.user!.uid,
+        String(req.params.id),
+        data,
+        hppOptions
+      );
+      res.json(updated);
+    } catch (err) {
+      handleApiError(res, err, 'Gagal menyimpan perubahan order.');
+    }
+  });
+
+  app.post('/api/orders/:id/payment', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const { addedPayment, method, paymentDate, autoLogCash } = req.body || {};
+      const result = await recordOrderPaymentRepo(
+        req.user!.uid,
+        String(req.params.id),
+        Number(addedPayment) || 0,
+        method,
+        paymentDate,
+        Boolean(autoLogCash)
+      );
+      res.json(result);
+    } catch (err) {
+      handleApiError(res, err, 'Gagal mencatat pembayaran order.');
+    }
+  });
+
+  app.patch('/api/orders/:id/production-status', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const { status } = req.body || {};
+      const updated = await updateOrderProductionStatusRepo(
+        req.user!.uid,
+        String(req.params.id),
+        status
+      );
+      res.json(updated);
+    } catch (err) {
+      handleApiError(res, err, 'Gagal memperbarui status produksi.');
+    }
+  });
+
+  app.delete('/api/orders/:id', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      await deleteOrderRepo(req.user!.uid, String(req.params.id));
+      res.json({ ok: true });
+    } catch (err) {
+      handleApiError(res, err, 'Gagal menghapus order.');
+    }
+  });
+
+  app.post('/api/hpp-records', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const id = await saveHppRecordRepo(req.user!.uid, req.body || {});
+      res.status(201).json({ id });
+    } catch (err) {
+      handleApiError(res, err, 'Gagal menyimpan catatan HPP.');
+    }
+  });
+
+  app.put('/api/hpp-records/:id', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const id = await saveHppRecordRepo(req.user!.uid, req.body || {}, String(req.params.id));
+      res.json({ id });
+    } catch (err) {
+      handleApiError(res, err, 'Gagal memperbarui catatan HPP.');
+    }
+  });
+
+  app.delete('/api/hpp-records/:id', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      await deleteHppRecordRepo(req.user!.uid, String(req.params.id));
+      res.json({ ok: true });
+    } catch (err) {
+      handleApiError(res, err, 'Gagal menghapus catatan HPP.');
+    }
+  });
+
+  app.post('/api/transactions', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const created = await saveTransactionRepo(req.user!.uid, req.body || {});
+      res.status(201).json(created);
+    } catch (err) {
+      handleApiError(res, err, 'Gagal mencatat transaksi kas.');
+    }
+  });
+
+  app.put('/api/transactions/:id', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const updated = await saveTransactionRepo(req.user!.uid, req.body || {}, String(req.params.id));
+      res.json(updated);
+    } catch (err) {
+      handleApiError(res, err, 'Gagal memperbarui transaksi kas.');
+    }
+  });
+
+  app.delete('/api/transactions/:id', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      await deleteTransactionRepo(req.user!.uid, String(req.params.id));
+      res.json({ ok: true });
+    } catch (err) {
+      handleApiError(res, err, 'Gagal menghapus transaksi kas.');
+    }
+  });
+
+  app.post('/api/materials', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const created = await saveMaterialRepo(req.user!.uid, req.body || {});
+      res.status(201).json(created);
+    } catch (err) {
+      handleApiError(res, err, 'Gagal menambahkan bahan baku.');
+    }
+  });
+
+  app.put('/api/materials/:id', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const updated = await saveMaterialRepo(req.user!.uid, req.body || {}, String(req.params.id));
+      res.json(updated);
+    } catch (err) {
+      handleApiError(res, err, 'Gagal memperbarui data bahan baku.');
+    }
+  });
+
+  app.post('/api/materials/:id/adjust-stock', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const { delta, unitBuyPrice, logExpense, paymentMethod, date } = req.body || {};
+      const result = await adjustMaterialStockRepo(
+        req.user!.uid,
+        String(req.params.id),
+        Number(delta) || 0,
+        Number(unitBuyPrice) || 0,
+        Boolean(logExpense),
+        paymentMethod,
+        date
+      );
+      res.json(result);
+    } catch (err) {
+      handleApiError(res, err, 'Gagal memperbarui stok bahan.');
+    }
+  });
+
+  app.post('/api/materials/import-receipt', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const result = await importMaterialsFromReceiptRepo(req.user!.uid, req.body || {});
+      res.json(result);
+    } catch (err) {
+      handleApiError(res, err, 'Gagal mengimpor stok dari nota.');
+    }
+  });
+
+  app.delete('/api/materials/:id', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      await deleteMaterialRepo(req.user!.uid, String(req.params.id));
+      res.json({ ok: true });
+    } catch (err) {
+      handleApiError(res, err, 'Gagal menghapus bahan baku.');
+    }
+  });
+
+  app.post('/api/employees', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const created = await saveEmployeeRepo(req.user!.uid, req.body || {});
+      res.status(201).json(created);
+    } catch (err) {
+      handleApiError(res, err, 'Gagal menambahkan karyawan.');
+    }
+  });
+
+  app.put('/api/employees/:id', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const updated = await saveEmployeeRepo(req.user!.uid, req.body || {}, String(req.params.id));
+      res.json(updated);
+    } catch (err) {
+      handleApiError(res, err, 'Gagal memperbarui data karyawan.');
+    }
+  });
+
+  app.delete('/api/employees/:id', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      await deleteEmployeeRepo(req.user!.uid, String(req.params.id));
+      res.json({ ok: true });
+    } catch (err) {
+      handleApiError(res, err, 'Gagal menghapus data karyawan.');
+    }
+  });
+
+  app.post('/api/payroll-logs', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const created = await savePayrollLogRepo(req.user!.uid, req.body || {});
+      res.status(201).json(created);
+    } catch (err) {
+      handleApiError(res, err, 'Gagal mencatat upah kerja.');
+    }
+  });
+
+  app.put('/api/payroll-logs/:id', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const updated = await savePayrollLogRepo(req.user!.uid, req.body || {}, String(req.params.id));
+      res.json(updated);
+    } catch (err) {
+      handleApiError(res, err, 'Gagal memperbarui catatan kerja.');
+    }
+  });
+
+  app.delete('/api/payroll-logs/:id', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      await deletePayrollLogRepo(req.user!.uid, String(req.params.id));
+      res.json({ ok: true });
+    } catch (err) {
+      handleApiError(res, err, 'Gagal menghapus catatan kerja.');
+    }
+  });
+
+  app.post('/api/payroll-logs/pay', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const { logIds, employeeName, paymentMethod, paidDate, logToCash, kasbonDeduction } =
+        req.body || {};
+      const result = await markPayrollPaidAndLogCashRepo(
+        req.user!.uid,
+        Array.isArray(logIds) ? logIds : [],
+        String(employeeName || ''),
+        paymentMethod,
+        paidDate,
+        Boolean(logToCash),
+        Number(kasbonDeduction) || 0
+      );
+      res.json(result);
+    } catch (err) {
+      handleApiError(res, err, 'Gagal memproses pembayaran gaji.');
+    }
+  });
+
+  app.post('/api/seed', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      await seedSampleBusinessDataRepo(req.user!.uid);
+      res.json({ ok: true });
+    } catch (err) {
+      handleApiError(res, err, 'Gagal memuat data contoh.');
+    }
+  });
+
+  app.post('/api/workspace/reset', requireAuth, async (req: AuthRequest, res) => {
+    try {
+      await resetWorkspaceRepo(req.user!.uid);
+      res.json({ ok: true });
+    } catch (err) {
+      handleApiError(res, err, 'Gagal mengosongkan data workspace.');
+    }
+  });
+
   // API: Scan supplier receipt photo or online order screenshot -> structured raw materials list
-  app.post('/api/scan-stock-receipt', async (req, res) => {
+  app.post('/api/scan-stock-receipt', requireAuth, async (req: AuthRequest, res) => {
     try {
       const { imageBase64, mimeType, existingMaterials } = req.body as {
         imageBase64?: string;
