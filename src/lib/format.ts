@@ -324,8 +324,20 @@ export function compressLogoImage(file: File, maxDim = 220): Promise<string> {
   });
 }
 
+const utf8Encoder = typeof TextEncoder !== 'undefined' ? new TextEncoder() : null;
+
 export function sanitizeString(val: string, maxLen: number): string {
-  return (val || '').trim().slice(0, maxLen);
+  let out = (val || '').trim();
+  if (maxLen <= 0 || out.length === 0) return '';
+  if (out.length > maxLen) {
+    out = out.slice(0, maxLen);
+  }
+  if (utf8Encoder && utf8Encoder.encode(out).length > maxLen) {
+    while (out.length > 0 && utf8Encoder.encode(out).length > maxLen) {
+      out = out.slice(0, -1);
+    }
+  }
+  return out;
 }
 
 /**

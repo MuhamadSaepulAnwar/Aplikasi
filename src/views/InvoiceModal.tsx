@@ -106,10 +106,12 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ order, shop, onClose
 
   const handleCopyWhatsApp = async () => {
     const itemLines = order.items
-      .map(
-        (it, idx) =>
-          `${idx + 1}. ${it.name} (${it.qty} ${it.unit} x ${formatRp(it.price)}) = ${formatRp(it.subtotal)}`
-      )
+      .map((it, idx) => {
+        const cleanName = (it.name || '').replace(/\r?\n+/g, ' / ').trim();
+        const noteText = (it.notes || '').trim();
+        const mainLine = `${idx + 1}. ${cleanName} (${it.qty} ${it.unit} x ${formatRp(it.price)}) = ${formatRp(it.subtotal)}`;
+        return noteText ? `${mainLine}\n   Ket: ${noteText.replace(/\r?\n+/g, '; ')}` : mainLine;
+      })
       .join('\n');
 
     const text = [
@@ -460,6 +462,10 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ order, shop, onClose
                   <tbody>
                     {order.items.map((item, idx) => {
                       const lines = (item.name || '').split('\n');
+                      const noteLines = (item.notes || '')
+                        .split(/\r?\n/)
+                        .map((l) => l.trim())
+                        .filter(Boolean);
                       return (
                         <tr key={`${item.name}-${idx}`} className="bg-white">
                           <td className="py-3.5 px-3 text-center font-bold text-black border border-slate-700 align-middle">
@@ -477,6 +483,13 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ order, shop, onClose
                                 {subLine}
                               </div>
                             ))}
+                            {noteLines.length > 0 && (
+                              <div className="mt-1 space-y-0.5 text-[11px] font-medium text-slate-600 leading-snug">
+                                {noteLines.map((nLine, nIdx) => (
+                                  <div key={nIdx}>{nLine}</div>
+                                ))}
+                              </div>
+                            )}
                           </td>
                           <td className="py-3.5 px-3 text-right font-bold text-black border border-slate-700 align-middle tabular-nums whitespace-nowrap">
                             <div>{item.qty}</div>
@@ -647,7 +660,12 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ order, shop, onClose
               <div className="space-y-2 pb-2 border-b border-dashed border-slate-400">
                 {order.items.map((item, idx) => (
                   <div key={`${item.name}-${idx}`}>
-                    <div className="font-semibold">{item.name}</div>
+                    <div className="font-semibold whitespace-pre-line">{item.name}</div>
+                    {item.notes?.trim() && (
+                      <div className="text-[10px] text-slate-600 whitespace-pre-line leading-tight mt-0.5 mb-0.5">
+                        {item.notes.trim()}
+                      </div>
+                    )}
                     <div className="flex justify-between tabular-nums">
                       <span>
                         {item.qty} {item.unit} x {formatRp(item.price)}

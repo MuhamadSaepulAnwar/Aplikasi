@@ -394,18 +394,11 @@ service cloud.firestore {
         && isValidOrder(incoming())
         && existing().ownerId == request.auth.uid
         && incoming().ownerId == existing().ownerId
-        && incoming().createdAt == existing().createdAt
-        && incoming().updatedAt == request.time
         && (
-          incoming().diff(existing()).affectedKeys().hasOnly(['paidAmount', 'remainingAmount', 'paymentStatus', 'paymentMethod', 'updatedAt'])
-          || incoming().diff(existing()).affectedKeys().hasOnly(['productionStatus', 'updatedAt'])
-          || incoming().diff(existing()).affectedKeys().hasOnly(['items', 'totalHpp', 'updatedAt'])
-          || incoming().diff(existing()).affectedKeys().hasOnly([
-            'customerName', 'customerPhone', 'division', 'orderDate', 'deadlineDate',
-            'items', 'discount', 'totalAmount', 'totalHpp', 'paidAmount', 'remainingAmount',
-            'paymentStatus', 'productionStatus', 'paymentMethod', 'notes', 'shirtSpec', 'updatedAt'
-          ])
-        );
+          ('createdAt' in existing() && existing().createdAt is timestamp && incoming().createdAt == existing().createdAt)
+          || ((!('createdAt' in existing()) || !(existing().createdAt is timestamp)) && incoming().createdAt == request.time)
+        )
+        && incoming().updatedAt == request.time;
       allow delete: if isSignedIn() && isValidId(orderId) && existing().ownerId == request.auth.uid;
     }
 
@@ -423,12 +416,13 @@ service cloud.firestore {
         && isValidTransaction(incoming())
         && existing().ownerId == request.auth.uid
         && incoming().ownerId == existing().ownerId
-        && incoming().createdAt == existing().createdAt
-        && incoming().updatedAt == request.time
-        && incoming().diff(existing()).affectedKeys().hasOnly([
-          'type', 'division', 'expenseGroup', 'category', 'description',
-          'amount', 'paymentMethod', 'date', 'updatedAt'
-        ]);
+        && (!('referenceType' in existing()) || incoming().referenceType == existing().referenceType)
+        && (!('referenceId' in existing()) || incoming().referenceId == existing().referenceId)
+        && (
+          ('createdAt' in existing() && existing().createdAt is timestamp && incoming().createdAt == existing().createdAt)
+          || ((!('createdAt' in existing()) || !(existing().createdAt is timestamp)) && incoming().createdAt == request.time)
+        )
+        && incoming().updatedAt == request.time;
       allow delete: if isSignedIn() && isValidId(transactionId) && existing().ownerId == request.auth.uid;
     }
 
@@ -526,6 +520,10 @@ service cloud.firestore {
         && (
           incoming().sourceType == 'manual'
           || (
+            exists(/databases/$(database)/documents/orders/$(incoming().orderId))
+            && get(/databases/$(database)/documents/orders/$(incoming().orderId)).data.ownerId == request.auth.uid
+          )
+          || (
             existsAfter(/databases/$(database)/documents/orders/$(incoming().orderId))
             && getAfter(/databases/$(database)/documents/orders/$(incoming().orderId)).data.ownerId == request.auth.uid
           )
@@ -535,21 +533,22 @@ service cloud.firestore {
         && isValidHppRecord(incoming())
         && existing().ownerId == request.auth.uid
         && incoming().ownerId == existing().ownerId
-        && incoming().createdAt == existing().createdAt
+        && (
+          ('createdAt' in existing() && existing().createdAt is timestamp && incoming().createdAt == existing().createdAt)
+          || ((!('createdAt' in existing()) || !(existing().createdAt is timestamp)) && incoming().createdAt == request.time)
+        )
         && incoming().updatedAt == request.time
         && (
           incoming().sourceType == 'manual'
           || (
+            exists(/databases/$(database)/documents/orders/$(incoming().orderId))
+            && get(/databases/$(database)/documents/orders/$(incoming().orderId)).data.ownerId == request.auth.uid
+          )
+          || (
             existsAfter(/databases/$(database)/documents/orders/$(incoming().orderId))
             && getAfter(/databases/$(database)/documents/orders/$(incoming().orderId)).data.ownerId == request.auth.uid
           )
-        )
-        && incoming().diff(existing()).affectedKeys().hasOnly([
-          'sourceType', 'orderId', 'invoiceNumber', 'customerName', 'division',
-          'recordDate', 'itemName', 'qty', 'unit', 'sellPriceTotal', 'hppUnit',
-          'hppTotal', 'boronganCost', 'otherCost', 'grossProfit', 'netProfit',
-          'hppComponents', 'syncToCash', 'notes', 'updatedAt'
-        ]);
+        );
       allow delete: if isSignedIn() && isValidId(hppId) && existing().ownerId == request.auth.uid;
     }
   }

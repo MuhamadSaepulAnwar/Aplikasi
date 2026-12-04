@@ -22,6 +22,6 @@
 7. **Timestamp Forgery**: Creating a `transaction` with a client-forged `createdAt` in the past instead of `serverTimestamp()` -> MUST return `PERMISSION_DENIED`.
 8. **Immutable Field Tampering**: Updating `ownerId` or `createdAt` on an existing `order` -> MUST return `PERMISSION_DENIED`.
 9. **Terminal State Bypass (Payroll)**: Editing `netAmount` or `rate` on a `payrollLog` whose existing `status == 'dibayar'` -> MUST return `PERMISSION_DENIED`.
-10. **Terminal State Bypass (Order)**: Modifying `totalAmount` on an `order` whose existing `paymentStatus == 'lunas'` and `productionStatus == 'diambil'` -> MUST return `PERMISSION_DENIED`.
+10. **Cross-Tenant & Allowlist Bypass (Order)**: Modifying a `lunas` `order` belonging to another `ownerId` or injecting an undeclared field like `approvedBy` -> MUST return `PERMISSION_DENIED`.
 11. **Value Poisoning / Type Mismatch**: Updating `sellPrice` on a `product` to a negative number `-5000` or string `"free"` -> MUST return `PERMISSION_DENIED` via `isValidProduct(incoming())`.
 12. **Denial of Wallet Payload Oversize**: Submitting a 200KB `notes` string or 50-item `items` array in `orders` -> MUST return `PERMISSION_DENIED` via `.size()` caps.

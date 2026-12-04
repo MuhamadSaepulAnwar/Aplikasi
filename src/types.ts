@@ -139,6 +139,7 @@ export interface ShirtProductionSpec {
 export interface OrderItem {
   productId: string;
   name: string;
+  notes?: string;
   qty: number;
   unit: string;
   price: number;

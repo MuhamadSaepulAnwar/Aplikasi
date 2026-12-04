@@ -10,6 +10,7 @@ import {
   UserPlus,
 } from 'lucide-react';
 import { useWorkspace } from '../context/WorkspaceContext';
+import { NumericInput } from '../components/NumericInput';
 import {
   formatDateID,
   formatMonthKeyLabel,
@@ -735,12 +736,12 @@ export const PayrollView: React.FC = () => {
                   <label className="block text-xs font-medium text-[#94A3B8] mb-1">
                     Tarif Standar (Rp)
                   </label>
-                  <input
-                    type="number"
+                  <NumericInput
                     min={0}
                     value={empRate}
-                    onChange={(e) => setEmpRate(Math.max(0, Number(e.target.value) || 0))}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC]"
+                    placeholder="0"
+                    onChange={(val) => setEmpRate(val)}
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                   />
                 </div>
               </div>
@@ -873,14 +874,14 @@ export const PayrollView: React.FC = () => {
                   <label className="block text-xs font-medium text-[#94A3B8] mb-1">
                     Jumlah ({logPayType === 'harian' ? 'Hari' : 'Qty'}) *
                   </label>
-                  <input
-                    type="number"
+                  <NumericInput
                     min={0.5}
-                    step="any"
-                    required
+                    allowDecimal
+                    emptyOnZero={false}
                     value={logQty}
-                    onChange={(e) => setLogQty(Math.max(0.5, Number(e.target.value) || 0.5))}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC]"
+                    placeholder="1"
+                    onChange={(val) => setLogQty(val)}
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                   />
                 </div>
                 <div>
@@ -898,13 +899,12 @@ export const PayrollView: React.FC = () => {
                   <label className="block text-xs font-medium text-[#94A3B8] mb-1">
                     Tarif (Rp) *
                   </label>
-                  <input
-                    type="number"
+                  <NumericInput
                     min={0}
-                    required
                     value={logRate}
-                    onChange={(e) => setLogRate(Math.max(0, Number(e.target.value) || 0))}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC]"
+                    placeholder="0"
+                    onChange={(val) => setLogRate(val)}
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                   />
                 </div>
               </div>
@@ -914,24 +914,24 @@ export const PayrollView: React.FC = () => {
                   <label className="block text-xs font-medium text-[#94A3B8] mb-1">
                     Bonus / Lembur (Rp)
                   </label>
-                  <input
-                    type="number"
+                  <NumericInput
                     min={0}
                     value={logBonus}
-                    onChange={(e) => setLogBonus(Math.max(0, Number(e.target.value) || 0))}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-emerald-400"
+                    placeholder="0"
+                    onChange={(val) => setLogBonus(val)}
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-emerald-400 focus:outline-none focus:border-sky-500"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-[#94A3B8] mb-1">
                     Potongan / Kasbon (Rp)
                   </label>
-                  <input
-                    type="number"
+                  <NumericInput
                     min={0}
                     value={logDeduction}
-                    onChange={(e) => setLogDeduction(Math.max(0, Number(e.target.value) || 0))}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-rose-400"
+                    placeholder="0"
+                    onChange={(val) => setLogDeduction(val)}
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-rose-400 focus:outline-none focus:border-sky-500"
                   />
                 </div>
               </div>

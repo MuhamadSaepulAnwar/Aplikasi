@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Plus, Search, Download, Edit3, Trash2, X, ArrowDownLeft, ArrowUpRight, UserMinus } from 'lucide-react';
 import { useWorkspace } from '../context/WorkspaceContext';
+import { NumericInput } from '../components/NumericInput';
 import {
   exportRowsToCsv,
   formatDateID,
@@ -625,14 +626,12 @@ export const CashLedgerView: React.FC = () => {
                   <label className="block text-xs font-medium text-[#94A3B8] mb-1">
                     Nominal (Rp) *
                   </label>
-                  <input
-                    type="number"
+                  <NumericInput
                     min={1}
-                    required
-                    value={amount || ''}
-                    onChange={(e) => setAmount(Math.max(0, Number(e.target.value) || 0))}
+                    value={amount}
+                    onChange={(val) => setAmount(val)}
                     placeholder="Contoh: 150000"
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC]"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                   />
                 </div>
               </div>

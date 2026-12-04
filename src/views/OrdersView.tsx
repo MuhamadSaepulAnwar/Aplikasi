@@ -16,8 +16,14 @@ import {
   ChevronDown,
   ChevronUp,
   RotateCcw,
+  ArrowUp,
+  ArrowDown,
+  CopyPlus,
+  FileText,
+  AlertTriangle,
 } from 'lucide-react';
 import { useWorkspace } from '../context/WorkspaceContext';
+import { NumericInput } from '../components/NumericInput';
 import {
   addDaysISO,
   buildOrderReminderMessage,
@@ -110,9 +116,15 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
   // Modals
   const [showForm, setShowForm] = useState(false);
   const [editingOrder, setEditingOrder] = useState<Order | null>(null);
-  const [invoiceOrder, setInvoiceOrder] = useState<Order | null>(null);
+  const [invoiceOrderId, setInvoiceOrderId] = useState<string | null>(null);
+  const [reopenInvoiceAfterEdit, setReopenInvoiceAfterEdit] = useState(false);
   const [payModalOrder, setPayModalOrder] = useState<Order | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+
+  const invoiceOrder = useMemo(
+    () => orders.find((o) => o.id === invoiceOrderId) || null,
+    [orders, invoiceOrderId]
+  );
 
   // Order Form State
   const [invoiceNumber, setInvoiceNumber] = useState('');
@@ -137,15 +149,19 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
   const [logPaidIncreaseToCash, setLogPaidIncreaseToCash] = useState(true);
   const [selectedCatalogId, setSelectedCatalogId] = useState('');
   const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   // Payment Settlement Modal State
   const [addedPayment, setAddedPayment] = useState(0);
   const [settleMethod, setSettleMethod] = useState<PaymentMethod>('transfer');
   const [settleDate, setSettleDate] = useState(todayISO());
   const [settleAutoCash, setSettleAutoCash] = useState(true);
+  const [payFormError, setPayFormError] = useState<string | null>(null);
 
   const openCreateForm = (prefill?: OrderDraftFromHpp) => {
+    setFormError(null);
     setEditingOrder(null);
+    setReopenInvoiceAfterEdit(false);
     setInvoiceNumber(generateInvoiceNumber(shopProfile.invoicePrefix, orders.length));
     setCustomerName('');
     setCustomerPhone('');
@@ -158,6 +174,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
         {
           productId: '',
           name: prefill.name,
+          notes: '',
           qty: prefill.qty,
           unit: prefill.unit,
           price: prefill.price,
@@ -170,6 +187,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
         {
           productId: '',
           name: '',
+          notes: '',
           qty: 1,
           unit: 'pcs',
           price: 0,
@@ -216,15 +234,17 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
     }
   }, [overdueFilterTrigger]);
 
-  const openEditForm = (order: Order) => {
+  const openEditForm = (order: Order, fromInvoiceModal = false) => {
+    setFormError(null);
     setEditingOrder(order);
+    setReopenInvoiceAfterEdit(fromInvoiceModal);
     setInvoiceNumber(order.invoiceNumber);
     setCustomerName(order.customerName);
     setCustomerPhone(order.customerPhone);
     setDivision(order.division);
     setOrderDate(order.orderDate);
     setDeadlineDate(order.deadlineDate);
-    setItems(order.items.map((it) => ({ ...it })));
+    setItems(order.items.map((it) => ({ ...it, notes: it.notes || '' })));
     setDiscount(order.discount);
     setPaidAmount(order.paidAmount);
     setPaymentMethod(order.paymentMethod);
@@ -252,6 +272,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
     const newItem: OrderItem = {
       productId: prod.id,
       name: prod.name,
+      notes: '',
       qty: 1,
       unit: prod.unit,
       price: prod.sellPrice,
@@ -287,8 +308,56 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
   const addEmptyItemRow = () => {
     setItems((prev) => [
       ...prev,
-      { productId: '', name: '', qty: 1, unit: 'pcs', price: 0, hppUnit: 0, subtotal: 0 },
+      { productId: '', name: '', notes: '', qty: 1, unit: 'pcs', price: 0, hppUnit: 0, subtotal: 0 },
     ]);
+  };
+
+  const moveItemRow = (index: number, direction: 'up' | 'down') => {
+    setItems((prev) => {
+      const target = direction === 'up' ? index - 1 : index + 1;
+      if (target < 0 || target >= prev.length) return prev;
+      const next = [...prev];
+      const temp = next[index];
+      next[index] = next[target];
+      next[target] = temp;
+      return next;
+    });
+  };
+
+  const splitItemRow = (index: number) => {
+    setItems((prev) => {
+      if (prev.length >= 30) {
+        notify('Maksimal 30 baris item dalam satu invoice.', 'error');
+        return prev;
+      }
+      const source = prev[index];
+      if (!source) return prev;
+      const sourceQty = Math.max(1, Math.round(Number(source.qty) || 1));
+      const topQty = sourceQty > 1 ? Math.ceil(sourceQty / 2) : 1;
+      const bottomQty = sourceQty > 1 ? Math.max(1, sourceQty - topQty) : 1;
+
+      const lines = (source.name || '').split('\n').map((l) => l.trim()).filter(Boolean);
+      const topName = lines.length > 1 ? lines[0] : source.name;
+      const bottomName = lines.length > 1 ? lines.slice(1).join('\n') : source.name;
+
+      const topRow: OrderItem = {
+        ...source,
+        name: topName,
+        qty: topQty,
+        subtotal: Math.round(topQty * (Number(source.price) || 0)),
+      };
+      const bottomRow: OrderItem = {
+        ...source,
+        name: bottomName,
+        qty: bottomQty,
+        subtotal: Math.round(bottomQty * (Number(source.price) || 0)),
+      };
+
+      const next = [...prev];
+      next.splice(index, 1, topRow, bottomRow);
+      return next;
+    });
+    notify('Baris produk di-split menjadi posisi atas & bawah.');
   };
 
   const formSummary = useMemo(() => {
@@ -314,19 +383,59 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
     return map;
   }, [hppRecords]);
 
-  const handleSubmitOrder = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const validItems = items.filter((it) => it.name.trim().length > 0 && it.qty > 0);
-    if (!customerName.trim() || validItems.length === 0) return;
+  const formatMutationError = (err: unknown, fallback: string): string => {
+    if (err instanceof Error && err.message) {
+      try {
+        const parsed = JSON.parse(err.message) as { error?: string; path?: string; operationType?: string };
+        if (parsed && parsed.error) {
+          const isPerm = /insufficient permissions|permission-denied/i.test(parsed.error);
+          return isPerm
+            ? `Gagal menyimpan ke database (${parsed.path || 'orders'}): Izin ditolak (${parsed.error}). Coba muat ulang halaman (hard refresh) dan login ulang.`
+            : `Gagal menyimpan (${parsed.path || 'orders'}): ${parsed.error}`;
+        }
+        return err.message;
+      } catch {
+        return err.message;
+      }
+    }
+    return fallback;
+  };
+
+  const submitOrderInternal = async (openInvoiceAfter: boolean) => {
+    setFormError(null);
+    if (!customerName.trim()) {
+      const msg = 'Nama pelanggan wajib diisi.';
+      setFormError(msg);
+      notify(msg, 'error');
+      return;
+    }
+    const validItems = items
+      .filter((it) => it.name.trim().length > 0)
+      .map((it) => ({
+        ...it,
+        qty: Math.max(1, Math.round(Number(it.qty) || 1)),
+        price: Math.max(0, Math.round(Number(it.price) || 0)),
+        hppUnit: Math.max(0, Math.round(Number(it.hppUnit) || 0)),
+      }));
+    if (validItems.length === 0) {
+      const msg = 'Minimal 1 nama produk pesanan harus diisi.';
+      setFormError(msg);
+      notify(msg, 'error');
+      return;
+    }
 
     setSaving(true);
     try {
       const preparedShirtSpec =
-        shirtSpec.enabled || editingOrder?.shirtSpec ? shirtSpec : undefined;
+        shirtSpec.enabled || editingOrder?.shirtSpec
+          ? sanitizeShirtSpec(shirtSpec)
+          : undefined;
+      let savedOrderId = editingOrder?.id || '';
       if (editingOrder) {
         await updateOrder(
           editingOrder.id,
           {
+            invoiceNumber,
             customerName,
             customerPhone,
             division,
@@ -348,7 +457,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
           }
         );
       } else {
-        await createOrder(
+        savedOrderId = await createOrder(
           {
             invoiceNumber,
             customerName,
@@ -373,16 +482,36 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
         );
       }
       setShowForm(false);
+      if ((openInvoiceAfter || reopenInvoiceAfterEdit) && savedOrderId) {
+        setInvoiceOrderId(savedOrderId);
+      }
+      setReopenInvoiceAfterEdit(false);
+    } catch (err) {
+      const friendlyMsg = formatMutationError(
+        err,
+        'Gagal menyimpan perubahan invoice & purchase order.'
+      );
+      setFormError(friendlyMsg);
+      notify(friendlyMsg, 'error');
     } finally {
       setSaving(false);
     }
+  };
+
+  const handleSubmitOrder = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await submitOrderInternal(false);
   };
 
   const updateShirtSpecField = <K extends keyof ShirtProductionSpec>(
     key: K,
     value: ShirtProductionSpec[K]
   ) => {
-    setShirtSpec((prev) => ({ ...prev, [key]: value }));
+    setShirtSpec((prev) => ({
+      ...prev,
+      enabled: key === 'enabled' ? Boolean(value) : true,
+      [key]: value,
+    }));
   };
 
   const updateShirtSizeCell = (
@@ -447,6 +576,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
   };
 
   const openPayModal = (order: Order) => {
+    setPayFormError(null);
     setPayModalOrder(order);
     setAddedPayment(order.remainingAmount);
     setSettleMethod(order.paymentMethod);
@@ -456,6 +586,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
 
   const handleConfirmPayment = async (e: React.FormEvent) => {
     e.preventDefault();
+    setPayFormError(null);
     if (!payModalOrder || addedPayment <= 0) return;
     setSaving(true);
     try {
@@ -467,6 +598,10 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
         settleAutoCash
       );
       setPayModalOrder(null);
+    } catch (err) {
+      const msg = formatMutationError(err, 'Gagal mencatat pelunasan order.');
+      setPayFormError(msg);
+      notify(msg, 'error');
     } finally {
       setSaving(false);
     }
@@ -675,7 +810,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                         <div className="text-xs text-[#F8FAFC] space-y-0.5">
                           {order.items.slice(0, 2).map((it, idx) => (
                             <div key={idx} className="truncate">
-                              {it.name}{' '}
+                              {it.name.replace(/\r?\n+/g, ' · ')}{' '}
                               <span className="text-[#94A3B8] font-mono">
                                 ({it.qty} {it.unit})
                               </span>
@@ -730,6 +865,13 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                             updateOrderProductionStatus(
                               order.id,
                               e.target.value as ProductionStatus
+                            ).catch((err) =>
+                              notify(
+                                err instanceof Error
+                                  ? err.message
+                                  : 'Gagal memperbarui status produksi.',
+                                'error'
+                              )
                             )
                           }
                           className="text-xs bg-[#0B0F17] border border-[#232C3D] rounded-lg px-2.5 py-1.5 text-[#F8FAFC] focus:outline-none focus:border-sky-500"
@@ -824,9 +966,9 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                           )}
                           <button
                             type="button"
-                            onClick={() => setInvoiceOrder(order)}
+                            onClick={() => setInvoiceOrderId(order.id)}
                             title="Lihat & Cetak Nota"
-                            className="min-h-[36px] px-2.5 py-1.5 rounded-lg bg-[#0B0F17] hover:bg-[#1E293B] border border-[#232C3D] text-[#F8FAFC] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                            className="min-h-[36px] px-2.5 py-1.5 rounded-lg bg-[#0B0F17] hover:bg-[#1E293B] border border-[#232C3D] text-[#F8FAFC] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                           >
                             <Printer className="w-3.5 h-3.5 text-sky-400" />
                             Nota
@@ -895,9 +1037,23 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
             </div>
 
             <form onSubmit={handleSubmitOrder} className="overflow-y-auto p-5 space-y-5 flex-1">
-              {/* Customer & Division */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {/* Customer & Invoice Number */}
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <div>
+                  <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+                    No. Invoice *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    maxLength={40}
+                    value={invoiceNumber}
+                    onChange={(e) => setInvoiceNumber(e.target.value)}
+                    placeholder="INV001"
+                    className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono font-semibold text-sky-400 focus:outline-none focus:border-sky-500"
+                  />
+                </div>
+                <div className="sm:col-span-2">
                   <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
                     Nama Pelanggan *
                   </label>
@@ -922,6 +1078,9 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                     className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                   />
                 </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
                     Divisi Utama
@@ -935,9 +1094,6 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                     <option value="percetakan">Divisi Percetakan</option>
                   </select>
                 </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
                     Tanggal Order
@@ -992,12 +1148,19 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
 
               {/* Order Line Items */}
               <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold text-[#F8FAFC]">Rincian Item Pesanan</label>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <label className="text-xs font-semibold text-[#F8FAFC]">
+                      Rincian Item Pesanan &amp; Invoice
+                    </label>
+                    <p className="text-[11px] text-[#94A3B8]">
+                      Gunakan tombol ▲▼ untuk atur urutan atas/bawah, Split untuk pecah baris, atau isi Keterangan di bawah produk tertentu.
+                    </p>
+                  </div>
                   <button
                     type="button"
                     onClick={addEmptyItemRow}
-                    className="text-xs font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1"
+                    className="text-xs font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     Tambah Baris Manual
@@ -1008,80 +1171,131 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                   {items.map((item, idx) => (
                     <div
                       key={idx}
-                      className="grid grid-cols-12 gap-2 p-3 rounded-xl bg-[#0B0F17] border border-[#232C3D]"
+                      className="p-3 rounded-xl bg-[#0B0F17] border border-[#232C3D] space-y-2.5"
                     >
-                      <div className="col-span-12 sm:col-span-4">
-                        <label className="block text-[11px] text-[#94A3B8] mb-1">Nama Item *</label>
-                        <input
-                          type="text"
-                          required
-                          value={item.name}
-                          onChange={(e) => updateItemField(idx, { name: e.target.value })}
-                          placeholder="Kaos Combed 30s + Sablon"
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC] focus:outline-none focus:border-sky-500"
-                        />
-                      </div>
-                      <div className="col-span-4 sm:col-span-2">
-                        <label className="block text-[11px] text-[#94A3B8] mb-1">Qty</label>
-                        <input
-                          type="number"
-                          min={1}
-                          required
-                          value={item.qty}
-                          onChange={(e) =>
-                            updateItemField(idx, { qty: Math.max(1, Number(e.target.value) || 1) })
-                          }
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
-                        />
-                      </div>
-                      <div className="col-span-4 sm:col-span-2">
-                        <label className="block text-[11px] text-[#94A3B8] mb-1">Satuan</label>
-                        <input
-                          type="text"
-                          value={item.unit}
-                          onChange={(e) => updateItemField(idx, { unit: e.target.value })}
-                          placeholder="pcs"
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC] focus:outline-none focus:border-sky-500"
-                        />
-                      </div>
-                      <div className="col-span-6 sm:col-span-2">
-                        <label className="block text-[11px] text-[#94A3B8] mb-1">Harga Jual</label>
-                        <input
-                          type="number"
-                          min={0}
-                          required
-                          value={item.price}
-                          onChange={(e) =>
-                            updateItemField(idx, { price: Math.max(0, Number(e.target.value) || 0) })
-                          }
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
-                        />
-                      </div>
-                      <div className="col-span-5 sm:col-span-2 flex items-end gap-1">
-                        <div className="flex-1">
-                          <label className="block text-[11px] text-[#94A3B8] mb-1">HPP/Unit</label>
-                          <input
-                            type="number"
-                            min={0}
-                            value={item.hppUnit}
-                            onChange={(e) =>
-                              updateItemField(idx, {
-                                hppUnit: Math.max(0, Number(e.target.value) || 0),
-                              })
-                            }
-                            className="w-full px-2.5 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs font-mono text-[#94A3B8] focus:outline-none focus:border-sky-500"
-                          />
-                        </div>
-                        {items.length > 1 && (
+                      {/* Row Header: Nomor + Move Up/Down + Split + Delete */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[#232C3D]/70">
+                        <span className="text-[11px] font-bold text-sky-400 font-mono">
+                          Produk #{idx + 1}
+                        </span>
+                        <div className="flex items-center gap-1">
                           <button
                             type="button"
-                            onClick={() => removeItemRow(idx)}
-                            aria-label="Hapus baris"
-                            className="p-1.5 rounded-lg hover:bg-rose-500/15 text-[#94A3B8] hover:text-rose-400"
+                            disabled={idx === 0}
+                            onClick={() => moveItemRow(idx, 'up')}
+                            title="Geser posisi ke atas"
+                            aria-label="Geser ke atas"
+                            className="px-2 py-1 rounded-md border border-[#232C3D] bg-[#121824] hover:bg-[#1E293B] disabled:opacity-35 text-[11px] font-semibold text-[#CBD5E1] inline-flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            <ArrowUp className="w-3 h-3" />
+                            Atas
                           </button>
-                        )}
+                          <button
+                            type="button"
+                            disabled={idx === items.length - 1}
+                            onClick={() => moveItemRow(idx, 'down')}
+                            title="Geser posisi ke bawah"
+                            aria-label="Geser ke bawah"
+                            className="px-2 py-1 rounded-md border border-[#232C3D] bg-[#121824] hover:bg-[#1E293B] disabled:opacity-35 text-[11px] font-semibold text-[#CBD5E1] inline-flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
+                          >
+                            <ArrowDown className="w-3 h-3" />
+                            Bawah
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => splitItemRow(idx)}
+                            title="Split / pecah baris produk ini menjadi 2 baris atas & bawah"
+                            className="px-2 py-1 rounded-md border border-sky-500/35 bg-sky-500/10 hover:bg-sky-500/20 text-[11px] font-semibold text-sky-300 inline-flex items-center gap-1 cursor-pointer"
+                          >
+                            <CopyPlus className="w-3 h-3" />
+                            Split
+                          </button>
+                          {items.length > 1 && (
+                            <button
+                              type="button"
+                              onClick={() => removeItemRow(idx)}
+                              aria-label="Hapus baris"
+                              title="Hapus baris"
+                              className="p-1.5 rounded-md hover:bg-rose-500/15 text-[#94A3B8] hover:text-rose-400 cursor-pointer"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Product Name (multiline supported) + Qty + Unit + Price + HPP */}
+                      <div className="grid grid-cols-12 gap-2 items-start">
+                        <div className="col-span-12 sm:col-span-4">
+                          <label className="block text-[11px] text-[#94A3B8] mb-1">
+                            Nama Produk / Item * <span className="text-[10px] text-[#64748B]">(Enter = baris baru)</span>
+                          </label>
+                          <textarea
+                            rows={2}
+                            required
+                            maxLength={200}
+                            value={item.name}
+                            onChange={(e) => updateItemField(idx, { name: e.target.value })}
+                            placeholder="Kaos Combed 30s&#10;Sablon DTF Depan + Belakang"
+                            className="w-full px-2.5 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC] focus:outline-none focus:border-sky-500 resize-y leading-snug"
+                          />
+                        </div>
+                        <div className="col-span-4 sm:col-span-2">
+                          <label className="block text-[11px] text-[#94A3B8] mb-1">Qty</label>
+                          <NumericInput
+                            min={1}
+                            emptyOnZero={false}
+                            value={item.qty}
+                            onChange={(val) => updateItemField(idx, { qty: val })}
+                            placeholder="1"
+                            className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                          />
+                        </div>
+                        <div className="col-span-4 sm:col-span-2">
+                          <label className="block text-[11px] text-[#94A3B8] mb-1">Satuan</label>
+                          <input
+                            type="text"
+                            value={item.unit}
+                            onChange={(e) => updateItemField(idx, { unit: e.target.value })}
+                            placeholder="pcs"
+                            className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                          />
+                        </div>
+                        <div className="col-span-6 sm:col-span-2">
+                          <label className="block text-[11px] text-[#94A3B8] mb-1">Harga Jual (Rp)</label>
+                          <NumericInput
+                            min={0}
+                            value={item.price}
+                            onChange={(val) => updateItemField(idx, { price: val })}
+                            placeholder="0"
+                            className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                          />
+                        </div>
+                        <div className="col-span-6 sm:col-span-2">
+                          <label className="block text-[11px] text-[#94A3B8] mb-1">HPP/Unit (Rp)</label>
+                          <NumericInput
+                            min={0}
+                            value={item.hppUnit}
+                            onChange={(val) => updateItemField(idx, { hppUnit: val })}
+                            placeholder="0"
+                            className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs font-mono text-[#94A3B8] focus:outline-none focus:border-sky-500"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Product-specific description rendered below product name on Invoice */}
+                      <div>
+                        <label className="block text-[11px] text-[#94A3B8] mb-1">
+                          Keterangan di Bawah Nama Produk (Opsional — tampil pada rincian Invoice)
+                        </label>
+                        <textarea
+                          rows={1}
+                          maxLength={300}
+                          value={item.notes || ''}
+                          onChange={(e) => updateItemField(idx, { notes: e.target.value })}
+                          placeholder="Contoh: Warna hitam 24s, Size M:5 L:10, Sablon dada kiri & punggung"
+                          className="w-full px-2.5 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-[11px] text-[#CBD5E1] placeholder-[#64748B] focus:outline-none focus:border-sky-500 resize-y leading-snug"
+                        />
                       </div>
                     </div>
                   ))}
@@ -1094,11 +1308,11 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                   <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
                     Diskon (Rp)
                   </label>
-                  <input
-                    type="number"
+                  <NumericInput
                     min={0}
                     value={discount}
-                    onChange={(e) => setDiscount(Math.max(0, Number(e.target.value) || 0))}
+                    onChange={(val) => setDiscount(val)}
+                    placeholder="0"
                     className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                   />
                 </div>
@@ -1110,19 +1324,23 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setPaidAmount(formSummary.total)}
-                      className="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300"
+                      className="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 cursor-pointer"
                     >
                       Bayar Lunas
                     </button>
                   </div>
-                  <input
-                    type="number"
+                  <NumericInput
                     min={0}
-                    max={formSummary.total}
                     value={paidAmount}
-                    onChange={(e) => setPaidAmount(Math.max(0, Number(e.target.value) || 0))}
+                    onChange={(val) => setPaidAmount(val)}
+                    placeholder="0"
                     className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                   />
+                  {paidAmount > formSummary.total && formSummary.total > 0 && (
+                    <p className="text-[10px] text-amber-400 mt-1">
+                      Otomatis disesuaikan ke total tagihan ({formatRp(formSummary.total)}) saat disimpan.
+                    </p>
+                  )}
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
@@ -1163,7 +1381,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                       onChange={(e) => {
                         const checked = e.target.checked;
                         updateShirtSpecField('enabled', checked);
-                        if (checked) setShirtEditorOpen(true);
+                        setShirtEditorOpen(checked);
                       }}
                       className="w-4 h-4 rounded accent-sky-500"
                     />
@@ -1248,6 +1466,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                                 onClick={() => {
                                   setShirtSpec((prev) => ({
                                     ...prev,
+                                    enabled: true,
                                     garmentStyle: opt.id as GarmentStyle,
                                     pola: opt.id === 'raglan' ? 'RAGLAN' : prev.pola,
                                   }));
@@ -1313,6 +1532,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                                 onClick={() =>
                                   setShirtSpec((prev) => ({
                                     ...prev,
+                                    enabled: true,
                                     shirtColor: preset.label,
                                     shirtColorHex: preset.hex,
                                   }))
@@ -1848,17 +2068,12 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                                 {(['pendek', 'panjang', 'tigaPerempat', 'oversize'] as const).map(
                                   (col) => (
                                     <td key={col} className="p-1">
-                                      <input
-                                        type="number"
+                                      <NumericInput
                                         min={0}
-                                        value={row[col] || ''}
+                                        value={row[col] || 0}
                                         placeholder="0"
-                                        onChange={(e) =>
-                                          updateShirtSizeCell(
-                                            row.size,
-                                            col,
-                                            Number(e.target.value)
-                                          )
+                                        onChange={(val) =>
+                                          updateShirtSizeCell(row.size, col, val)
                                         }
                                         className="w-14 sm:w-16 px-1.5 py-1 text-center rounded bg-[#121824] border border-[#232C3D] text-xs font-mono tabular-nums text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                                       />
@@ -1899,11 +2114,10 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                     <label className="block text-[11px] font-medium text-[#94A3B8] mb-1">
                       Gaji Borongan Order (Rp)
                     </label>
-                    <input
-                      type="number"
+                    <NumericInput
                       min={0}
                       value={boronganCost}
-                      onChange={(e) => setBoronganCost(Math.max(0, Number(e.target.value) || 0))}
+                      onChange={(val) => setBoronganCost(val)}
                       placeholder="0"
                       className="w-full min-h-[40px] px-3 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                     />
@@ -1912,11 +2126,10 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                     <label className="block text-[11px] font-medium text-[#94A3B8] mb-1">
                       Biaya Lain-Lain Order (Rp)
                     </label>
-                    <input
-                      type="number"
+                    <NumericInput
                       min={0}
                       value={otherCost}
-                      onChange={(e) => setOtherCost(Math.max(0, Number(e.target.value) || 0))}
+                      onChange={(val) => setOtherCost(val)}
                       placeholder="0"
                       className="w-full min-h-[40px] px-3 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                     />
@@ -2005,18 +2218,47 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                 )}
               </div>
 
-              <div className="flex items-center justify-end gap-2.5 pt-2">
+              {formError && (
+                <div className="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-200 flex items-start justify-between gap-3">
+                  <div className="flex items-start gap-2.5 min-w-0">
+                    <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                    <div className="break-words leading-relaxed">{formError}</div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setFormError(null)}
+                    className="text-rose-300 hover:text-white shrink-0 p-0.5"
+                    aria-label="Tutup pesan error"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2">
                 <button
                   type="button"
-                  onClick={() => setShowForm(false)}
-                  className="min-h-[42px] px-4 py-2 rounded-lg border border-[#232C3D] text-xs font-semibold text-[#94A3B8] hover:text-white"
+                  onClick={() => {
+                    setShowForm(false);
+                    setReopenInvoiceAfterEdit(false);
+                  }}
+                  className="min-h-[42px] px-4 py-2 rounded-lg border border-[#232C3D] text-xs font-semibold text-[#94A3B8] hover:text-white cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
+                  type="button"
+                  disabled={saving}
+                  onClick={() => void submitOrderInternal(true)}
+                  className="min-h-[42px] px-4 py-2 rounded-lg border border-sky-500/40 bg-sky-500/15 hover:bg-sky-500/25 disabled:opacity-60 text-sky-300 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  {saving ? 'Menyimpan...' : 'Simpan & Lihat Nota'}
+                </button>
+                <button
                   type="submit"
                   disabled={saving}
-                  className="min-h-[42px] px-5 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 disabled:opacity-60 text-slate-950 font-bold text-xs"
+                  className="min-h-[42px] px-5 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 disabled:opacity-60 text-slate-950 font-bold text-xs cursor-pointer"
                 >
                   {saving ? 'Menyimpan...' : editingOrder ? 'Simpan Perubahan' : 'Simpan Order'}
                 </button>
@@ -2073,13 +2315,12 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                     Lunasi Semua
                   </button>
                 </div>
-                <input
-                  type="number"
+                <NumericInput
                   min={1}
                   max={payModalOrder.remainingAmount}
-                  required
                   value={addedPayment}
-                  onChange={(e) => setAddedPayment(Math.max(0, Number(e.target.value) || 0))}
+                  onChange={(val) => setAddedPayment(val)}
+                  placeholder="0"
                   className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                 />
               </div>
@@ -2119,6 +2360,13 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                 <span>Otomatis catat ke Pemasukan Buku Kas</span>
               </label>
 
+              {payFormError && (
+                <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-200 flex items-start gap-2">
+                  <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                  <span className="break-words">{payFormError}</span>
+                </div>
+              )}
+
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
@@ -2145,11 +2393,11 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
         <InvoiceModal
           order={invoiceOrder}
           shop={shopProfile}
-          onClose={() => setInvoiceOrder(null)}
+          onClose={() => setInvoiceOrderId(null)}
           onEditOrder={() => {
             const target = invoiceOrder;
-            setInvoiceOrder(null);
-            if (target) openEditForm(target);
+            setInvoiceOrderId(null);
+            if (target) openEditForm(target, true);
           }}
         />
       )}

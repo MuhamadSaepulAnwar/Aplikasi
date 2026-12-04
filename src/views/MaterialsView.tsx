@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Plus, Minus, Search, AlertTriangle, Edit3, Trash2, X, Camera } from 'lucide-react';
 import { useWorkspace } from '../context/WorkspaceContext';
+import { NumericInput } from '../components/NumericInput';
 import { formatRp, todayISO } from '../lib/format';
 import { Division, Material, MaterialCategory, PaymentMethod } from '../types';
 import { StockReceiptScanModal } from './StockReceiptScanModal';
@@ -436,24 +437,24 @@ export const MaterialsView: React.FC = () => {
               <div className="grid grid-cols-3 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-[#94A3B8] mb-1">Stok Awal</label>
-                  <input
-                    type="number"
+                  <NumericInput
                     min={0}
-                    step="any"
+                    allowDecimal
                     value={stock}
-                    onChange={(e) => setStock(Math.max(0, Number(e.target.value) || 0))}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC]"
+                    placeholder="0"
+                    onChange={(val) => setStock(val)}
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-[#94A3B8] mb-1">Stok Min</label>
-                  <input
-                    type="number"
+                  <NumericInput
                     min={0}
-                    step="any"
+                    allowDecimal
                     value={minStock}
-                    onChange={(e) => setMinStock(Math.max(0, Number(e.target.value) || 0))}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC]"
+                    placeholder="0"
+                    onChange={(val) => setMinStock(val)}
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                   />
                 </div>
                 <div>
@@ -474,12 +475,12 @@ export const MaterialsView: React.FC = () => {
                   <label className="block text-xs font-medium text-[#94A3B8] mb-1">
                     Harga Beli / Satuan (Rp)
                   </label>
-                  <input
-                    type="number"
+                  <NumericInput
                     min={0}
                     value={lastBuyPrice}
-                    onChange={(e) => setLastBuyPrice(Math.max(0, Number(e.target.value) || 0))}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC]"
+                    placeholder="0"
+                    onChange={(val) => setLastBuyPrice(val)}
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                   />
                 </div>
                 <div>
@@ -547,15 +548,15 @@ export const MaterialsView: React.FC = () => {
                 <label className="block text-xs font-medium text-[#94A3B8] mb-1">
                   Jumlah ({adjustTarget.material.unit}) *
                 </label>
-                <input
-                  type="number"
+                <NumericInput
                   min={0.1}
-                  step="any"
+                  allowDecimal
                   max={adjustTarget.mode === 'out' ? adjustTarget.material.stock : 1000000}
-                  required
+                  emptyOnZero={false}
                   value={adjQty}
-                  onChange={(e) => setAdjQty(Math.max(0, Number(e.target.value) || 0))}
-                  className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC]"
+                  placeholder="1"
+                  onChange={(val) => setAdjQty(val)}
+                  className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                 />
               </div>
 
@@ -566,12 +567,12 @@ export const MaterialsView: React.FC = () => {
                       <label className="block text-xs font-medium text-[#94A3B8] mb-1">
                         Harga Beli / {adjustTarget.material.unit}
                       </label>
-                      <input
-                        type="number"
+                      <NumericInput
                         min={0}
                         value={adjPrice}
-                        onChange={(e) => setAdjPrice(Math.max(0, Number(e.target.value) || 0))}
-                        className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC]"
+                        placeholder="0"
+                        onChange={(val) => setAdjPrice(val)}
+                        className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                       />
                     </div>
                     <div>

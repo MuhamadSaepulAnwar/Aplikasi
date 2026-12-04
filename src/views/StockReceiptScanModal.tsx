@@ -14,6 +14,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { useWorkspace } from '../context/WorkspaceContext';
+import { NumericInput } from '../components/NumericInput';
 import { formatRp, todayISO } from '../lib/format';
 import { Division, Material, MaterialCategory, PaymentMethod } from '../types';
 
@@ -741,19 +742,14 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                             <div className="sm:col-span-3 grid grid-cols-2 gap-1.5">
                               <div>
                                 <label className="block text-[10px] text-[#94A3B8] mb-1">Qty</label>
-                                <input
-                                  type="number"
+                                <NumericInput
                                   min={0.1}
-                                  step="any"
+                                  allowDecimal
+                                  emptyOnZero={false}
                                   value={row.qty}
-                                  onChange={(e) =>
-                                    updateRow(
-                                      row.rowId,
-                                      'qty',
-                                      Math.max(0, Number(e.target.value) || 0)
-                                    )
-                                  }
-                                  className="w-full min-h-[36px] px-2 py-1 rounded-lg bg-[#121824] border border-[#232C3D] text-xs font-mono text-[#F8FAFC]"
+                                  placeholder="1"
+                                  onChange={(val) => updateRow(row.rowId, 'qty', val)}
+                                  className="w-full min-h-[36px] px-2 py-1 rounded-lg bg-[#121824] border border-[#232C3D] text-xs font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                                 />
                               </div>
                               <div>
@@ -772,18 +768,12 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                               <label className="block text-[10px] text-[#94A3B8] mb-1">
                                 Harga Beli / {row.unit || 'satuan'} (Rp)
                               </label>
-                              <input
-                                type="number"
+                              <NumericInput
                                 min={0}
                                 value={row.unitPrice}
-                                onChange={(e) =>
-                                  updateRow(
-                                    row.rowId,
-                                    'unitPrice',
-                                    Math.max(0, Number(e.target.value) || 0)
-                                  )
-                                }
-                                className="w-full min-h-[36px] px-2.5 py-1 rounded-lg bg-[#121824] border border-[#232C3D] text-xs font-mono text-[#F8FAFC]"
+                                placeholder="0"
+                                onChange={(val) => updateRow(row.rowId, 'unitPrice', val)}
+                                className="w-full min-h-[36px] px-2.5 py-1 rounded-lg bg-[#121824] border border-[#232C3D] text-xs font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                               />
                             </div>
 

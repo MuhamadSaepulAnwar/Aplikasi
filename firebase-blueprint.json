@@ -76,7 +76,7 @@
         "division": { "type": "string", "enum": ["percetakan", "sablon"] },
         "orderDate": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
         "deadlineDate": { "type": "string", "maxLength": 10 },
-        "items": { "type": "array" },
+        "items": { "type": "array", "description": "Daftar item produk beserta harga, HPP, dan keterangan opsional per item." },
         "discount": { "type": "number" },
         "totalAmount": { "type": "number" },
         "totalHpp": { "type": "number" },

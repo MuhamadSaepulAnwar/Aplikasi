@@ -16,6 +16,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { useWorkspace } from '../context/WorkspaceContext';
+import { NumericInput } from '../components/NumericInput';
 import {
   exportRowsToCsv,
   formatDateID,
@@ -1374,17 +1375,13 @@ export const ProductsHppView: React.FC<ProductsHppViewProps> = ({
                       </select>
                     </div>
                     <div className="col-span-5 sm:col-span-3">
-                      <input
-                        type="number"
+                      <NumericInput
                         min={0}
                         value={comp.amount}
-                        onChange={(e) =>
+                        placeholder="0"
+                        onChange={(val) =>
                           setCalcComponents((prev) =>
-                            prev.map((c, i) =>
-                              i === idx
-                                ? { ...c, amount: Math.max(0, Number(e.target.value) || 0) }
-                                : c
-                            )
+                            prev.map((c, i) => (i === idx ? { ...c, amount: val } : c))
                           )
                         }
                         className="w-full px-2.5 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs font-mono text-right text-[#F8FAFC] focus:outline-none focus:border-sky-500"
@@ -1418,12 +1415,13 @@ export const ProductsHppView: React.FC<ProductsHppViewProps> = ({
                 <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
                   Jumlah Pesanan ({calcUnit || 'pcs'})
                 </label>
-                <input
-                  type="number"
+                <NumericInput
                   min={1}
+                  emptyOnZero={false}
                   value={calcQty}
-                  onChange={(e) => setCalcQty(Math.max(1, Number(e.target.value) || 1))}
-                  className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC]"
+                  placeholder="1"
+                  onChange={(val) => setCalcQty(val)}
+                  className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                 />
               </div>
 
@@ -1462,15 +1460,13 @@ export const ProductsHppView: React.FC<ProductsHppViewProps> = ({
                     <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
                       Target Margin Profit (%)
                     </label>
-                    <input
-                      type="number"
+                    <NumericInput
                       min={0}
                       max={90}
                       value={targetMargin}
-                      onChange={(e) =>
-                        setTargetMargin(Math.min(90, Math.max(0, Number(e.target.value) || 0)))
-                      }
-                      className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC]"
+                      placeholder="0"
+                      onChange={(val) => setTargetMargin(Math.min(90, val))}
+                      className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                     />
                   </>
                 ) : (
@@ -1478,14 +1474,12 @@ export const ProductsHppView: React.FC<ProductsHppViewProps> = ({
                     <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
                       Harga Jual per {calcUnit || 'pcs'} (Rp)
                     </label>
-                    <input
-                      type="number"
+                    <NumericInput
                       min={0}
                       value={manualSellPrice}
-                      onChange={(e) =>
-                        setManualSellPrice(Math.max(0, Number(e.target.value) || 0))
-                      }
-                      className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC]"
+                      placeholder="0"
+                      onChange={(val) => setManualSellPrice(val)}
+                      className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                     />
                   </>
                 )}
@@ -1498,24 +1492,24 @@ export const ProductsHppView: React.FC<ProductsHppViewProps> = ({
                 <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
                   Gaji Borongan Batch (Rp)
                 </label>
-                <input
-                  type="number"
+                <NumericInput
                   min={0}
                   value={calcBorongan}
-                  onChange={(e) => setCalcBorongan(Math.max(0, Number(e.target.value) || 0))}
-                  className="w-full min-h-[40px] px-3 py-1.5 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-xs font-mono text-[#F8FAFC]"
+                  placeholder="0"
+                  onChange={(val) => setCalcBorongan(val)}
+                  className="w-full min-h-[40px] px-3 py-1.5 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-xs font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                 />
               </div>
               <div>
                 <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
                   Biaya Lain-Lain Batch (Rp)
                 </label>
-                <input
-                  type="number"
+                <NumericInput
                   min={0}
                   value={calcOther}
-                  onChange={(e) => setCalcOther(Math.max(0, Number(e.target.value) || 0))}
-                  className="w-full min-h-[40px] px-3 py-1.5 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-xs font-mono text-[#F8FAFC]"
+                  placeholder="0"
+                  onChange={(val) => setCalcOther(val)}
+                  className="w-full min-h-[40px] px-3 py-1.5 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-xs font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                 />
               </div>
             </div>
@@ -1810,13 +1804,13 @@ export const ProductsHppView: React.FC<ProductsHppViewProps> = ({
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-[#94A3B8] mb-1">Qty *</label>
-                  <input
-                    type="number"
+                  <NumericInput
                     min={1}
-                    required
+                    emptyOnZero={false}
                     value={hppQty}
-                    onChange={(e) => setHppQty(Math.max(1, Number(e.target.value) || 1))}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC]"
+                    placeholder="1"
+                    onChange={(val) => setHppQty(val)}
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                   />
                 </div>
                 <div>
@@ -1834,13 +1828,12 @@ export const ProductsHppView: React.FC<ProductsHppViewProps> = ({
                   <label className="block text-xs font-medium text-[#94A3B8] mb-1">
                     Harga Jual Total (Rp)
                   </label>
-                  <input
-                    type="number"
+                  <NumericInput
                     min={0}
-                    required
                     value={hppSellPriceTotal}
-                    onChange={(e) => setHppSellPriceTotal(Math.max(0, Number(e.target.value) || 0))}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC]"
+                    placeholder="0"
+                    onChange={(val) => setHppSellPriceTotal(val)}
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                   />
                 </div>
               </div>
@@ -1879,15 +1872,12 @@ export const ProductsHppView: React.FC<ProductsHppViewProps> = ({
                       <label className="block text-[11px] text-[#94A3B8] mb-1">
                         HPP / Modal per {hppUnit || 'pcs'} (Rp)
                       </label>
-                      <input
-                        type="number"
+                      <NumericInput
                         min={0}
                         value={hppManualPerUnit}
-                        onChange={(e) =>
-                          setHppManualPerUnit(Math.max(0, Number(e.target.value) || 0))
-                        }
+                        onChange={(val) => setHppManualPerUnit(val)}
                         placeholder="Contoh: 36000"
-                        className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#121824] border border-[#232C3D] text-sm font-mono text-amber-300"
+                        className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#121824] border border-[#232C3D] text-sm font-mono text-amber-300 focus:outline-none focus:border-sky-500"
                       />
                     </div>
                     <div>
@@ -1930,20 +1920,16 @@ export const ProductsHppView: React.FC<ProductsHppViewProps> = ({
                           <option value="per_unit">Per {hppUnit || 'pcs'}</option>
                           <option value="fixed">Tetap Batch</option>
                         </select>
-                        <input
-                          type="number"
+                        <NumericInput
                           min={0}
                           value={comp.amount}
-                          onChange={(e) =>
+                          placeholder="0"
+                          onChange={(val) =>
                             setHppComponentsForm((prev) =>
-                              prev.map((c, i) =>
-                                i === idx
-                                  ? { ...c, amount: Math.max(0, Number(e.target.value) || 0) }
-                                  : c
-                              )
+                              prev.map((c, i) => (i === idx ? { ...c, amount: val } : c))
                             )
                           }
-                          className="col-span-3 px-2.5 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs font-mono text-right text-[#F8FAFC]"
+                          className="col-span-3 px-2.5 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs font-mono text-right text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                         />
                         <button
                           type="button"
@@ -1981,26 +1967,24 @@ export const ProductsHppView: React.FC<ProductsHppViewProps> = ({
                   <label className="block text-xs font-medium text-[#94A3B8] mb-1">
                     Potongan Gaji Borongan (Rp)
                   </label>
-                  <input
-                    type="number"
+                  <NumericInput
                     min={0}
                     value={hppBoronganCost}
-                    onChange={(e) => setHppBoronganCost(Math.max(0, Number(e.target.value) || 0))}
+                    onChange={(val) => setHppBoronganCost(val)}
                     placeholder="0"
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC]"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-[#94A3B8] mb-1">
                     Potongan Biaya Lain-Lain (Rp)
                   </label>
-                  <input
-                    type="number"
+                  <NumericInput
                     min={0}
                     value={hppOtherCost}
-                    onChange={(e) => setHppOtherCost(Math.max(0, Number(e.target.value) || 0))}
+                    onChange={(val) => setHppOtherCost(val)}
                     placeholder="0"
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC]"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                   />
                 </div>
               </div>
@@ -2156,26 +2140,24 @@ export const ProductsHppView: React.FC<ProductsHppViewProps> = ({
                   <label className="block text-xs font-medium text-[#94A3B8] mb-1">
                     HPP / Modal (Rp)
                   </label>
-                  <input
-                    type="number"
+                  <NumericInput
                     min={0}
-                    required
                     value={prodHpp}
-                    onChange={(e) => setProdHpp(Math.max(0, Number(e.target.value) || 0))}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC]"
+                    placeholder="0"
+                    onChange={(val) => setProdHpp(val)}
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-[#94A3B8] mb-1">
                     Harga Jual (Rp)
                   </label>
-                  <input
-                    type="number"
+                  <NumericInput
                     min={0}
-                    required
                     value={prodSell}
-                    onChange={(e) => setProdSell(Math.max(0, Number(e.target.value) || 0))}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC]"
+                    placeholder="0"
+                    onChange={(val) => setProdSell(val)}
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
                   />
                 </div>
               </div>

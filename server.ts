@@ -3,14 +3,18 @@ import express from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { createServer as createViteServer } from 'vite';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
-const isProd = process.env.NODE_ENV === 'production';
+const distDir = path.resolve(__dirname, 'dist');
+const distIndex = path.join(distDir, 'index.html');
+const isProd =
+  process.env.NODE_ENV === 'production' ||
+  process.env.npm_lifecycle_event === 'start' ||
+  (process.env.npm_lifecycle_event !== 'dev' && fs.existsSync(distIndex));
 
 function getGeminiClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -50,6 +54,10 @@ async function startServer() {
   const app = express();
 
   app.use(express.json({ limit: '15mb' }));
+
+  app.get(['/api/health', '/healthz'], (_req, res) => {
+    res.status(200).json({ status: 'ok' });
+  });
 
   // API: Scan supplier receipt photo or online order screenshot -> structured raw materials list
   app.post('/api/scan-stock-receipt', async (req, res) => {
@@ -270,27 +278,67 @@ ${existingListText}`;
   });
 
   if (!isProd) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path.resolve(__dirname, 'dist');
+    let buildPromise: Promise<void> | null = null;
+    const ensureDistBuilt = async () => {
+      if (fs.existsSync(distIndex)) return;
+      if (!buildPromise) {
+        buildPromise = (async () => {
+          const { build } = await import('vite');
+          await build();
+        })().finally(() => {
+          buildPromise = null;
+        });
+      }
+      await buildPromise;
+    };
+
+    app.use(async (req, _res, next) => {
+      if (!fs.existsSync(distIndex) && req.path !== '/api/health' && req.path !== '/healthz') {
+        try {
+          await ensureDistBuilt();
+        } catch (err) {
+          console.error('Fallback Vite build failed:', err);
+        }
+      }
+      next();
+    });
+
     app.use(express.static(distDir));
-    app.get('*', (_req, res) => {
-      const indexHtml = path.join(distDir, 'index.html');
-      if (fs.existsSync(indexHtml)) {
-        res.sendFile(indexHtml);
+    app.get('*', async (_req, res) => {
+      try {
+        await ensureDistBuilt();
+      } catch (err) {
+        console.error('Fallback Vite build failed:', err);
+      }
+      if (fs.existsSync(distIndex)) {
+        res.sendFile(distIndex);
       } else {
-        res.status(404).send('Build output not found.');
+        res.status(503).send('Build output not ready.');
       }
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`CetakKas server running on http://0.0.0.0:${PORT}`);
+  const server = app.listen(PORT, '0.0.0.0', () => {
+    console.log(`CetakKas server running on http://0.0.0.0:${PORT} (${isProd ? 'production' : 'development'})`);
   });
+
+  const shutdown = () => {
+    server.close(() => {
+      process.exit(0);
+    });
+  };
+  process.on('SIGTERM', shutdown);
+  process.on('SIGINT', shutdown);
 }
 
-void startServer();
+startServer().catch((err) => {
+  console.error('Fatal server startup error:', err);
+  process.exit(1);
+});
