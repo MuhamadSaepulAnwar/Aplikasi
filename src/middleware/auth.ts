@@ -1,10 +1,15 @@
 import type { Request, Response, NextFunction } from 'express';
-import type { DecodedIdToken } from 'firebase-admin/auth';
 import { adminAuth } from '../lib/firebase-admin.ts';
-import { getOrCreateUser } from '../db/users.ts';
+import { getOrCreateUser, verifyLocalSessionToken } from '../db/users.ts';
+
+export interface AuthPrincipal {
+  uid: string;
+  email?: string;
+  name?: string;
+}
 
 export interface AuthRequest extends Request {
-  user?: DecodedIdToken;
+  user?: AuthPrincipal;
 }
 
 export const requireAuth = async (
@@ -25,14 +30,34 @@ export const requireAuth = async (
   }
 
   try {
+    if (token.startsWith('ck_')) {
+      const localUser = await verifyLocalSessionToken(token);
+      if (!localUser) {
+        res.status(401).json({ error: 'Sesi login tidak valid atau telah berakhir.' });
+        return;
+      }
+      req.user = {
+        uid: localUser.uid,
+        email: localUser.email || undefined,
+        name: localUser.displayName || undefined,
+      };
+      next();
+      return;
+    }
+
     const decodedToken = await adminAuth.verifyIdToken(token);
-    req.user = decodedToken;
-    await getOrCreateUser(decodedToken.uid, decodedToken.email || '');
+    const displayName = typeof decodedToken.name === 'string' ? decodedToken.name : '';
+    await getOrCreateUser(decodedToken.uid, decodedToken.email || '', displayName);
+    req.user = {
+      uid: decodedToken.uid,
+      email: decodedToken.email,
+      name: displayName || undefined,
+    };
     next();
   } catch (error) {
-    console.error('Error verifying Firebase ID token or syncing user:', error);
+    console.error('Error verifying auth token or syncing user:', error);
     const msg = error instanceof Error ? error.message : '';
-    if (msg.includes('Database')) {
+    if (msg.includes('Database') || msg.includes('Verifikasi sesi gagal')) {
       res.status(503).json({ error: 'Layanan database sedang sibuk. Silakan coba lagi.' });
       return;
     }

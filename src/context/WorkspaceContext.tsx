@@ -1,9 +1,10 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
-import { onAuthStateChanged, type User } from 'firebase/auth';
-import { auth } from '../lib/firebase';
-import { apiRequest } from '../lib/api';
+import { onAuthStateChanged } from 'firebase/auth';
+import { auth, logoutUser as firebaseLogout } from '../lib/firebase';
+import { apiRequest, getSessionToken, publicPost, setSessionToken } from '../lib/api';
 import { formatRp } from '../lib/format';
 import type {
+  AppUser,
   CashDivision,
   Division,
   Employee,
@@ -55,7 +56,7 @@ interface WorkspacePayload {
 }
 
 interface WorkspaceContextValue {
-  user: User | null;
+  user: AppUser | null;
   authReady: boolean;
   loadingData: boolean;
   shopProfile: ShopProfile;
@@ -67,6 +68,9 @@ interface WorkspaceContextValue {
   payrollLogs: PayrollLog[];
   hppRecords: HppRecord[];
   notify: (text: string, type?: 'success' | 'error') => void;
+  loginWithPassword: (email: string, password: string) => Promise<void>;
+  registerWithPassword: (name: string, email: string, password: string) => Promise<void>;
+  logout: () => Promise<void>;
   reloadWorkspace: () => Promise<void>;
   seedDemoData: () => Promise<void>;
   resetWorkspaceData: () => Promise<void>;
@@ -264,7 +268,7 @@ interface WorkspaceContextValue {
 const WorkspaceContext = createContext<WorkspaceContextValue | null>(null);
 
 export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<AppUser | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [loadingData, setLoadingData] = useState(true);
   const [shopProfile, setShopProfile] = useState<ShopProfile>({
@@ -279,6 +283,18 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const [payrollLogs, setPayrollLogs] = useState<PayrollLog[]>([]);
   const [hppRecords, setHppRecords] = useState<HppRecord[]>([]);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
+
+  const clearWorkspaceState = useCallback(() => {
+    setProducts([]);
+    setOrders([]);
+    setTransactions([]);
+    setMaterials([]);
+    setEmployees([]);
+    setPayrollLogs([]);
+    setHppRecords([]);
+    setShopProfile({ ownerId: '', ...DEFAULT_PROFILE_BASE });
+    setLoadingData(false);
+  }, []);
 
   const notify = useCallback((text: string, type: 'success' | 'error' = 'success') => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -304,29 +320,66 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   }, []);
 
   const reloadWorkspace = useCallback(async () => {
-    if (!auth.currentUser) return;
+    if (!auth.currentUser && !getSessionToken()) return;
     const data = await apiRequest<WorkspacePayload>('/api/workspace');
     applyWorkspaceData(data);
   }, [applyWorkspaceData]);
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, (firebaseUser) => {
-      setUser(firebaseUser);
       setAuthReady(true);
-      if (!firebaseUser) {
-        setProducts([]);
-        setOrders([]);
-        setTransactions([]);
-        setMaterials([]);
-        setEmployees([]);
-        setPayrollLogs([]);
-        setHppRecords([]);
-        setShopProfile({ ownerId: '', ...DEFAULT_PROFILE_BASE });
-        setLoadingData(false);
+      if (firebaseUser) {
+        setSessionToken(null);
+        setUser({
+          uid: firebaseUser.uid,
+          email: firebaseUser.email,
+          displayName: firebaseUser.displayName,
+          provider: 'google',
+        });
+      } else if (!getSessionToken()) {
+        setUser(null);
+        clearWorkspaceState();
       }
     });
     return () => unsub();
-  }, []);
+  }, [clearWorkspaceState]);
+
+  const loginWithPassword = async (email: string, password: string) => {
+    const res = await publicPost<{ token: string; user: AppUser }>('/api/auth/login', {
+      email,
+      password,
+    });
+    setSessionToken(res.token);
+    setAuthReady(true);
+    setUser(res.user);
+  };
+
+  const registerWithPassword = async (name: string, email: string, password: string) => {
+    const res = await publicPost<{ token: string; user: AppUser }>('/api/auth/register', {
+      name,
+      email,
+      password,
+    });
+    setSessionToken(res.token);
+    setAuthReady(true);
+    setUser(res.user);
+  };
+
+  const logout = async () => {
+    const token = getSessionToken();
+    if (token) {
+      try {
+        await apiRequest('/api/auth/logout', { method: 'POST' });
+      } catch {
+        // Always clear local session state even if network call fails
+      }
+      setSessionToken(null);
+      setUser(null);
+      clearWorkspaceState();
+      return;
+    }
+    await firebaseLogout();
+  };
 
   useEffect(() => {
     const accent = /^#[0-9a-fA-F]{6}$/.test(shopProfile.accentColor)
@@ -880,6 +933,9 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         payrollLogs,
         hppRecords,
         notify,
+        loginWithPassword,
+        registerWithPassword,
+        logout,
         reloadWorkspace,
         seedDemoData,
         resetWorkspaceData,

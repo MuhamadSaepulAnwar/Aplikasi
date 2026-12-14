@@ -1,10 +1,16 @@
 import 'dotenv/config';
-import express, { type Response } from 'express';
+import express, { type Request, type Response } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 import { requireAuth, type AuthRequest } from './src/middleware/auth.ts';
+import {
+  AuthInputError,
+  loginPasswordUser,
+  registerPasswordUser,
+  revokeLocalSessionToken,
+} from './src/db/users.ts';
 import {
   HttpNotFoundError,
   HttpValidationError,
@@ -93,13 +99,91 @@ interface ExistingMaterialHint {
   category: string;
 }
 
+const authAttemptsByIp = new Map<string, number[]>();
+
+function isAuthRateLimited(req: Request): boolean {
+  const ip = req.ip || req.socket.remoteAddress || 'unknown';
+  const now = Date.now();
+  const windowMs = 5 * 60 * 1000;
+  const recent = (authAttemptsByIp.get(ip) || []).filter((ts) => now - ts < windowMs);
+  if (recent.length >= 25) {
+    authAttemptsByIp.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  authAttemptsByIp.set(ip, recent);
+  return false;
+}
+
 async function startServer() {
   const app = express();
+  app.set('trust proxy', 1);
 
   app.use(express.json({ limit: '15mb' }));
 
   app.get(['/api/health', '/healthz'], (_req, res) => {
     res.status(200).json({ status: 'ok' });
+  });
+
+  // --- Authentication API (Email/Username + Password & Session Revocation) ---
+
+  app.post('/api/auth/register', async (req, res) => {
+    if (isAuthRateLimited(req)) {
+      res.status(429).json({ error: 'Terlalu banyak percobaan. Silakan tunggu beberapa menit.' });
+      return;
+    }
+    try {
+      const { name, email, password } = req.body || {};
+      const session = await registerPasswordUser(
+        String(name || ''),
+        String(email || ''),
+        String(password || '')
+      );
+      res.status(201).json(session);
+    } catch (err) {
+      if (err instanceof AuthInputError) {
+        res.status(err.statusCode).json({ error: err.message });
+        return;
+      }
+      handleApiError(res, err, 'Gagal mendaftarkan akun baru.');
+    }
+  });
+
+  app.post('/api/auth/login', async (req, res) => {
+    if (isAuthRateLimited(req)) {
+      res.status(429).json({ error: 'Terlalu banyak percobaan masuk. Silakan tunggu beberapa menit.' });
+      return;
+    }
+    try {
+      const { email, password } = req.body || {};
+      const session = await loginPasswordUser(String(email || ''), String(password || ''));
+      res.json(session);
+    } catch (err) {
+      if (err instanceof AuthInputError) {
+        res.status(err.statusCode).json({ error: err.message });
+        return;
+      }
+      handleApiError(res, err, 'Gagal masuk ke akun.');
+    }
+  });
+
+  app.post('/api/auth/logout', async (req, res) => {
+    const authHeader = req.headers.authorization;
+    if (authHeader && authHeader.startsWith('Bearer ')) {
+      const token = authHeader.slice('Bearer '.length).trim();
+      if (token.startsWith('ck_')) {
+        await revokeLocalSessionToken(token);
+      }
+    }
+    res.json({ ok: true });
+  });
+
+  app.get('/api/auth/me', requireAuth, (req: AuthRequest, res) => {
+    res.json({
+      uid: req.user!.uid,
+      email: req.user!.email || null,
+      displayName: req.user!.name || null,
+    });
   });
 
   // --- Authenticated Workspace API (Cloud SQL PostgreSQL) ---

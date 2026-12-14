@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Upload, Trash2, Save, LogOut, Database, AlertTriangle } from 'lucide-react';
 import { useWorkspace } from '../context/WorkspaceContext';
 import { compressLogoImage } from '../lib/format';
-import { logoutUser } from '../lib/firebase';
 import { ShopLogo } from '../components/ShopLogo';
 
 const ACCENT_PRESETS = [
@@ -28,6 +27,7 @@ export const SettingsView: React.FC = () => {
     saveShopProfile,
     seedDemoData,
     resetWorkspaceData,
+    logout,
     notify,
   } = useWorkspace();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -469,11 +469,11 @@ export const SettingsView: React.FC = () => {
 
             <button
               type="button"
-              onClick={() => void logoutUser()}
+              onClick={() => void logout()}
               className="w-full min-h-[42px] px-4 py-2 rounded-xl border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
-              Keluar dari Akun Google
+              Keluar dari Akun
             </button>
           </div>
         </div>

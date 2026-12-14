@@ -32,6 +32,13 @@ export type NavTab =
 
 export type RecordTimestamp = string | number | Date;
 
+export interface AppUser {
+  uid: string;
+  email: string | null;
+  displayName: string | null;
+  provider: 'google' | 'password';
+}
+
 export interface ShopProfile {
   ownerId: string;
   shopName: string;
