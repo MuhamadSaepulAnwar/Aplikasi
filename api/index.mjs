@@ -12,10 +12,6 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { GoogleGenAI, ThinkingLevel, Type } from "@google/genai";
 
-// src/lib/firebase-admin.ts
-import { initializeApp, getApps } from "firebase-admin/app";
-import { getAuth } from "firebase-admin/auth";
-
 // firebase-applet-config.json
 var firebase_applet_config_default = {
   projectId: "instant-portal-hm4ph",
@@ -31,12 +27,16 @@ var firebase_applet_config_default = {
 };
 
 // src/lib/firebase-admin.ts
-if (!getApps().length) {
-  initializeApp({
-    projectId: firebase_applet_config_default.projectId
-  });
+async function getAdminAuth() {
+  const { initializeApp, getApps } = await import("firebase-admin/app");
+  const { getAuth } = await import("firebase-admin/auth");
+  if (!getApps().length) {
+    initializeApp({
+      projectId: firebase_applet_config_default.projectId
+    });
+  }
+  return getAuth();
 }
-var adminAuth = getAuth();
 
 // src/db/users.ts
 import crypto2 from "node:crypto";
@@ -686,6 +686,7 @@ var requireAuth = async (req, res, next) => {
       next();
       return;
     }
+    const adminAuth = await getAdminAuth();
     const decodedToken = await adminAuth.verifyIdToken(token);
     const displayName = typeof decodedToken.name === "string" ? decodedToken.name : "";
     await getOrCreateUser(decodedToken.uid, decodedToken.email || "", displayName);

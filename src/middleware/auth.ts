@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from 'express';
-import { adminAuth } from '../lib/firebase-admin.ts';
+import { getAdminAuth } from '../lib/firebase-admin.ts';
 import { getOrCreateUser, verifyLocalSessionToken } from '../db/users.ts';
 
 export interface AuthPrincipal {
@@ -45,6 +45,7 @@ export const requireAuth = async (
       return;
     }
 
+    const adminAuth = await getAdminAuth();
     const decodedToken = await adminAuth.verifyIdToken(token);
     const displayName = typeof decodedToken.name === 'string' ? decodedToken.name : '';
     await getOrCreateUser(decodedToken.uid, decodedToken.email || '', displayName);
