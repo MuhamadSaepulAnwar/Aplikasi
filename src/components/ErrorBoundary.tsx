@@ -32,13 +32,13 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#0B0F17] text-[#F8FAFC] flex items-center justify-center p-6">
-          <div className="max-w-md w-full bg-[#121824] border border-[#232C3D] rounded-xl p-6 space-y-4">
+        <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] flex items-center justify-center p-6">
+          <div className="max-w-md w-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-6 space-y-4">
             <div className="flex items-center gap-3 text-rose-400">
               <AlertTriangle className="w-6 h-6 shrink-0" />
-              <h1 className="text-lg font-bold text-[#F8FAFC]">Terjadi Gangguan Sistem</h1>
+              <h1 className="text-lg font-bold text-[var(--text-primary)]">Terjadi Gangguan Sistem</h1>
             </div>
-            <p className="text-sm text-[#94A3B8] leading-relaxed break-words">
+            <p className="text-sm text-[var(--text-secondary)] leading-relaxed break-words">
               {this.state.message}
             </p>
             <button

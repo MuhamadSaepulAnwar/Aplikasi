@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Upload, Trash2, Save, LogOut, Database, AlertTriangle } from 'lucide-react';
+import { Upload, Trash2, Save, LogOut, Database, AlertTriangle, Moon, Sun } from 'lucide-react';
 import { useWorkspace } from '../context/WorkspaceContext';
+import { useTheme } from '../context/ThemeContext';
 import { compressLogoImage } from '../lib/format';
 import { ShopLogo } from '../components/ShopLogo';
 
@@ -30,6 +31,7 @@ export const SettingsView: React.FC = () => {
     logout,
     notify,
   } = useWorkspace();
+  const { theme, setTheme } = useTheme();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [shopName, setShopName] = useState(shopProfile.shopName);
@@ -132,8 +134,8 @@ export const SettingsView: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-lg font-bold text-[#F8FAFC]">Pengaturan Toko & White-Label</h2>
-        <p className="text-xs text-[#94A3B8] mt-0.5">
+        <h2 className="text-lg font-bold text-[var(--text-primary)]">Pengaturan Toko & White-Label</h2>
+        <p className="text-xs text-[var(--text-secondary)] mt-0.5">
           Kustomisasi penuh nama toko, logo, alamat, rekening, dan catatan nota — langsung tampil di seluruh aplikasi, Invoice Pelanggan, dan Slip Gaji Karyawan.
         </p>
       </div>
@@ -142,10 +144,10 @@ export const SettingsView: React.FC = () => {
         {/* Left: White-Label Form */}
         <form
           onSubmit={handleSubmit}
-          className="lg:col-span-7 bg-[#121824] border border-[#232C3D] rounded-xl p-5 space-y-5"
+          className="lg:col-span-7 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-5 space-y-5"
         >
           {/* Logo Upload Section */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4 pb-5 border-b border-[#232C3D]">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 pb-5 border-b border-[var(--border-subtle)]">
             <ShopLogo
               logoDataUrl={logoDataUrl}
               shopName={shopName || 'Toko'}
@@ -153,8 +155,8 @@ export const SettingsView: React.FC = () => {
               size="lg"
             />
             <div className="flex-1 space-y-2">
-              <div className="text-sm font-semibold text-[#F8FAFC]">Logo Usaha</div>
-              <p className="text-xs text-[#94A3B8]">
+              <div className="text-sm font-semibold text-[var(--text-primary)]">Logo Usaha</div>
+              <p className="text-xs text-[var(--text-secondary)]">
                 Format PNG/JPG/WebP. Gambar otomatis diperkecil agar ringan di cloud dan tajam saat dicetak pada Nota & Slip Gaji.
               </p>
               <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -168,7 +170,7 @@ export const SettingsView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-[#0B0F17] hover:bg-[#182030] border border-[#232C3D] text-xs font-semibold text-[#F8FAFC] inline-flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-[var(--bg-canvas)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-primary)] inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Upload className="w-3.5 h-3.5 text-sky-400" />
                   Unggah Logo
@@ -189,7 +191,7 @@ export const SettingsView: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
                 Nama Toko / Usaha *
               </label>
               <input
@@ -199,11 +201,11 @@ export const SettingsView: React.FC = () => {
                 value={shopName}
                 onChange={(e) => setShopName(e.target.value)}
                 placeholder="Contoh: Bintang Sablon & Printing"
-                className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
                 Tagline / Jenis Usaha (Tampil di bawah Nama Usaha)
               </label>
               <input
@@ -212,13 +214,13 @@ export const SettingsView: React.FC = () => {
                 value={tagline}
                 onChange={(e) => setTagline(e.target.value)}
                 placeholder="Contoh: Percetakan Digital & Sablon"
-                className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+            <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
               Alamat Lengkap Toko / Workshop
             </label>
             <textarea
@@ -227,13 +229,13 @@ export const SettingsView: React.FC = () => {
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder="Jl. Merdeka No. 45, Kota Bandung"
-              className="w-full px-3.5 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+              className="w-full px-3.5 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             <div>
-              <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
                 No. WhatsApp / Telp
               </label>
               <input
@@ -242,11 +244,11 @@ export const SettingsView: React.FC = () => {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="0812-3456-7890"
-                className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC]"
+                className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)]"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
                 Nama Pemilik / TTD
               </label>
               <input
@@ -255,11 +257,11 @@ export const SettingsView: React.FC = () => {
                 value={ownerName}
                 onChange={(e) => setOwnerName(e.target.value)}
                 placeholder="Nama di tanda tangan nota/slip"
-                className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC]"
+                className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)]"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
                 Prefix Nomor Nota
               </label>
               <input
@@ -268,13 +270,13 @@ export const SettingsView: React.FC = () => {
                 value={invoicePrefix}
                 onChange={(e) => setInvoicePrefix(e.target.value)}
                 placeholder="INV"
-                className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono uppercase text-[#F8FAFC]"
+                className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm font-mono uppercase text-[var(--text-primary)]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+            <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
               Info Rekening Bank / Pembayaran (Tampil di Nota)
             </label>
             <textarea
@@ -283,12 +285,12 @@ export const SettingsView: React.FC = () => {
               value={bankInfo}
               onChange={(e) => setBankInfo(e.target.value)}
               placeholder="BCA 1234567890 a.n. Nama Toko&#10;BRI 0987654321 a.n. Nama Pemilik"
-              className="w-full px-3.5 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC]"
+              className="w-full px-3.5 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+            <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
               Catatan Invoice / Syarat & Ketentuan (1 baris = 1 poin bullet)
             </label>
             <textarea
@@ -297,13 +299,13 @@ export const SettingsView: React.FC = () => {
               value={invoiceFooter}
               onChange={(e) => setInvoiceFooter(e.target.value)}
               placeholder={"Pesanan akan diproses setelah DP masuk min 50%\nDesain sudah disepakati di awal tidak bisa berubah\nPembayaran CBD (Cash Before Delivery)"}
-              className="w-full px-3.5 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+              className="w-full px-3.5 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
             />
           </div>
 
           {/* Accent Color Picker */}
           <div className="space-y-2">
-            <label className="block text-xs font-medium text-[#94A3B8]">
+            <label className="block text-xs font-medium text-[var(--text-secondary)]">
               Warna Aksen Merek Toko
             </label>
             <div className="flex flex-wrap items-center gap-2">
@@ -314,8 +316,8 @@ export const SettingsView: React.FC = () => {
                   onClick={() => setAccentColor(preset.hex)}
                   className={`px-3 py-1.5 rounded-lg border text-xs font-medium inline-flex items-center gap-2 transition-colors cursor-pointer ${
                     accentColor.toLowerCase() === preset.hex.toLowerCase()
-                      ? 'border-white bg-[#182030] text-white'
-                      : 'border-[#232C3D] bg-[#0B0F17] text-[#94A3B8] hover:text-white'
+                      ? 'border-sky-500 bg-[var(--bg-surface-hover)] text-[var(--text-primary)] font-semibold'
+                      : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <span
@@ -325,7 +327,7 @@ export const SettingsView: React.FC = () => {
                   {preset.name}
                 </button>
               ))}
-              <label className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-[#232C3D] bg-[#0B0F17] text-xs text-[#94A3B8] cursor-pointer">
+              <label className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)] cursor-pointer">
                 <input
                   type="color"
                   value={accentColor}
@@ -334,6 +336,39 @@ export const SettingsView: React.FC = () => {
                 />
                 <span>Custom</span>
               </label>
+            </div>
+          </div>
+
+          {/* Theme Mode Picker (Dark Mode / White Mode) */}
+          <div className="space-y-2">
+            <label className="block text-xs font-medium text-[var(--text-secondary)]">
+              Tema Tampilan Aplikasi
+            </label>
+            <div className="grid grid-cols-2 gap-2.5 max-w-md">
+              <button
+                type="button"
+                onClick={() => setTheme('dark')}
+                className={`min-h-[42px] px-3.5 py-2 rounded-lg border text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                  theme === 'dark'
+                    ? 'border-sky-500 bg-[var(--bg-surface-hover)] text-[var(--text-primary)]'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                <Moon className="w-4 h-4 text-sky-400" />
+                Dark Mode
+              </button>
+              <button
+                type="button"
+                onClick={() => setTheme('light')}
+                className={`min-h-[42px] px-3.5 py-2 rounded-lg border text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                  theme === 'light'
+                    ? 'border-sky-500 bg-[var(--bg-surface-hover)] text-[var(--text-primary)]'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                <Sun className="w-4 h-4 text-amber-400" />
+                White Mode
+              </button>
             </div>
           </div>
 
@@ -352,7 +387,7 @@ export const SettingsView: React.FC = () => {
         {/* Right: Live Branded Kop Preview + Account Actions */}
         <div className="lg:col-span-5 space-y-5">
           {/* Live White-Paper Header Preview */}
-          <div className="bg-[#121824] border border-[#232C3D] rounded-xl p-5 space-y-3">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-5 space-y-3">
             <div className="text-xs font-semibold text-sky-400">
               Pratinjau Kop Nota & Slip Gaji (Hasil Cetak)
             </div>
@@ -401,14 +436,14 @@ export const SettingsView: React.FC = () => {
           </div>
 
           {/* Account & Demo Data Utilities */}
-          <div className="bg-[#121824] border border-[#232C3D] rounded-xl p-5 space-y-4">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-5 space-y-4">
             <div>
-              <div className="text-xs font-semibold text-[#94A3B8]">Akun Cloud Terhubung</div>
-              <div className="text-sm font-bold text-[#F8FAFC] mt-1">
+              <div className="text-xs font-semibold text-[var(--text-secondary)]">Akun Cloud Terhubung</div>
+              <div className="text-sm font-bold text-[var(--text-primary)] mt-1">
                 {user?.displayName || 'Pemilik Usaha'}
               </div>
-              <div className="text-xs text-[#94A3B8]">{user?.email}</div>
-              <p className="text-xs text-[#64748B] mt-2 leading-relaxed">
+              <div className="text-xs text-[var(--text-secondary)]">{user?.email}</div>
+              <p className="text-xs text-[var(--text-muted)] mt-2 leading-relaxed">
                 Seluruh data toko terisolasi di akun ini dan otomatis sinkron saat dibuka di PC
                 kasir maupun HP. Pembeli lain cukup login dengan akun Google mereka untuk memiliki
                 ruang kerja & identitas toko sendiri.
@@ -420,7 +455,7 @@ export const SettingsView: React.FC = () => {
                 type="button"
                 onClick={handleSeedDemo}
                 disabled={seeding}
-                className="w-full min-h-[42px] px-4 py-2 rounded-xl border border-[#232C3D] bg-[#0B0F17] hover:bg-[#182030] text-xs font-semibold text-[#F8FAFC] inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full min-h-[42px] px-4 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-surface-hover)] text-xs font-semibold text-[var(--text-primary)] inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Database className="w-4 h-4 text-sky-400" />
                 {seeding ? 'Memuat Data Contoh...' : 'Muat Data Contoh Percetakan & Sablon'}
@@ -459,7 +494,7 @@ export const SettingsView: React.FC = () => {
                     type="button"
                     disabled={resetting}
                     onClick={() => setConfirmReset(false)}
-                    className="min-h-[38px] px-3 py-1.5 rounded-lg border border-[#232C3D] bg-[#0B0F17] text-xs font-semibold text-[#94A3B8] hover:text-white cursor-pointer"
+                    className="min-h-[38px] px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs font-semibold text-[var(--text-secondary)] hover:text-white cursor-pointer"
                   >
                     Batal
                   </button>

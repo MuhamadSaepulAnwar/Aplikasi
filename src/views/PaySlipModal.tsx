@@ -245,10 +245,10 @@ export const PaySlipModal: React.FC<PaySlipModalProps> = ({
     <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 overflow-y-auto">
       <div className="w-full max-w-2xl my-auto space-y-3">
         {/* Action Toolbar (Hidden when printing) */}
-        <div className="no-print bg-[#121824] border border-[#232C3D] rounded-xl p-4 space-y-3">
+        <div className="no-print bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#94A3B8]">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)]">
                 <Calendar className="w-3.5 h-3.5 text-sky-400" />
                 <span>Periode:</span>
               </div>
@@ -256,7 +256,7 @@ export const PaySlipModal: React.FC<PaySlipModalProps> = ({
                 value={selectedMonth}
                 onChange={(e) => setSelectedMonth(e.target.value)}
                 aria-label="Pilih periode bulan slip gaji"
-                className="min-h-[36px] px-3 py-1 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-xs font-semibold text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                className="min-h-[36px] px-3 py-1 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
               >
                 {availableMonths.map((mk) => (
                   <option key={mk} value={mk}>
@@ -274,7 +274,7 @@ export const PaySlipModal: React.FC<PaySlipModalProps> = ({
               <button
                 type="button"
                 onClick={handleCopyWhatsApp}
-                className="min-h-[38px] px-3 py-1.5 rounded-lg border border-[#232C3D] bg-[#0B0F17] hover:bg-[#182030] text-xs font-semibold text-[#F8FAFC] inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[38px] px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-surface-hover)] text-xs font-semibold text-[var(--text-primary)] inline-flex items-center gap-1.5 cursor-pointer"
               >
                 {copied ? (
                   <>
@@ -331,7 +331,7 @@ export const PaySlipModal: React.FC<PaySlipModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Tutup slip gaji"
-                className="min-h-[38px] min-w-[38px] rounded-lg border border-[#232C3D] hover:bg-[#182030] text-[#94A3B8] hover:text-white inline-flex items-center justify-center cursor-pointer"
+                className="min-h-[38px] min-w-[38px] rounded-lg border border-[var(--border-subtle)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-white inline-flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -339,18 +339,18 @@ export const PaySlipModal: React.FC<PaySlipModalProps> = ({
           </div>
 
           {summary.unpaidLogs.length > 0 && (
-            <div className="pt-3 border-t border-[#232C3D] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="pt-3 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-3 text-xs">
                 <select
                   value={payMethod}
                   onChange={(e) => setPayMethod(e.target.value as PaymentMethod)}
-                  className="px-2.5 py-1.5 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-[#F8FAFC]"
+                  className="px-2.5 py-1.5 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)]"
                 >
                   <option value="tunai">Bayar Tunai</option>
                   <option value="transfer">Transfer Bank</option>
                   <option value="qris">QRIS</option>
                 </select>
-                <label className="inline-flex items-center gap-2 text-[#F8FAFC] cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-[var(--text-primary)] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={logToCash}

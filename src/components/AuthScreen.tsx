@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { loginWithGoogle } from '../lib/firebase';
 import { useWorkspace } from '../context/WorkspaceContext';
+import { ThemeToggle } from './ThemeToggle';
 
 export const AuthScreen: React.FC = () => {
   const { loginWithPassword, registerWithPassword } = useWorkspace();
@@ -107,21 +108,24 @@ export const AuthScreen: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0B0F17] text-[#F8FAFC] flex flex-col">
-      <header className="w-full border-b border-[#232C3D]">
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] flex flex-col">
+      <header className="w-full border-b border-[var(--border-subtle)]">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
           <div className="flex items-center gap-2.5 whitespace-nowrap shrink-0">
             <div className="w-8 h-8 rounded-lg bg-sky-500 text-slate-950 flex items-center justify-center">
               <Printer className="w-4 h-4" />
             </div>
-            <span className="text-base font-bold tracking-tight text-[#F8FAFC]">CetakKas</span>
+            <span className="text-base font-bold tracking-tight text-[var(--text-primary)]">CetakKas</span>
           </div>
-          <div className="hidden md:flex items-center gap-6 text-sm text-[#94A3B8]">
-            <span>Keuangan Percetakan & Sablon</span>
-            <span aria-hidden="true">·</span>
-            <span>Akses Online PC & HP</span>
-            <span aria-hidden="true">·</span>
-            <span>Kustomisasi White-Label</span>
+          <div className="flex items-center gap-4">
+            <div className="hidden md:flex items-center gap-6 text-sm text-[var(--text-secondary)]">
+              <span>Keuangan Percetakan & Sablon</span>
+              <span aria-hidden="true">·</span>
+              <span>Akses Online PC & HP</span>
+              <span aria-hidden="true">·</span>
+              <span>Kustomisasi White-Label</span>
+            </div>
+            <ThemeToggle compact />
           </div>
           <button
             type="button"
@@ -142,16 +146,16 @@ export const AuthScreen: React.FC = () => {
               <p className="text-xs font-medium text-sky-400 tracking-wide">
                 Sistem Keuangan Bengkel Cetak & Sablon
               </p>
-              <h1 className="text-3xl sm:text-4xl font-extrabold leading-[1.15] tracking-tight text-[#F8FAFC] [text-wrap:balance]">
+              <h1 className="text-3xl sm:text-4xl font-extrabold leading-[1.15] tracking-tight text-[var(--text-primary)] [text-wrap:balance]">
                 Catat omset, HPP custom, stok, dan gaji karyawan dalam satu ruang kerja.
               </h1>
-              <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed max-w-xl">
+              <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-xl">
                 Dirancang khusus untuk usaha percetakan digital dan sablon manual/DTF. Kelola nota
                 order, buku kas, stok bahan, dan slip gaji dengan identitas toko Anda sendiri.
               </p>
             </div>
 
-            <div className="pt-2 border-t border-[#232C3D] flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#94A3B8]">
+            <div className="pt-2 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--text-secondary)]">
               <span className="inline-flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5 text-sky-400" />
                 Divisi Percetakan & Sablon
@@ -162,17 +166,17 @@ export const AuthScreen: React.FC = () => {
               <span>Slip Gaji Berlogo Toko</span>
             </div>
 
-            <div className="bg-[#121824] border border-[#232C3D] rounded-2xl divide-y divide-[#232C3D]">
+            <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl divide-y divide-[var(--border-subtle)]">
               {capabilities.map((item) => {
                 const Icon = item.icon;
                 return (
                   <div key={item.title} className="p-4 flex items-start gap-3.5">
-                    <div className="w-9 h-9 rounded-lg bg-[#0B0F17] border border-[#232C3D] flex items-center justify-center text-sky-400 shrink-0">
+                    <div className="w-9 h-9 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] flex items-center justify-center text-sky-400 shrink-0">
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="space-y-0.5">
-                      <h2 className="text-xs sm:text-sm font-semibold text-[#F8FAFC]">{item.title}</h2>
-                      <p className="text-xs text-[#94A3B8] leading-relaxed">{item.desc}</p>
+                      <h2 className="text-xs sm:text-sm font-semibold text-[var(--text-primary)]">{item.title}</h2>
+                      <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{item.desc}</p>
                     </div>
                   </div>
                 );
@@ -182,12 +186,12 @@ export const AuthScreen: React.FC = () => {
 
           {/* Right Column: Login & Registration Card */}
           <div className="lg:col-span-6 lg:pl-4">
-            <div className="bg-[#121824] border border-[#232C3D] rounded-2xl p-6 sm:p-7 space-y-5 shadow-2xl">
+            <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl p-6 sm:p-7 space-y-5 shadow-2xl">
               <div className="space-y-1">
-                <h2 className="text-lg font-bold text-[#F8FAFC]">
+                <h2 className="text-lg font-bold text-[var(--text-primary)]">
                   {mode === 'login' ? 'Masuk ke Akun Toko' : 'Daftar Akun Toko Baru'}
                 </h2>
-                <p className="text-xs text-[#94A3B8]">
+                <p className="text-xs text-[var(--text-secondary)]">
                   {mode === 'login'
                     ? 'Masuk menggunakan email/username dan kata sandi, atau akun Google Anda.'
                     : 'Buat akun baru untuk mengelola order, kas, stok, dan gaji usaha Anda.'}
@@ -195,14 +199,14 @@ export const AuthScreen: React.FC = () => {
               </div>
 
               {/* Mode Switcher */}
-              <div className="grid grid-cols-2 p-1 rounded-xl bg-[#0B0F17] border border-[#232C3D]">
+              <div className="grid grid-cols-2 p-1 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)]">
                 <button
                   type="button"
                   onClick={() => switchMode('login')}
                   className={`min-h-[38px] rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                     mode === 'login'
-                      ? 'bg-[#182030] text-[#F8FAFC]'
-                      : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                      ? 'bg-[var(--bg-surface-hover)] text-[var(--text-primary)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   Masuk
@@ -212,8 +216,8 @@ export const AuthScreen: React.FC = () => {
                   onClick={() => switchMode('register')}
                   className={`min-h-[38px] rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                     mode === 'register'
-                      ? 'bg-[#182030] text-[#F8FAFC]'
-                      : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                      ? 'bg-[var(--bg-surface-hover)] text-[var(--text-primary)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   Daftar Akun
@@ -223,11 +227,11 @@ export const AuthScreen: React.FC = () => {
               <form onSubmit={handlePasswordSubmit} className="space-y-4">
                 {mode === 'register' && (
                   <div>
-                    <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+                    <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
                       Nama Pemilik / Pengguna *
                     </label>
                     <div className="relative">
-                      <UserIcon className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <UserIcon className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         type="text"
                         required
@@ -236,18 +240,18 @@ export const AuthScreen: React.FC = () => {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Contoh: Budi Santoso"
-                        className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                        className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                       />
                     </div>
                   </div>
                 )}
 
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
                     Email atau Username *
                   </label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Mail className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="text"
                       required
@@ -256,17 +260,17 @@ export const AuthScreen: React.FC = () => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="contoh@toko.com atau kasir1"
-                      className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                      className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
                     Kata Sandi *
                   </label>
                   <div className="relative">
-                    <Lock className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Lock className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type={showPassword ? 'text' : 'password'}
                       required
@@ -276,13 +280,13 @@ export const AuthScreen: React.FC = () => {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Minimal 6 karakter"
-                      className="w-full min-h-[44px] pl-10 pr-11 py-2 rounded-xl bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                      className="w-full min-h-[44px] pl-10 pr-11 py-2 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword((v) => !v)}
                       aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[#64748B] hover:text-[#F8FAFC] cursor-pointer"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -291,11 +295,11 @@ export const AuthScreen: React.FC = () => {
 
                 {mode === 'register' && (
                   <div>
-                    <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+                    <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
                       Konfirmasi Kata Sandi *
                     </label>
                     <div className="relative">
-                      <Lock className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <Lock className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         type={showPassword ? 'text' : 'password'}
                         required
@@ -305,7 +309,7 @@ export const AuthScreen: React.FC = () => {
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         placeholder="Ulangi kata sandi"
-                        className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                        className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                       />
                     </div>
                   </div>
@@ -334,16 +338,16 @@ export const AuthScreen: React.FC = () => {
               </form>
 
               <div className="relative flex items-center py-1">
-                <div className="flex-grow border-t border-[#232C3D]" />
-                <span className="shrink mx-3 text-[11px] text-[#64748B]">atau</span>
-                <div className="flex-grow border-t border-[#232C3D]" />
+                <div className="flex-grow border-t border-[var(--border-subtle)]" />
+                <span className="shrink mx-3 text-[11px] text-[var(--text-muted)]">atau</span>
+                <div className="flex-grow border-t border-[var(--border-subtle)]" />
               </div>
 
               <button
                 type="button"
                 onClick={handleGoogleLogin}
                 disabled={signingInGoogle || submitting}
-                className="w-full min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0B0F17] hover:bg-[#182030] border border-[#232C3D] disabled:opacity-60 text-[#F8FAFC] font-semibold text-xs inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer"
+                className="w-full min-h-[44px] px-5 py-2.5 rounded-xl bg-[var(--bg-canvas)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-subtle)] disabled:opacity-60 text-[var(--text-primary)] font-semibold text-xs inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer"
               >
                 <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path
@@ -354,7 +358,7 @@ export const AuthScreen: React.FC = () => {
                 {signingInGoogle ? 'Membuka Akun Google...' : 'Masuk dengan Akun Google'}
               </button>
 
-              <p className="text-[11px] text-[#64748B] text-center leading-relaxed">
+              <p className="text-[11px] text-[var(--text-muted)] text-center leading-relaxed">
                 Setiap akun memiliki ruang kerja dan data toko yang terpisah serta terlindungi.
               </p>
             </div>

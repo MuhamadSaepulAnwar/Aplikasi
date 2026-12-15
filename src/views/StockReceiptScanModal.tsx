@@ -388,15 +388,15 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
 
   return (
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-start justify-center p-3 sm:p-5 overflow-y-auto">
-      <div className="bg-[#121824] border border-[#232C3D] rounded-2xl w-full max-w-4xl my-auto overflow-hidden shadow-2xl">
+      <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl w-full max-w-4xl my-auto overflow-hidden shadow-2xl">
         {/* Modal Header */}
-        <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-[#232C3D]">
+        <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-[var(--border-subtle)]">
           <div>
-            <h3 className="text-base font-bold text-[#F8FAFC] flex items-center gap-2">
+            <h3 className="text-base font-bold text-[var(--text-primary)] flex items-center gap-2">
               <Camera className="w-4 h-4 text-sky-400" />
               Scan Nota Supplier & Screenshot Pembelian Online
             </h3>
-            <p className="text-xs text-[#94A3B8] mt-0.5">
+            <p className="text-xs text-[var(--text-secondary)] mt-0.5">
               Foto nota kertas pakai kamera atau unggah screenshot pesanan Shopee / Tokopedia / TikTok Shop untuk otomatis masuk stok bahan.
             </p>
           </div>
@@ -407,7 +407,7 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
               onClose();
             }}
             aria-label="Tutup modal scan nota"
-            className="p-2 rounded-lg hover:bg-[#182030] text-[#94A3B8] hover:text-white cursor-pointer"
+            className="p-2 rounded-lg hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-white cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -446,16 +446,16 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                 <button
                   type="button"
                   onClick={() => void startLiveCamera()}
-                  className="group p-5 rounded-xl bg-[#0B0F17] hover:bg-[#161F2E] border border-[#232C3D] hover:border-sky-500/50 text-left transition-all cursor-pointer space-y-2.5"
+                  className="group p-5 rounded-xl bg-[var(--bg-canvas)] hover:bg-[#161F2E] border border-[var(--border-subtle)] hover:border-sky-500/50 text-left transition-all cursor-pointer space-y-2.5"
                 >
                   <div className="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400">
                     <Camera className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-sm font-bold text-[#F8FAFC]">
+                    <div className="text-sm font-bold text-[var(--text-primary)]">
                       Foto Nota Invoice Supplier (Kamera)
                     </div>
-                    <p className="text-xs text-[#94A3B8] mt-1 leading-relaxed">
+                    <p className="text-xs text-[var(--text-secondary)] mt-1 leading-relaxed">
                       Langsung buka kamera HP atau webcam PC untuk memotret nota kertas / faktur pembelian bahan dari supplier.
                     </p>
                   </div>
@@ -465,16 +465,16 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                 <button
                   type="button"
                   onClick={() => fileUploadRef.current?.click()}
-                  className="group p-5 rounded-xl bg-[#0B0F17] hover:bg-[#161F2E] border border-[#232C3D] hover:border-emerald-500/50 text-left transition-all cursor-pointer space-y-2.5"
+                  className="group p-5 rounded-xl bg-[var(--bg-canvas)] hover:bg-[#161F2E] border border-[var(--border-subtle)] hover:border-emerald-500/50 text-left transition-all cursor-pointer space-y-2.5"
                 >
                   <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
                     <Upload className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-sm font-bold text-[#F8FAFC]">
+                    <div className="text-sm font-bold text-[var(--text-primary)]">
                       Upload Screenshot Belanja Online / Galeri
                     </div>
-                    <p className="text-xs text-[#94A3B8] mt-1 leading-relaxed">
+                    <p className="text-xs text-[var(--text-secondary)] mt-1 leading-relaxed">
                       Pilih screenshot rincian pesanan Shopee, Tokopedia, TikTok Shop, Lazada, atau foto nota dari galeri.
                     </p>
                   </div>
@@ -493,14 +493,14 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                 className={`rounded-xl border-2 border-dashed p-6 text-center transition-colors cursor-pointer ${
                   dragging
                     ? 'border-sky-400 bg-sky-500/10'
-                    : 'border-[#232C3D] bg-[#0B0F17]/60 hover:border-[#384763]'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 hover:border-[#384763]'
                 }`}
               >
-                <ImageIcon className="w-6 h-6 text-[#64748B] mx-auto mb-2" />
-                <div className="text-xs font-semibold text-[#F8FAFC]">
+                <ImageIcon className="w-6 h-6 text-[var(--text-muted)] mx-auto mb-2" />
+                <div className="text-xs font-semibold text-[var(--text-primary)]">
                   Tarik & lepas gambar ke sini, atau tekan <span className="font-mono text-sky-400">Ctrl + V</span> untuk tempel screenshot langsung
                 </div>
-                <p className="text-[11px] text-[#64748B] mt-1">
+                <p className="text-[11px] text-[var(--text-muted)] mt-1">
                   Mendukung JPG, PNG, WebP. Nama bahan, jumlah, satuan, harga beli, dan nama toko akan dibaca otomatis.
                 </p>
               </div>
@@ -510,7 +510,7 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
           {/* STEP 2: LIVE CAMERA VIEWFINDER */}
           {step === 'camera' && (
             <div className="space-y-3">
-              <div className="relative rounded-xl overflow-hidden bg-black border border-[#232C3D] aspect-[4/3] max-h-[60vh] mx-auto flex items-center justify-center">
+              <div className="relative rounded-xl overflow-hidden bg-black border border-[var(--border-subtle)] aspect-[4/3] max-h-[60vh] mx-auto flex items-center justify-center">
                 <video
                   ref={videoRef}
                   autoPlay
@@ -527,7 +527,7 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                     stopCameraStream();
                     setStep('upload');
                   }}
-                  className="min-h-[42px] px-4 py-2 rounded-xl border border-[#232C3D] text-xs font-semibold text-[#94A3B8] hover:text-white cursor-pointer"
+                  className="min-h-[42px] px-4 py-2 rounded-xl border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-secondary)] hover:text-white cursor-pointer"
                 >
                   Kembali
                 </button>
@@ -538,7 +538,7 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                       stopCameraStream();
                       mobileCameraRef.current?.click();
                     }}
-                    className="min-h-[42px] px-3.5 py-2 rounded-xl border border-[#232C3D] bg-[#0B0F17] text-xs font-semibold text-[#F8FAFC] cursor-pointer"
+                    className="min-h-[42px] px-3.5 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs font-semibold text-[var(--text-primary)] cursor-pointer"
                   >
                     Gunakan Kamera Bawaan HP
                   </button>
@@ -562,14 +562,14 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                 <img
                   src={previewUrl}
                   alt="Pratinjau nota"
-                  className="w-40 h-48 object-cover rounded-xl border border-[#232C3D] mx-auto opacity-75"
+                  className="w-40 h-48 object-cover rounded-xl border border-[var(--border-subtle)] mx-auto opacity-75"
                 />
               )}
-              <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#0B0F17] border border-sky-500/30 text-sky-400 text-xs font-semibold">
+              <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[var(--bg-canvas)] border border-sky-500/30 text-sky-400 text-xs font-semibold">
                 <Loader2 className="w-4 h-4 animate-spin" />
                 Membaca daftar item, jumlah, satuan & harga dari gambar...
               </div>
-              <p className="text-xs text-[#94A3B8]">
+              <p className="text-xs text-[var(--text-secondary)]">
                 Otomatis mencocokkan dengan daftar stok bahan Anda dan mengabaikan ongkir/biaya admin.
               </p>
             </div>
@@ -579,13 +579,13 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
           {step === 'review' && (
             <div className="space-y-4">
               {/* Top summary: Thumbnail + Extracted Invoice Metadata */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-start bg-[#0B0F17] border border-[#232C3D] rounded-xl p-4">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-start bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded-xl p-4">
                 {previewUrl && (
                   <div className="md:col-span-3 space-y-2">
                     <img
                       src={previewUrl}
                       alt="Bukti pembelian"
-                      className="w-full h-36 object-contain bg-black/40 rounded-lg border border-[#232C3D]"
+                      className="w-full h-36 object-contain bg-black/40 rounded-lg border border-[var(--border-subtle)]"
                     />
                     <button
                       type="button"
@@ -593,7 +593,7 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                         setErrorMsg('');
                         setStep('upload');
                       }}
-                      className="w-full min-h-[34px] px-2.5 py-1 rounded-lg border border-[#232C3D] hover:bg-[#182030] text-[11px] font-semibold text-[#94A3B8] hover:text-white inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="w-full min-h-[34px] px-2.5 py-1 rounded-lg border border-[var(--border-subtle)] hover:bg-[var(--bg-surface-hover)] text-[11px] font-semibold text-[var(--text-secondary)] hover:text-white inline-flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <RefreshCw className="w-3 h-3" />
                       Ganti / Scan Ulang
@@ -620,7 +620,7 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label className="block text-[11px] font-medium text-[#94A3B8] mb-1">
+                      <label className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
                         Supplier / Nama Toko Online
                       </label>
                       <input
@@ -628,22 +628,22 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                         value={supplier}
                         onChange={(e) => setSupplier(e.target.value)}
                         placeholder="Nama supplier / toko"
-                        className="w-full min-h-[38px] px-3 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC]"
+                        className="w-full min-h-[38px] px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-medium text-[#94A3B8] mb-1">
+                      <label className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
                         Tanggal Pembelian
                       </label>
                       <input
                         type="date"
                         value={purchaseDate}
                         onChange={(e) => setPurchaseDate(e.target.value)}
-                        className="w-full min-h-[38px] px-3 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC]"
+                        className="w-full min-h-[38px] px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-medium text-[#94A3B8] mb-1">
+                      <label className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
                         No. Nota / Pesanan
                       </label>
                       <input
@@ -651,7 +651,7 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                         value={invoiceRef}
                         onChange={(e) => setInvoiceRef(e.target.value)}
                         placeholder="Opsional"
-                        className="w-full min-h-[38px] px-3 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs font-mono text-[#F8FAFC]"
+                        className="w-full min-h-[38px] px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-mono text-[var(--text-primary)]"
                       />
                     </div>
                   </div>
@@ -661,13 +661,13 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
               {/* Editable Extracted Items List */}
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="text-xs font-bold text-[#F8FAFC]">
+                  <div className="text-xs font-bold text-[var(--text-primary)]">
                     Daftar Bahan Terbaca ({selectedRows.length} dari {rows.length} dipilih)
                   </div>
                   <button
                     type="button"
                     onClick={addBlankRow}
-                    className="min-h-[34px] px-3 py-1 rounded-lg bg-[#0B0F17] hover:bg-[#182030] border border-[#232C3D] text-xs font-semibold text-sky-400 inline-flex items-center gap-1 cursor-pointer"
+                    className="min-h-[34px] px-3 py-1 rounded-lg bg-[var(--bg-canvas)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-subtle)] text-xs font-semibold text-sky-400 inline-flex items-center gap-1 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     Tambah Baris
@@ -675,7 +675,7 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                 </div>
 
                 {rows.length === 0 ? (
-                  <div className="p-6 rounded-xl bg-[#0B0F17] border border-[#232C3D] text-center text-xs text-[#94A3B8]">
+                  <div className="p-6 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-center text-xs text-[var(--text-secondary)]">
                     Belum ada baris item. Klik &ldquo;Tambah Baris&rdquo; atau &ldquo;Ganti / Scan Ulang&rdquo;.
                   </div>
                 ) : (
@@ -685,8 +685,8 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                         key={row.rowId}
                         className={`p-3.5 rounded-xl border transition-colors space-y-2.5 ${
                           row.selected
-                            ? 'bg-[#0B0F17] border-[#232C3D]'
-                            : 'bg-[#0B0F17]/40 border-[#1A2233] opacity-60'
+                            ? 'bg-[var(--bg-canvas)] border-[var(--border-subtle)]'
+                            : 'bg-[var(--bg-canvas)]/40 border-[#1A2233] opacity-60'
                         }`}
                       >
                         <div className="flex items-start gap-2.5">
@@ -699,7 +699,7 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                           <div className="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                             {/* Name */}
                             <div className="sm:col-span-5">
-                              <label className="block text-[10px] text-[#94A3B8] mb-1">
+                              <label className="block text-[10px] text-[var(--text-secondary)] mb-1">
                                 Nama Bahan Baku *
                               </label>
                               <input
@@ -707,13 +707,13 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                                 value={row.name}
                                 onChange={(e) => updateRow(row.rowId, 'name', e.target.value)}
                                 placeholder="Nama bahan"
-                                className="w-full min-h-[36px] px-2.5 py-1 rounded-lg bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC]"
+                                className="w-full min-h-[36px] px-2.5 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
                               />
                             </div>
 
                             {/* Target stock action */}
                             <div className="sm:col-span-4">
-                              <label className="block text-[10px] text-[#94A3B8] mb-1">
+                              <label className="block text-[10px] text-[var(--text-secondary)] mb-1">
                                 Tujuan Masuk Stok
                               </label>
                               <select
@@ -721,7 +721,7 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                                 onChange={(e) =>
                                   updateRow(row.rowId, 'matchedMaterialId', e.target.value)
                                 }
-                                className="w-full min-h-[36px] px-2.5 py-1 rounded-lg bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC]"
+                                className="w-full min-h-[36px] px-2.5 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
                               >
                                 <option value="">+ Buat Bahan Baku Baru</option>
                                 {materials.map((m) => (
@@ -735,7 +735,7 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                             {/* Qty + Unit */}
                             <div className="sm:col-span-3 grid grid-cols-2 gap-1.5">
                               <div>
-                                <label className="block text-[10px] text-[#94A3B8] mb-1">Qty</label>
+                                <label className="block text-[10px] text-[var(--text-secondary)] mb-1">Qty</label>
                                 <NumericInput
                                   min={0.1}
                                   allowDecimal
@@ -743,23 +743,23 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                                   value={row.qty}
                                   placeholder="1"
                                   onChange={(val) => updateRow(row.rowId, 'qty', val)}
-                                  className="w-full min-h-[36px] px-2 py-1 rounded-lg bg-[#121824] border border-[#232C3D] text-xs font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                                  className="w-full min-h-[36px] px-2 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-mono text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                                 />
                               </div>
                               <div>
-                                <label className="block text-[10px] text-[#94A3B8] mb-1">Satuan</label>
+                                <label className="block text-[10px] text-[var(--text-secondary)] mb-1">Satuan</label>
                                 <input
                                   type="text"
                                   value={row.unit}
                                   onChange={(e) => updateRow(row.rowId, 'unit', e.target.value)}
-                                  className="w-full min-h-[36px] px-2 py-1 rounded-lg bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC]"
+                                  className="w-full min-h-[36px] px-2 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
                                 />
                               </div>
                             </div>
 
                             {/* Unit price */}
                             <div className="sm:col-span-4">
-                              <label className="block text-[10px] text-[#94A3B8] mb-1">
+                              <label className="block text-[10px] text-[var(--text-secondary)] mb-1">
                                 Harga Beli / {row.unit || 'satuan'} (Rp)
                               </label>
                               <NumericInput
@@ -767,19 +767,19 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                                 value={row.unitPrice}
                                 placeholder="0"
                                 onChange={(val) => updateRow(row.rowId, 'unitPrice', val)}
-                                className="w-full min-h-[36px] px-2.5 py-1 rounded-lg bg-[#121824] border border-[#232C3D] text-xs font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                                className="w-full min-h-[36px] px-2.5 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-mono text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                               />
                             </div>
 
                             {/* Division */}
                             <div className="sm:col-span-3">
-                              <label className="block text-[10px] text-[#94A3B8] mb-1">Divisi</label>
+                              <label className="block text-[10px] text-[var(--text-secondary)] mb-1">Divisi</label>
                               <select
                                 value={row.division}
                                 onChange={(e) =>
                                   updateRow(row.rowId, 'division', e.target.value as Division)
                                 }
-                                className="w-full min-h-[36px] px-2 py-1 rounded-lg bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC]"
+                                className="w-full min-h-[36px] px-2 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
                               >
                                 <option value="sablon">Sablon</option>
                                 <option value="percetakan">Percetakan</option>
@@ -788,7 +788,7 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
 
                             {/* Category */}
                             <div className="sm:col-span-3">
-                              <label className="block text-[10px] text-[#94A3B8] mb-1">Kategori</label>
+                              <label className="block text-[10px] text-[var(--text-secondary)] mb-1">Kategori</label>
                               <select
                                 value={row.category}
                                 onChange={(e) =>
@@ -798,7 +798,7 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                                     e.target.value as MaterialCategory
                                   )
                                 }
-                                className="w-full min-h-[36px] px-2 py-1 rounded-lg bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC]"
+                                className="w-full min-h-[36px] px-2 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
                               >
                                 {(Object.keys(CATEGORY_LABELS) as MaterialCategory[]).map((k) => (
                                   <option key={k} value={k}>
@@ -810,7 +810,7 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
 
                             {/* Line subtotal */}
                             <div className="sm:col-span-2 flex flex-col justify-end text-right">
-                              <div className="text-[10px] text-[#94A3B8]">Subtotal</div>
+                              <div className="text-[10px] text-[var(--text-secondary)]">Subtotal</div>
                               <div className="font-mono font-bold text-xs text-amber-400 tabular-nums py-1.5">
                                 {formatRp(Math.round(row.qty * row.unitPrice))}
                               </div>
@@ -821,7 +821,7 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                             type="button"
                             onClick={() => removeRow(row.rowId)}
                             aria-label="Hapus baris"
-                            className="p-1.5 mt-1 rounded-lg hover:bg-rose-500/15 text-[#64748B] hover:text-rose-400 cursor-pointer shrink-0"
+                            className="p-1.5 mt-1 rounded-lg hover:bg-rose-500/15 text-[var(--text-muted)] hover:text-rose-400 cursor-pointer shrink-0"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -833,9 +833,9 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
               </div>
 
               {/* Cash Ledger Sync Option & Footer */}
-              <div className="p-4 rounded-xl bg-[#0B0F17] border border-[#232C3D] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="p-4 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-2">
-                  <label className="flex items-center gap-2 text-xs text-[#F8FAFC] cursor-pointer">
+                  <label className="flex items-center gap-2 text-xs text-[var(--text-primary)] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={logExpense}
@@ -846,11 +846,11 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                   </label>
                   {logExpense && (
                     <div className="flex items-center gap-2 pl-6">
-                      <span className="text-[11px] text-[#94A3B8]">Metode Bayar:</span>
+                      <span className="text-[11px] text-[var(--text-secondary)]">Metode Bayar:</span>
                       <select
                         value={paymentMethod}
                         onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}
-                        className="px-2.5 py-1 rounded-lg bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC]"
+                        className="px-2.5 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
                       >
                         <option value="transfer">Transfer</option>
                         <option value="tunai">Tunai</option>
@@ -861,7 +861,7 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                 </div>
 
                 <div className="sm:text-right">
-                  <div className="text-[11px] text-[#94A3B8]">Total Nilai Belanja</div>
+                  <div className="text-[11px] text-[var(--text-secondary)]">Total Nilai Belanja</div>
                   <div className="text-lg font-mono font-bold tabular-nums text-amber-400">
                     {formatRp(totalCost)}
                   </div>
@@ -872,7 +872,7 @@ export const StockReceiptScanModal: React.FC<StockReceiptScanModalProps> = ({ on
                 <button
                   type="button"
                   onClick={onClose}
-                  className="min-h-[42px] px-4 py-2 rounded-xl border border-[#232C3D] text-xs font-semibold text-[#94A3B8] hover:text-white cursor-pointer"
+                  className="min-h-[42px] px-4 py-2 rounded-xl border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-secondary)] hover:text-white cursor-pointer"
                 >
                   Batal
                 </button>

@@ -300,8 +300,8 @@ export const CashLedgerView: React.FC = () => {
       {/* Header & Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-[#F8FAFC]">Buku Kas Harian</h2>
-          <p className="text-xs text-[#94A3B8] mt-0.5">
+          <h2 className="text-lg font-bold text-[var(--text-primary)]">Buku Kas Harian</h2>
+          <p className="text-xs text-[var(--text-secondary)] mt-0.5">
             Catat seluruh pemasukan, belanja bahan baku, gaji karyawan, serta biaya lain-lain (listrik, sewa, servis mesin).
           </p>
         </div>
@@ -335,26 +335,26 @@ export const CashLedgerView: React.FC = () => {
 
       {/* Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="bg-[#121824] border border-[#232C3D] rounded-xl px-4 py-3.5">
-          <div className="text-xs text-[#94A3B8]">Total Pemasukan</div>
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl px-4 py-3.5">
+          <div className="text-xs text-[var(--text-secondary)]">Total Pemasukan</div>
           <div className="text-lg font-mono font-bold tabular-nums text-emerald-400 mt-1">
             {formatRp(summary.masuk)}
           </div>
         </div>
-        <div className="bg-[#121824] border border-[#232C3D] rounded-xl px-4 py-3.5">
-          <div className="text-xs text-[#94A3B8]">Total Pengeluaran</div>
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl px-4 py-3.5">
+          <div className="text-xs text-[var(--text-secondary)]">Total Pengeluaran</div>
           <div className="text-lg font-mono font-bold tabular-nums text-rose-400 mt-1">
             {formatRp(summary.keluar)}
           </div>
-          <div className="text-[11px] text-[#94A3B8] mt-0.5 truncate">
+          <div className="text-[11px] text-[var(--text-secondary)] mt-0.5 truncate">
             Bahan {formatRp(summary.bahan)} · Gaji {formatRp(summary.gaji)} · Lain {formatRp(summary.lain)}
           </div>
         </div>
-        <div className="bg-[#121824] border border-[#232C3D] rounded-xl px-4 py-3.5">
-          <div className="text-xs text-[#94A3B8]">Arus Kas Bersih</div>
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl px-4 py-3.5">
+          <div className="text-xs text-[var(--text-secondary)]">Arus Kas Bersih</div>
           <div
             className={`text-lg font-mono font-bold tabular-nums mt-1 ${
-              summary.saldo >= 0 ? 'text-[#F8FAFC]' : 'text-rose-400'
+              summary.saldo >= 0 ? 'text-[var(--text-primary)]' : 'text-rose-400'
             }`}
           >
             {formatRp(summary.saldo)}
@@ -365,13 +365,13 @@ export const CashLedgerView: React.FC = () => {
       {/* Filters */}
       <div className="flex flex-col lg:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari keterangan atau kategori transaksi..."
-            className="w-full min-h-[42px] pl-10 pr-4 py-2 rounded-xl bg-[#121824] border border-[#232C3D] text-sm text-[#F8FAFC] placeholder-[#64748B] focus:outline-none focus:border-sky-500"
+            className="w-full min-h-[42px] pl-10 pr-4 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-sky-500"
           />
         </div>
 
@@ -381,13 +381,13 @@ export const CashLedgerView: React.FC = () => {
             aria-label="Filter bulan"
             value={monthFilter}
             onChange={(e) => setMonthFilter(e.target.value)}
-            className="min-h-[42px] px-3 py-2 rounded-xl bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC]"
+            className="min-h-[42px] px-3 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
           />
           {monthFilter && (
             <button
               type="button"
               onClick={() => setMonthFilter('')}
-              className="min-h-[42px] px-3 py-2 rounded-xl border border-[#232C3D] bg-[#121824] text-xs text-[#94A3B8] hover:text-white"
+              className="min-h-[42px] px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-xs text-[var(--text-secondary)] hover:text-white"
             >
               Semua Bulan
             </button>
@@ -397,7 +397,7 @@ export const CashLedgerView: React.FC = () => {
             aria-label="Filter jenis transaksi"
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value as 'all' | TransactionType)}
-            className="min-h-[42px] px-3 py-2 rounded-xl bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC]"
+            className="min-h-[42px] px-3 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
           >
             <option value="all">Semua Jenis</option>
             <option value="pemasukan">Pemasukan</option>
@@ -408,7 +408,7 @@ export const CashLedgerView: React.FC = () => {
             aria-label="Filter kelompok pos"
             value={groupFilter}
             onChange={(e) => setGroupFilter(e.target.value as 'all' | ExpenseGroup)}
-            className="min-h-[42px] px-3 py-2 rounded-xl bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC]"
+            className="min-h-[42px] px-3 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
           >
             <option value="all">Semua Kelompok</option>
             <option value="penjualan">Penjualan</option>
@@ -421,7 +421,7 @@ export const CashLedgerView: React.FC = () => {
             aria-label="Filter divisi"
             value={divFilter}
             onChange={(e) => setDivFilter(e.target.value as 'all' | CashDivision)}
-            className="min-h-[42px] px-3 py-2 rounded-xl bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC]"
+            className="min-h-[42px] px-3 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
           >
             <option value="all">Semua Divisi</option>
             <option value="percetakan">Percetakan</option>
@@ -433,7 +433,7 @@ export const CashLedgerView: React.FC = () => {
             type="button"
             onClick={handleExportCsv}
             disabled={filtered.length === 0}
-            className="min-h-[42px] px-3.5 py-2 rounded-xl border border-[#232C3D] bg-[#121824] hover:bg-[#182030] disabled:opacity-50 text-xs font-semibold text-[#F8FAFC] inline-flex items-center gap-1.5 whitespace-nowrap"
+            className="min-h-[42px] px-3.5 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] disabled:opacity-50 text-xs font-semibold text-[var(--text-primary)] inline-flex items-center gap-1.5 whitespace-nowrap"
           >
             <Download className="w-3.5 h-3.5 text-sky-400" />
             CSV
@@ -443,18 +443,18 @@ export const CashLedgerView: React.FC = () => {
 
       {/* Transactions Table */}
       {filtered.length === 0 ? (
-        <div className="bg-[#121824] border border-[#232C3D] rounded-xl p-10 text-center space-y-2">
-          <p className="text-sm font-semibold text-[#F8FAFC]">Belum ada transaksi kas</p>
-          <p className="text-xs text-[#94A3B8]">
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-10 text-center space-y-2">
+          <p className="text-sm font-semibold text-[var(--text-primary)]">Belum ada transaksi kas</p>
+          <p className="text-xs text-[var(--text-secondary)]">
             Transaksi otomatis masuk saat Anda mencatat DP/pelunasan order, restok bahan, gaji, atau input manual.
           </p>
         </div>
       ) : (
-        <div className="bg-[#121824] border border-[#232C3D] rounded-xl overflow-hidden">
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#232C3D] text-xs font-semibold text-[#94A3B8] bg-[#0B0F17]/60">
+                <tr className="border-b border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-secondary)] bg-[var(--bg-canvas)]/60">
                   <th className="py-3 px-4">Tanggal</th>
                   <th className="py-3 px-4">Keterangan & Kategori</th>
                   <th className="py-3 px-4">Pos / Divisi</th>
@@ -462,15 +462,15 @@ export const CashLedgerView: React.FC = () => {
                   <th className="py-3 px-4 text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232C3D] text-sm">
+              <tbody className="divide-y divide-[var(--border-subtle)] text-sm">
                 {filtered.map((tx) => (
-                  <tr key={tx.id} className="hover:bg-[#182030]/60 transition-colors">
-                    <td className="py-3 px-4 font-mono text-xs text-[#94A3B8] whitespace-nowrap">
+                  <tr key={tx.id} className="hover:bg-[var(--bg-surface-hover)]/60 transition-colors">
+                    <td className="py-3 px-4 font-mono text-xs text-[var(--text-secondary)] whitespace-nowrap">
                       {formatDateID(tx.date)}
                     </td>
                     <td className="py-3 px-4">
-                      <div className="font-medium text-[#F8FAFC]">{tx.description}</div>
-                      <div className="text-xs text-[#94A3B8] mt-0.5 flex flex-wrap items-center gap-x-1.5">
+                      <div className="font-medium text-[var(--text-primary)]">{tx.description}</div>
+                      <div className="text-xs text-[var(--text-secondary)] mt-0.5 flex flex-wrap items-center gap-x-1.5">
                         <span>{tx.category}</span>
                         <span aria-hidden="true">·</span>
                         <span className="uppercase">{tx.paymentMethod}</span>
@@ -505,8 +505,8 @@ export const CashLedgerView: React.FC = () => {
                         )}
                       </div>
                     </td>
-                    <td className="py-3 px-4 text-xs text-[#94A3B8] whitespace-nowrap">
-                      <div className="text-[#F8FAFC]">{EXPENSE_GROUP_LABELS[tx.expenseGroup]}</div>
+                    <td className="py-3 px-4 text-xs text-[var(--text-secondary)] whitespace-nowrap">
+                      <div className="text-[var(--text-primary)]">{EXPENSE_GROUP_LABELS[tx.expenseGroup]}</div>
                       <div className="capitalize mt-0.5">Divisi {tx.division}</div>
                     </td>
                     <td className="py-3 px-4 text-right whitespace-nowrap">
@@ -530,7 +530,7 @@ export const CashLedgerView: React.FC = () => {
                           type="button"
                           onClick={() => openModal(tx.type, tx)}
                           aria-label="Edit transaksi"
-                          className="min-h-[36px] min-w-[36px] rounded-lg hover:bg-[#232C3D] text-[#94A3B8] hover:text-white inline-flex items-center justify-center"
+                          className="min-h-[36px] min-w-[36px] rounded-lg hover:bg-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-white inline-flex items-center justify-center"
                         >
                           <Edit3 className="w-4 h-4" />
                         </button>
@@ -550,7 +550,7 @@ export const CashLedgerView: React.FC = () => {
                             type="button"
                             onClick={() => setConfirmDeleteId(tx.id)}
                             aria-label="Hapus transaksi"
-                            className="min-h-[36px] min-w-[36px] rounded-lg hover:bg-rose-500/15 text-[#94A3B8] hover:text-rose-400 inline-flex items-center justify-center"
+                            className="min-h-[36px] min-w-[36px] rounded-lg hover:bg-rose-500/15 text-[var(--text-secondary)] hover:text-rose-400 inline-flex items-center justify-center"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -568,15 +568,15 @@ export const CashLedgerView: React.FC = () => {
       {/* Add / Edit Cash Transaction Modal */}
       {showModal && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#121824] border border-[#232C3D] rounded-2xl w-full max-w-lg p-5 space-y-4">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl w-full max-w-lg p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-[#F8FAFC]">
+              <h3 className="text-base font-bold text-[var(--text-primary)]">
                 {editingTx ? 'Edit Transaksi Kas' : 'Catat Transaksi Kas'}
               </h3>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="p-1.5 rounded-lg hover:bg-[#182030] text-[#94A3B8] hover:text-white"
+                className="p-1.5 rounded-lg hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-white"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -584,14 +584,14 @@ export const CashLedgerView: React.FC = () => {
 
             <form onSubmit={handleSubmit} className="space-y-3.5">
               {/* Type Segmented Toggle */}
-              <div className="grid grid-cols-2 p-1 rounded-xl bg-[#0B0F17] border border-[#232C3D]">
+              <div className="grid grid-cols-2 p-1 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)]">
                 <button
                   type="button"
                   onClick={() => handleTypeChange('pemasukan')}
                   className={`py-2 text-xs font-bold rounded-lg transition-colors ${
                     type === 'pemasukan'
                       ? 'bg-emerald-500 text-slate-950'
-                      : 'text-[#94A3B8] hover:text-white'
+                      : 'text-[var(--text-secondary)] hover:text-white'
                   }`}
                 >
                   Pemasukan (+)
@@ -602,7 +602,7 @@ export const CashLedgerView: React.FC = () => {
                   className={`py-2 text-xs font-bold rounded-lg transition-colors ${
                     type === 'pengeluaran'
                       ? 'bg-rose-500 text-white'
-                      : 'text-[#94A3B8] hover:text-white'
+                      : 'text-[var(--text-secondary)] hover:text-white'
                   }`}
                 >
                   Pengeluaran (−)
@@ -611,7 +611,7 @@ export const CashLedgerView: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-1">
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
                     Tanggal *
                   </label>
                   <input
@@ -619,11 +619,11 @@ export const CashLedgerView: React.FC = () => {
                     required
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC]"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-1">
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
                     Nominal (Rp) *
                   </label>
                   <NumericInput
@@ -631,18 +631,18 @@ export const CashLedgerView: React.FC = () => {
                     value={amount}
                     onChange={(val) => setAmount(val)}
                     placeholder="Contoh: 150000"
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm font-mono text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-1">Divisi</label>
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">Divisi</label>
                   <select
                     value={division}
                     onChange={(e) => setDivision(e.target.value as CashDivision)}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC]"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)]"
                   >
                     <option value="percetakan">Percetakan</option>
                     <option value="sablon">Sablon</option>
@@ -652,13 +652,13 @@ export const CashLedgerView: React.FC = () => {
 
                 {type === 'pengeluaran' ? (
                   <div>
-                    <label className="block text-xs font-medium text-[#94A3B8] mb-1">
+                    <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
                       Kelompok Biaya (Laporan Laba Rugi)
                     </label>
                     <select
                       value={expenseGroup}
                       onChange={(e) => handleGroupChange(e.target.value as ExpenseGroup)}
-                      className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC]"
+                      className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)]"
                     >
                       <option value="bahan_baku">Bahan Baku & Produksi</option>
                       <option value="gaji_karyawan">Gaji & Upah Karyawan</option>
@@ -667,13 +667,13 @@ export const CashLedgerView: React.FC = () => {
                   </div>
                 ) : (
                   <div>
-                    <label className="block text-xs font-medium text-[#94A3B8] mb-1">
+                    <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
                       Metode Bayar
                     </label>
                     <select
                       value={paymentMethod}
                       onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}
-                      className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC]"
+                      className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)]"
                     >
                       <option value="transfer">Transfer</option>
                       <option value="tunai">Tunai</option>
@@ -685,7 +685,7 @@ export const CashLedgerView: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-1">
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
                     Kategori *
                   </label>
                   <input
@@ -695,7 +695,7 @@ export const CashLedgerView: React.FC = () => {
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
                     placeholder="Pilih atau ketik kategori..."
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC]"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)]"
                   />
                   <datalist id="cash-category-presets">
                     {activeCategoryPresets.map((c) => (
@@ -706,13 +706,13 @@ export const CashLedgerView: React.FC = () => {
 
                 {type === 'pengeluaran' && (
                   <div>
-                    <label className="block text-xs font-medium text-[#94A3B8] mb-1">
+                    <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
                       Metode Bayar
                     </label>
                     <select
                       value={paymentMethod}
                       onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}
-                      className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC]"
+                      className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)]"
                     >
                       <option value="tunai">Tunai</option>
                       <option value="transfer">Transfer</option>
@@ -729,7 +729,7 @@ export const CashLedgerView: React.FC = () => {
                       Pilih Nama Karyawan yang Kasbon (Otomatis Potong di Slip Gaji) *
                     </label>
                     {employees.length === 0 ? (
-                      <div className="text-xs text-[#94A3B8]">
+                      <div className="text-xs text-[var(--text-secondary)]">
                         Belum ada data karyawan. Tambahkan karyawan dulu di menu Gaji Karyawan.
                       </div>
                     ) : (
@@ -738,7 +738,7 @@ export const CashLedgerView: React.FC = () => {
                         disabled={Boolean(editingTx)}
                         value={kasbonEmployeeId}
                         onChange={(e) => handleSelectKasbonEmployee(e.target.value)}
-                        className="w-full min-h-[40px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-amber-500/40 disabled:opacity-70 text-sm text-[#F8FAFC]"
+                        className="w-full min-h-[40px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-amber-500/40 disabled:opacity-70 text-sm text-[var(--text-primary)]"
                       >
                         <option value="">-- Pilih Karyawan --</option>
                         {employees.map((emp) => (
@@ -751,19 +751,19 @@ export const CashLedgerView: React.FC = () => {
                   </div>
 
                   {kasbonSalaryPreview && (
-                    <div className="p-3 rounded-lg bg-[#0B0F17] border border-[#232C3D] space-y-1 text-xs">
-                      <div className="text-[11px] font-semibold text-[#94A3B8] pb-1 border-b border-[#232C3D]">
+                    <div className="p-3 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] space-y-1 text-xs">
+                      <div className="text-[11px] font-semibold text-[var(--text-secondary)] pb-1 border-b border-[var(--border-subtle)]">
                         Simulasi Slip Gaji — {kasbonSalaryPreview.employee.name} ({kasbonSalaryPreview.monthLabel})
                       </div>
                       <div className="flex justify-between pt-1">
-                        <span className="text-[#94A3B8]">Upah Bulan Berjalan</span>
-                        <span className="font-mono tabular-nums text-[#F8FAFC]">
+                        <span className="text-[var(--text-secondary)]">Upah Bulan Berjalan</span>
+                        <span className="font-mono tabular-nums text-[var(--text-primary)]">
                           {formatRp(kasbonSalaryPreview.earnedMonth)}
                         </span>
                       </div>
                       {kasbonSalaryPreview.prevKasbonTotal > 0 && (
                         <div className="flex justify-between">
-                          <span className="text-[#94A3B8]">Kasbon Sebelumnya</span>
+                          <span className="text-[var(--text-secondary)]">Kasbon Sebelumnya</span>
                           <span className="font-mono tabular-nums text-rose-400">
                             -{formatRp(kasbonSalaryPreview.prevKasbonTotal)}
                           </span>
@@ -777,8 +777,8 @@ export const CashLedgerView: React.FC = () => {
                           </span>
                         </div>
                       )}
-                      <div className="flex justify-between pt-1 border-t border-[#232C3D] font-bold">
-                        <span className="text-[#F8FAFC]">Sisa Gaji Bulan Berjalan</span>
+                      <div className="flex justify-between pt-1 border-t border-[var(--border-subtle)] font-bold">
+                        <span className="text-[var(--text-primary)]">Sisa Gaji Bulan Berjalan</span>
                         <span
                           className={`font-mono tabular-nums ${
                             kasbonSalaryPreview.remainingMonthSalary >= 0
@@ -795,7 +795,7 @@ export const CashLedgerView: React.FC = () => {
               )}
 
               <div>
-                <label className="block text-xs font-medium text-[#94A3B8] mb-1">
+                <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
                   Keterangan Transaksi *
                 </label>
                 <input
@@ -808,7 +808,7 @@ export const CashLedgerView: React.FC = () => {
                       ? 'Contoh: Kasbon Andi — keperluan mendadak'
                       : 'Contoh: Token listrik mesin press & printer bulan ini'
                   }
-                  className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC]"
+                  className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)]"
                 />
               </div>
 
@@ -816,7 +816,7 @@ export const CashLedgerView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="min-h-[42px] px-4 py-2 rounded-lg border border-[#232C3D] text-xs font-semibold text-[#94A3B8]"
+                  className="min-h-[42px] px-4 py-2 rounded-lg border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-secondary)]"
                 >
                   Batal
                 </button>

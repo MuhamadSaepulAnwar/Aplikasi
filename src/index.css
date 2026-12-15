@@ -7,14 +7,33 @@
 }
 
 :root {
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f1f5f9;
+  --border-subtle: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --scrollbar-track: #f1f5f9;
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-thumb-hover: #94a3b8;
+  --shop-accent: #0ea5e9;
+  --shop-accent-soft: rgba(14, 165, 233, 0.14);
+  color-scheme: light;
+}
+
+html.dark {
   --bg-canvas: #0b0f17;
   --bg-surface: #121824;
   --bg-surface-hover: #182030;
   --border-subtle: #232c3d;
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
-  --shop-accent: #0ea5e9;
-  --shop-accent-soft: rgba(14, 165, 233, 0.14);
+  --text-muted: #64748b;
+  --scrollbar-track: #0b0f17;
+  --scrollbar-thumb: #263145;
+  --scrollbar-thumb-hover: #384763;
+  color-scheme: dark;
 }
 
 html,
@@ -29,20 +48,35 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom subtle scrollbars for dark mode */
+/* Custom subtle scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0f17;
+  background: var(--scrollbar-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: #263145;
+  background: var(--scrollbar-thumb);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #384763;
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Improve bright accent text legibility on light surfaces */
+html:not(.dark) .text-sky-400 {
+  color: #0284c7;
+}
+html:not(.dark) .text-emerald-400 {
+  color: #059669;
+}
+html:not(.dark) .text-amber-300,
+html:not(.dark) .text-amber-400 {
+  color: #d97706;
+}
+html:not(.dark) .text-rose-400 {
+  color: #e11d48;
 }
 
 /* Safe area helper for mobile bottom nav */

@@ -132,16 +132,16 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ timeframe, onTimeframe
       {/* Header & 1m - 5y Timeframe Selector */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-[#F8FAFC]">
+          <h2 className="text-lg font-bold text-[var(--text-primary)]">
             Laporan Omset & Profit Bersih per Bulan
           </h2>
-          <p className="text-xs text-[#94A3B8] mt-0.5">
+          <p className="text-xs text-[var(--text-secondary)] mt-0.5">
             Pilih periode 1 bulan hingga 5 tahun terakhir untuk melihat akumulasi omset, potongan biaya lain-lain, dan profit bersih bulanan.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1 p-1 bg-[#121824] border border-[#232C3D] rounded-xl overflow-x-auto">
+          <div className="flex items-center gap-1 p-1 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl overflow-x-auto">
             {TIMEFRAME_OPTIONS.map((opt) => (
               <button
                 key={opt.key}
@@ -150,7 +150,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ timeframe, onTimeframe
                 className={`px-3 py-1.5 min-h-[36px] text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   timeframe === opt.key
                     ? 'bg-sky-500 text-slate-950'
-                    : 'text-[#94A3B8] hover:text-white hover:bg-[#182030]'
+                    : 'text-[var(--text-secondary)] hover:text-white hover:bg-[var(--bg-surface-hover)]'
                 }`}
               >
                 {opt.shortLabel}
@@ -161,7 +161,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ timeframe, onTimeframe
           <button
             type="button"
             onClick={handleExportMonthlyCsv}
-            className="min-h-[42px] px-3.5 py-2 rounded-xl border border-[#232C3D] bg-[#121824] hover:bg-[#182030] text-xs font-semibold text-[#F8FAFC] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+            className="min-h-[42px] px-3.5 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] text-xs font-semibold text-[var(--text-primary)] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <Download className="w-3.5 h-3.5 text-sky-400" />
             Ekspor CSV
@@ -171,32 +171,32 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ timeframe, onTimeframe
 
       {/* 5-Column P&L Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3">
-        <div className="bg-[#121824] border border-[#232C3D] rounded-xl p-4">
-          <div className="text-xs text-[#94A3B8]">Omset ({activeMeta.shortLabel})</div>
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4">
+          <div className="text-xs text-[var(--text-secondary)]">Omset ({activeMeta.shortLabel})</div>
           <div className="text-lg font-mono font-bold tabular-nums text-sky-400 mt-1">
             {formatRp(totals.omset)}
           </div>
         </div>
-        <div className="bg-[#121824] border border-[#232C3D] rounded-xl p-4">
-          <div className="text-xs text-[#94A3B8]">− Bahan Baku</div>
-          <div className="text-lg font-mono font-semibold tabular-nums text-[#F8FAFC] mt-1">
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4">
+          <div className="text-xs text-[var(--text-secondary)]">− Bahan Baku</div>
+          <div className="text-lg font-mono font-semibold tabular-nums text-[var(--text-primary)] mt-1">
             {formatRp(totals.bahanBaku)}
           </div>
         </div>
-        <div className="bg-[#121824] border border-[#232C3D] rounded-xl p-4">
-          <div className="text-xs text-[#94A3B8]">− Gaji Karyawan</div>
-          <div className="text-lg font-mono font-semibold tabular-nums text-[#F8FAFC] mt-1">
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4">
+          <div className="text-xs text-[var(--text-secondary)]">− Gaji Karyawan</div>
+          <div className="text-lg font-mono font-semibold tabular-nums text-[var(--text-primary)] mt-1">
             {formatRp(totals.gajiKaryawan)}
           </div>
         </div>
-        <div className="bg-[#121824] border border-[#232C3D] rounded-xl p-4">
-          <div className="text-xs text-[#94A3B8]">− Biaya Lain-Lain</div>
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4">
+          <div className="text-xs text-[var(--text-secondary)]">− Biaya Lain-Lain</div>
           <div className="text-lg font-mono font-semibold tabular-nums text-amber-400 mt-1">
             {formatRp(totals.biayaLainLain)}
           </div>
         </div>
-        <div className="bg-[#121824] border border-[#232C3D] rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-[#94A3B8]">
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4">
+          <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
             <span>= Profit Bersih</span>
             <span className="font-mono font-semibold">{totals.marginPercent.toFixed(1)}%</span>
           </div>
@@ -211,44 +211,44 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ timeframe, onTimeframe
       </div>
 
       {/* Riwayat HPP P&L Summary */}
-      <div className="bg-[#121824] border border-[#232C3D] rounded-xl p-4 sm:p-5 space-y-3">
+      <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-bold text-[#F8FAFC]">
+            <h3 className="text-sm font-bold text-[var(--text-primary)]">
               Rekap Laba Kotor &amp; Bersih Riwayat HPP ({activeMeta.label})
             </h3>
-            <p className="text-xs text-[#94A3B8]">
+            <p className="text-xs text-[var(--text-secondary)]">
               Berdasarkan {hppTotals.count} catatan HPP order &amp; manual (dipotong modal HPP, gaji borongan &amp; biaya lain-lain).
             </p>
           </div>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-          <div className="p-3 rounded-lg bg-[#0B0F17] border border-[#232C3D]">
-            <div className="text-[11px] text-[#94A3B8]">Penjualan HPP</div>
-            <div className="text-sm font-mono font-bold tabular-nums text-[#F8FAFC] mt-0.5">
+          <div className="p-3 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)]">
+            <div className="text-[11px] text-[var(--text-secondary)]">Penjualan HPP</div>
+            <div className="text-sm font-mono font-bold tabular-nums text-[var(--text-primary)] mt-0.5">
               {formatRp(hppTotals.sellPriceTotal)}
             </div>
           </div>
-          <div className="p-3 rounded-lg bg-[#0B0F17] border border-[#232C3D]">
-            <div className="text-[11px] text-[#94A3B8]">Modal HPP</div>
+          <div className="p-3 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)]">
+            <div className="text-[11px] text-[var(--text-secondary)]">Modal HPP</div>
             <div className="text-sm font-mono font-bold tabular-nums text-amber-400 mt-0.5">
               {formatRp(hppTotals.hppTotal)}
             </div>
           </div>
-          <div className="p-3 rounded-lg bg-[#0B0F17] border border-[#232C3D]">
-            <div className="text-[11px] text-[#94A3B8]">Keuntungan Kotor</div>
+          <div className="p-3 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)]">
+            <div className="text-[11px] text-[var(--text-secondary)]">Keuntungan Kotor</div>
             <div className="text-sm font-mono font-bold tabular-nums text-sky-400 mt-0.5">
               {formatRp(hppTotals.grossProfit)}
             </div>
           </div>
-          <div className="p-3 rounded-lg bg-[#0B0F17] border border-[#232C3D]">
-            <div className="text-[11px] text-[#94A3B8]">Borongan &amp; Lain</div>
+          <div className="p-3 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)]">
+            <div className="text-[11px] text-[var(--text-secondary)]">Borongan &amp; Lain</div>
             <div className="text-sm font-mono font-bold tabular-nums text-rose-400 mt-0.5">
               {formatRp(hppTotals.boronganCost + hppTotals.otherCost)}
             </div>
           </div>
-          <div className="col-span-2 sm:col-span-1 p-3 rounded-lg bg-[#0B0F17] border border-emerald-500/25">
-            <div className="text-[11px] text-[#94A3B8]">Keuntungan Bersih</div>
+          <div className="col-span-2 sm:col-span-1 p-3 rounded-lg bg-[var(--bg-canvas)] border border-emerald-500/25">
+            <div className="text-[11px] text-[var(--text-secondary)]">Keuntungan Bersih</div>
             <div
               className={`text-sm font-mono font-extrabold tabular-nums mt-0.5 ${
                 hppTotals.netProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'
@@ -262,26 +262,26 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ timeframe, onTimeframe
 
       {/* Chart + Division Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div className="lg:col-span-8 bg-[#121824] border border-[#232C3D] rounded-xl p-5 flex flex-col">
-          <h3 className="text-sm font-bold text-[#F8FAFC] mb-1">
+        <div className="lg:col-span-8 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-5 flex flex-col">
+          <h3 className="text-sm font-bold text-[var(--text-primary)] mb-1">
             Grafik Omset & Profit Bersih ({activeMeta.label})
           </h3>
-          <p className="text-xs text-[#94A3B8] mb-4">
+          <p className="text-xs text-[var(--text-secondary)] mb-4">
             Perbandingan langsung antara total pemasukan, total seluruh biaya, dan sisa profit bersih.
           </p>
           <div className="w-full h-64 mt-auto">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 8, right: 8, left: -8, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#232C3D" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" vertical={false} />
                 <XAxis
                   dataKey="label"
-                  stroke="#94A3B8"
+                  stroke="var(--text-secondary)"
                   fontSize={11}
                   tickLine={false}
-                  axisLine={{ stroke: '#232C3D' }}
+                  axisLine={{ stroke: 'var(--border-subtle)' }}
                 />
                 <YAxis
-                  stroke="#94A3B8"
+                  stroke="var(--text-secondary)"
                   fontSize={11}
                   tickLine={false}
                   axisLine={false}
@@ -290,11 +290,11 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ timeframe, onTimeframe
                 <Tooltip
                   cursor={{ fill: 'rgba(148, 163, 184, 0.08)' }}
                   contentStyle={{
-                    backgroundColor: '#0B0F17',
-                    borderColor: '#232C3D',
+                    backgroundColor: 'var(--bg-surface)',
+                    borderColor: 'var(--border-subtle)',
                     borderRadius: '10px',
                     fontSize: '12px',
-                    color: '#F8FAFC',
+                    color: 'var(--text-primary)',
                   }}
                   formatter={(value: unknown) => formatRp(Number(value) || 0)}
                 />
@@ -308,21 +308,21 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ timeframe, onTimeframe
         </div>
 
         {/* Division Omset Split */}
-        <div className="lg:col-span-4 bg-[#121824] border border-[#232C3D] rounded-xl p-5 flex flex-col justify-between gap-4">
+        <div className="lg:col-span-4 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-5 flex flex-col justify-between gap-4">
           <div>
-            <h3 className="text-sm font-bold text-[#F8FAFC]">Kontribusi Omset per Divisi</h3>
-            <p className="text-xs text-[#94A3B8] mt-0.5">Periode {activeMeta.label}</p>
+            <h3 className="text-sm font-bold text-[var(--text-primary)]">Kontribusi Omset per Divisi</h3>
+            <p className="text-xs text-[var(--text-secondary)] mt-0.5">Periode {activeMeta.label}</p>
           </div>
 
           <div className="space-y-4">
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
-                <span className="font-semibold text-[#F8FAFC]">Divisi Sablon</span>
+                <span className="font-semibold text-[var(--text-primary)]">Divisi Sablon</span>
                 <span className="font-mono tabular-nums text-sky-400">
                   {formatRp(totals.omsetSablon)} ({sablonPct.toFixed(1)}%)
                 </span>
               </div>
-              <div className="h-2.5 rounded-full bg-[#0B0F17] overflow-hidden">
+              <div className="h-2.5 rounded-full bg-[var(--bg-canvas)] overflow-hidden">
                 <div
                   className="h-full bg-sky-500 rounded-full"
                   style={{ width: `${Math.min(100, sablonPct)}%` }}
@@ -332,12 +332,12 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ timeframe, onTimeframe
 
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
-                <span className="font-semibold text-[#F8FAFC]">Divisi Percetakan</span>
+                <span className="font-semibold text-[var(--text-primary)]">Divisi Percetakan</span>
                 <span className="font-mono tabular-nums text-emerald-400">
                   {formatRp(totals.omsetPercetakan)} ({cetakPct.toFixed(1)}%)
                 </span>
               </div>
-              <div className="h-2.5 rounded-full bg-[#0B0F17] overflow-hidden">
+              <div className="h-2.5 rounded-full bg-[var(--bg-canvas)] overflow-hidden">
                 <div
                   className="h-full bg-emerald-500 rounded-full"
                   style={{ width: `${Math.min(100, cetakPct)}%` }}
@@ -346,10 +346,10 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ timeframe, onTimeframe
             </div>
           </div>
 
-          <div className="pt-3 border-t border-[#232C3D] text-xs text-[#94A3B8] space-y-1">
+          <div className="pt-3 border-t border-[var(--border-subtle)] text-xs text-[var(--text-secondary)] space-y-1">
             <div className="flex justify-between">
               <span>Rata-rata Omset / Bulan</span>
-              <span className="font-mono font-semibold text-[#F8FAFC] tabular-nums">
+              <span className="font-mono font-semibold text-[var(--text-primary)] tabular-nums">
                 {formatRp(totals.omset / Math.max(1, monthlySeries.length))}
               </span>
             </div>
@@ -368,13 +368,13 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ timeframe, onTimeframe
       </div>
 
       {/* Detailed Monthly Net Profit Table */}
-      <div className="bg-[#121824] border border-[#232C3D] rounded-xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-[#232C3D] flex flex-wrap items-center justify-between gap-2">
+      <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl overflow-hidden">
+        <div className="px-5 py-4 border-b border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-bold text-[#F8FAFC]">
+            <h3 className="text-sm font-bold text-[var(--text-primary)]">
               Tabel Rincian Profit Bersih per Bulan ({monthlyTableRows.length} Bulan)
             </h3>
-            <p className="text-xs text-[#94A3B8] mt-0.5">
+            <p className="text-xs text-[var(--text-secondary)] mt-0.5">
               Profit Bersih = Omset − Bahan Baku − Gaji Karyawan − Biaya Lain-Lain (listrik, sewa, operasional, dll.)
             </p>
           </div>
@@ -382,8 +382,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ timeframe, onTimeframe
 
         <div className="overflow-x-auto max-h-[460px] overflow-y-auto">
           <table className="w-full text-left border-collapse">
-            <thead className="sticky top-0 z-10 bg-[#0B0F17]">
-              <tr className="border-b border-[#232C3D] text-xs font-semibold text-[#94A3B8]">
+            <thead className="sticky top-0 z-10 bg-[var(--bg-canvas)]">
+              <tr className="border-b border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-secondary)]">
                 <th className="py-3 px-4">Bulan</th>
                 <th className="py-3 px-4 text-right">Omset</th>
                 <th className="py-3 px-4 text-right">Bahan Baku</th>
@@ -393,19 +393,19 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ timeframe, onTimeframe
                 <th className="py-3 px-4 text-right">Margin</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#232C3D] text-sm">
+            <tbody className="divide-y divide-[var(--border-subtle)] text-sm">
               {monthlyTableRows.map((row) => (
-                <tr key={row.monthKey} className="hover:bg-[#182030]/60 transition-colors">
-                  <td className="py-3 px-4 font-medium text-[#F8FAFC] whitespace-nowrap">
+                <tr key={row.monthKey} className="hover:bg-[var(--bg-surface-hover)]/60 transition-colors">
+                  <td className="py-3 px-4 font-medium text-[var(--text-primary)] whitespace-nowrap">
                     {row.fullLabel}
                   </td>
                   <td className="py-3 px-4 text-right font-mono tabular-nums text-sky-400 whitespace-nowrap">
                     {formatRp(row.omset)}
                   </td>
-                  <td className="py-3 px-4 text-right font-mono tabular-nums text-[#94A3B8] whitespace-nowrap">
+                  <td className="py-3 px-4 text-right font-mono tabular-nums text-[var(--text-secondary)] whitespace-nowrap">
                     {formatRp(row.bahanBaku)}
                   </td>
-                  <td className="py-3 px-4 text-right font-mono tabular-nums text-[#94A3B8] whitespace-nowrap">
+                  <td className="py-3 px-4 text-right font-mono tabular-nums text-[var(--text-secondary)] whitespace-nowrap">
                     {formatRp(row.gajiKaryawan)}
                   </td>
                   <td className="py-3 px-4 text-right font-mono tabular-nums text-amber-400 whitespace-nowrap">
@@ -418,22 +418,22 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ timeframe, onTimeframe
                   >
                     {formatRp(row.profitBersih)}
                   </td>
-                  <td className="py-3 px-4 text-right font-mono text-xs tabular-nums text-[#94A3B8] whitespace-nowrap">
+                  <td className="py-3 px-4 text-right font-mono text-xs tabular-nums text-[var(--text-secondary)] whitespace-nowrap">
                     {row.omset > 0 ? `${row.marginPercent.toFixed(1)}%` : '-'}
                   </td>
                 </tr>
               ))}
             </tbody>
-            <tfoot className="sticky bottom-0 bg-[#0B0F17] border-t-2 border-[#232C3D] font-bold text-sm">
+            <tfoot className="sticky bottom-0 bg-[var(--bg-canvas)] border-t-2 border-[var(--border-subtle)] font-bold text-sm">
               <tr>
-                <td className="py-3.5 px-4 text-[#F8FAFC]">TOTAL ({activeMeta.shortLabel})</td>
+                <td className="py-3.5 px-4 text-[var(--text-primary)]">TOTAL ({activeMeta.shortLabel})</td>
                 <td className="py-3.5 px-4 text-right font-mono tabular-nums text-sky-400 whitespace-nowrap">
                   {formatRp(totals.omset)}
                 </td>
-                <td className="py-3.5 px-4 text-right font-mono tabular-nums text-[#F8FAFC] whitespace-nowrap">
+                <td className="py-3.5 px-4 text-right font-mono tabular-nums text-[var(--text-primary)] whitespace-nowrap">
                   {formatRp(totals.bahanBaku)}
                 </td>
-                <td className="py-3.5 px-4 text-right font-mono tabular-nums text-[#F8FAFC] whitespace-nowrap">
+                <td className="py-3.5 px-4 text-right font-mono tabular-nums text-[var(--text-primary)] whitespace-nowrap">
                   {formatRp(totals.gajiKaryawan)}
                 </td>
                 <td className="py-3.5 px-4 text-right font-mono tabular-nums text-amber-400 whitespace-nowrap">
@@ -446,7 +446,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ timeframe, onTimeframe
                 >
                   {formatRp(totals.profitBersih)}
                 </td>
-                <td className="py-3.5 px-4 text-right font-mono text-xs tabular-nums text-[#F8FAFC] whitespace-nowrap">
+                <td className="py-3.5 px-4 text-right font-mono text-xs tabular-nums text-[var(--text-primary)] whitespace-nowrap">
                   {totals.marginPercent.toFixed(1)}%
                 </td>
               </tr>
@@ -456,22 +456,22 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ timeframe, onTimeframe
       </div>
 
       {/* Best-Selling Products Full Table */}
-      <div className="bg-[#121824] border border-[#232C3D] rounded-xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-[#232C3D] flex items-center gap-2">
+      <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl overflow-hidden">
+        <div className="px-5 py-4 border-b border-[var(--border-subtle)] flex items-center gap-2">
           <Trophy className="w-4 h-4 text-amber-400" />
-          <h3 className="text-sm font-bold text-[#F8FAFC]">
+          <h3 className="text-sm font-bold text-[var(--text-primary)]">
             Peringkat Produk Terlaris ({activeMeta.label})
           </h3>
         </div>
         {bestSellers.length === 0 ? (
-          <div className="p-8 text-center text-xs text-[#94A3B8]">
+          <div className="p-8 text-center text-xs text-[var(--text-secondary)]">
             Belum ada data penjualan produk pada periode {activeMeta.label}.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#232C3D] text-xs font-semibold text-[#94A3B8] bg-[#0B0F17]/60">
+                <tr className="border-b border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-secondary)] bg-[var(--bg-canvas)]/60">
                   <th className="py-3 px-4">#</th>
                   <th className="py-3 px-4">Nama Produk / Layanan</th>
                   <th className="py-3 px-4 text-right">Terjual</th>
@@ -480,20 +480,20 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ timeframe, onTimeframe
                   <th className="py-3 px-4 text-right">Estimasi Laba Kotor</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232C3D] text-sm">
+              <tbody className="divide-y divide-[var(--border-subtle)] text-sm">
                 {bestSellers.map((item, idx) => (
-                  <tr key={item.key} className="hover:bg-[#182030]/60 transition-colors">
-                    <td className="py-3 px-4 font-mono text-xs font-bold text-[#94A3B8]">
+                  <tr key={item.key} className="hover:bg-[var(--bg-surface-hover)]/60 transition-colors">
+                    <td className="py-3 px-4 font-mono text-xs font-bold text-[var(--text-secondary)]">
                       {String(idx + 1).padStart(2, '0')}
                     </td>
                     <td className="py-3 px-4">
-                      <div className="font-semibold text-[#F8FAFC]">{item.name}</div>
-                      <div className="text-xs text-[#94A3B8] capitalize">Divisi {item.division}</div>
+                      <div className="font-semibold text-[var(--text-primary)]">{item.name}</div>
+                      <div className="text-xs text-[var(--text-secondary)] capitalize">Divisi {item.division}</div>
                     </td>
-                    <td className="py-3 px-4 text-right font-mono tabular-nums text-[#F8FAFC] whitespace-nowrap">
+                    <td className="py-3 px-4 text-right font-mono tabular-nums text-[var(--text-primary)] whitespace-nowrap">
                       {item.totalQty} {item.unit}
                     </td>
-                    <td className="py-3 px-4 text-right font-mono tabular-nums text-[#94A3B8] whitespace-nowrap">
+                    <td className="py-3 px-4 text-right font-mono tabular-nums text-[var(--text-secondary)] whitespace-nowrap">
                       {item.orderCount}x
                     </td>
                     <td className="py-3 px-4 text-right font-mono font-bold tabular-nums text-sky-400 whitespace-nowrap">

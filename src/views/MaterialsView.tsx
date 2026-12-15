@@ -157,8 +157,8 @@ export const MaterialsView: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-[#F8FAFC]">Stok Bahan Baku Cetak & Sablon</h2>
-          <p className="text-xs text-[#94A3B8] mt-0.5">
+          <h2 className="text-lg font-bold text-[var(--text-primary)]">Stok Bahan Baku Cetak & Sablon</h2>
+          <p className="text-xs text-[var(--text-secondary)] mt-0.5">
             Pantau stok tinta, kaos polos, kertas, banner, dan film DTF — scan nota supplier atau screenshot belanja online langsung masuk stok.
           </p>
         </div>
@@ -166,7 +166,7 @@ export const MaterialsView: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowScanner(true)}
-            className="min-h-[42px] px-4 py-2 rounded-xl bg-[#121824] hover:bg-[#182030] border border-sky-500/40 text-sky-400 font-bold text-xs inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+            className="min-h-[42px] px-4 py-2 rounded-xl bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-sky-500/40 text-sky-400 font-bold text-xs inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
           >
             <Camera className="w-4 h-4" />
             Scan Nota / Screenshot
@@ -184,14 +184,14 @@ export const MaterialsView: React.FC = () => {
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="bg-[#121824] border border-[#232C3D] rounded-xl px-4 py-3.5">
-          <div className="text-xs text-[#94A3B8]">Total Jenis Bahan</div>
-          <div className="text-lg font-mono font-bold tabular-nums text-[#F8FAFC] mt-1">
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl px-4 py-3.5">
+          <div className="text-xs text-[var(--text-secondary)]">Total Jenis Bahan</div>
+          <div className="text-lg font-mono font-bold tabular-nums text-[var(--text-primary)] mt-1">
             {materials.length} item
           </div>
         </div>
-        <div className="bg-[#121824] border border-[#232C3D] rounded-xl px-4 py-3.5">
-          <div className="text-xs text-[#94A3B8]">Perlu Restok (Menipis / Habis)</div>
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl px-4 py-3.5">
+          <div className="text-xs text-[var(--text-secondary)]">Perlu Restok (Menipis / Habis)</div>
           <div
             className={`text-lg font-mono font-bold tabular-nums mt-1 ${
               lowCount > 0 ? 'text-amber-400' : 'text-emerald-400'
@@ -200,9 +200,9 @@ export const MaterialsView: React.FC = () => {
             {lowCount} bahan
           </div>
         </div>
-        <div className="bg-[#121824] border border-[#232C3D] rounded-xl px-4 py-3.5">
-          <div className="text-xs text-[#94A3B8]">Estimasi Nilai Aset Stok</div>
-          <div className="text-lg font-mono font-bold tabular-nums text-[#F8FAFC] mt-1">
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl px-4 py-3.5">
+          <div className="text-xs text-[var(--text-secondary)]">Estimasi Nilai Aset Stok</div>
+          <div className="text-lg font-mono font-bold tabular-nums text-[var(--text-primary)] mt-1">
             {formatRp(inventoryValue)}
           </div>
         </div>
@@ -211,24 +211,24 @@ export const MaterialsView: React.FC = () => {
       {/* Filters */}
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari tinta, kaos polos, roll flexi, atau supplier..."
-            className="w-full min-h-[42px] pl-10 pr-4 py-2 rounded-xl bg-[#121824] border border-[#232C3D] text-sm text-[#F8FAFC] placeholder-[#64748B] focus:outline-none focus:border-sky-500"
+            className="w-full min-h-[42px] pl-10 pr-4 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-sky-500"
           />
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1 p-1 bg-[#121824] border border-[#232C3D] rounded-xl">
+          <div className="flex items-center gap-1 p-1 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl">
             {(['all', 'percetakan', 'sablon'] as const).map((d) => (
               <button
                 key={d}
                 type="button"
                 onClick={() => setDivFilter(d)}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-lg capitalize whitespace-nowrap ${
-                  divFilter === d ? 'bg-[#232C3D] text-white' : 'text-[#94A3B8] hover:text-white'
+                  divFilter === d ? 'bg-[var(--border-subtle)] text-white' : 'text-[var(--text-secondary)] hover:text-white'
                 }`}
               >
                 {d === 'all' ? 'Semua' : d}
@@ -241,7 +241,7 @@ export const MaterialsView: React.FC = () => {
             className={`min-h-[40px] px-3.5 py-2 rounded-xl border text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap ${
               lowOnly
                 ? 'bg-amber-500/15 border-amber-500/40 text-amber-400'
-                : 'bg-[#121824] border-[#232C3D] text-[#94A3B8] hover:text-white'
+                : 'bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-white'
             }`}
           >
             <AlertTriangle className="w-3.5 h-3.5" />
@@ -252,9 +252,9 @@ export const MaterialsView: React.FC = () => {
 
       {/* Materials Table */}
       {filtered.length === 0 ? (
-        <div className="bg-[#121824] border border-[#232C3D] rounded-xl p-10 text-center space-y-3">
-          <p className="text-sm font-semibold text-[#F8FAFC]">Belum ada data bahan baku</p>
-          <p className="text-xs text-[#94A3B8]">
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-10 text-center space-y-3">
+          <p className="text-sm font-semibold text-[var(--text-primary)]">Belum ada data bahan baku</p>
+          <p className="text-xs text-[var(--text-secondary)]">
             Tambahkan bahan seperti Kaos Polos Combed 30s, Tinta Plastisol, atau Roll Flexi agar stok selalu terpantau.
           </p>
           <button
@@ -267,11 +267,11 @@ export const MaterialsView: React.FC = () => {
           </button>
         </div>
       ) : (
-        <div className="bg-[#121824] border border-[#232C3D] rounded-xl overflow-hidden">
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#232C3D] text-xs font-semibold text-[#94A3B8] bg-[#0B0F17]/60">
+                <tr className="border-b border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-secondary)] bg-[var(--bg-canvas)]/60">
                   <th className="py-3 px-4">Nama Bahan & Kategori</th>
                   <th className="py-3 px-4">Supplier</th>
                   <th className="py-3 px-4 text-right">Harga Beli</th>
@@ -279,24 +279,24 @@ export const MaterialsView: React.FC = () => {
                   <th className="py-3 px-4 text-right">Mutasi & Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232C3D] text-sm">
+              <tbody className="divide-y divide-[var(--border-subtle)] text-sm">
                 {filtered.map((mat) => {
                   const isOut = mat.stock <= 0;
                   const isLow = mat.stock <= mat.minStock;
                   return (
-                    <tr key={mat.id} className="hover:bg-[#182030]/60 transition-colors">
+                    <tr key={mat.id} className="hover:bg-[var(--bg-surface-hover)]/60 transition-colors">
                       <td className="py-3.5 px-4">
-                        <div className="font-semibold text-[#F8FAFC]">{mat.name}</div>
-                        <div className="text-xs text-[#94A3B8] mt-0.5">
+                        <div className="font-semibold text-[var(--text-primary)]">{mat.name}</div>
+                        <div className="text-xs text-[var(--text-secondary)] mt-0.5">
                           <span className="capitalize">{mat.division}</span>
                           <span className="mx-1.5" aria-hidden="true">·</span>
                           <span>{CATEGORY_LABELS[mat.category]}</span>
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 text-xs text-[#94A3B8]">
+                      <td className="py-3.5 px-4 text-xs text-[var(--text-secondary)]">
                         {mat.supplier || '-'}
                       </td>
-                      <td className="py-3.5 px-4 text-right font-mono text-xs tabular-nums text-[#F8FAFC] whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-right font-mono text-xs tabular-nums text-[var(--text-primary)] whitespace-nowrap">
                         {formatRp(mat.lastBuyPrice)}/{mat.unit}
                       </td>
                       <td className="py-3.5 px-4 text-right whitespace-nowrap">
@@ -311,7 +311,7 @@ export const MaterialsView: React.FC = () => {
                         >
                           {mat.stock} {mat.unit}
                         </div>
-                        <div className="text-[11px] text-[#94A3B8]">
+                        <div className="text-[11px] text-[var(--text-secondary)]">
                           {isOut ? 'Habis' : isLow ? 'Perlu Restok' : 'Aman'} · Min {mat.minStock}
                         </div>
                       </td>
@@ -329,7 +329,7 @@ export const MaterialsView: React.FC = () => {
                             type="button"
                             onClick={() => openAdjust(mat, 'out')}
                             disabled={mat.stock <= 0}
-                            className="min-h-[36px] px-2.5 py-1.5 rounded-lg bg-[#0B0F17] hover:bg-[#1E293B] border border-[#232C3D] disabled:opacity-40 text-[#F8FAFC] text-xs font-semibold inline-flex items-center gap-1"
+                            className="min-h-[36px] px-2.5 py-1.5 rounded-lg bg-[var(--bg-canvas)] hover:bg-[#1E293B] border border-[var(--border-subtle)] disabled:opacity-40 text-[var(--text-primary)] text-xs font-semibold inline-flex items-center gap-1"
                           >
                             <Minus className="w-3.5 h-3.5 text-amber-400" />
                             Pakai
@@ -338,7 +338,7 @@ export const MaterialsView: React.FC = () => {
                             type="button"
                             onClick={() => openForm(mat)}
                             aria-label="Edit bahan"
-                            className="min-h-[36px] min-w-[36px] rounded-lg hover:bg-[#232C3D] text-[#94A3B8] hover:text-white inline-flex items-center justify-center"
+                            className="min-h-[36px] min-w-[36px] rounded-lg hover:bg-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-white inline-flex items-center justify-center"
                           >
                             <Edit3 className="w-4 h-4" />
                           </button>
@@ -358,7 +358,7 @@ export const MaterialsView: React.FC = () => {
                               type="button"
                               onClick={() => setConfirmDeleteId(mat.id)}
                               aria-label="Hapus bahan"
-                              className="min-h-[36px] min-w-[36px] rounded-lg hover:bg-rose-500/15 text-[#94A3B8] hover:text-rose-400 inline-flex items-center justify-center"
+                              className="min-h-[36px] min-w-[36px] rounded-lg hover:bg-rose-500/15 text-[var(--text-secondary)] hover:text-rose-400 inline-flex items-center justify-center"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -377,15 +377,15 @@ export const MaterialsView: React.FC = () => {
       {/* Add / Edit Material Modal */}
       {showForm && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#121824] border border-[#232C3D] rounded-2xl w-full max-w-lg p-5 space-y-4">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl w-full max-w-lg p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-[#F8FAFC]">
+              <h3 className="text-base font-bold text-[var(--text-primary)]">
                 {editing ? 'Edit Bahan Baku' : 'Tambah Bahan Baku Baru'}
               </h3>
               <button
                 type="button"
                 onClick={() => setShowForm(false)}
-                className="p-1.5 rounded-lg hover:bg-[#182030] text-[#94A3B8] hover:text-white"
+                className="p-1.5 rounded-lg hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-white"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -393,7 +393,7 @@ export const MaterialsView: React.FC = () => {
 
             <form onSubmit={handleSubmitForm} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-medium text-[#94A3B8] mb-1">
+                <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
                   Nama Bahan *
                 </label>
                 <input
@@ -402,28 +402,28 @@ export const MaterialsView: React.FC = () => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Contoh: Kaos Polos Combed 30s Hitam (L)"
-                  className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC]"
+                  className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-1">Divisi</label>
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">Divisi</label>
                   <select
                     value={division}
                     onChange={(e) => setDivision(e.target.value as Division)}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC]"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)]"
                   >
                     <option value="sablon">Sablon</option>
                     <option value="percetakan">Percetakan</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-1">Kategori</label>
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">Kategori</label>
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value as MaterialCategory)}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC]"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)]"
                   >
                     {(Object.keys(CATEGORY_LABELS) as MaterialCategory[]).map((k) => (
                       <option key={k} value={k}>
@@ -436,43 +436,43 @@ export const MaterialsView: React.FC = () => {
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-1">Stok Awal</label>
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">Stok Awal</label>
                   <NumericInput
                     min={0}
                     allowDecimal
                     value={stock}
                     placeholder="0"
                     onChange={(val) => setStock(val)}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm font-mono text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-1">Stok Min</label>
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">Stok Min</label>
                   <NumericInput
                     min={0}
                     allowDecimal
                     value={minStock}
                     placeholder="0"
                     onChange={(val) => setMinStock(val)}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm font-mono text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-1">Satuan *</label>
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">Satuan *</label>
                   <input
                     type="text"
                     required
                     value={unit}
                     onChange={(e) => setUnit(e.target.value)}
                     placeholder="pcs / kg / roll"
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC]"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-1">
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
                     Harga Beli / Satuan (Rp)
                   </label>
                   <NumericInput
@@ -480,17 +480,17 @@ export const MaterialsView: React.FC = () => {
                     value={lastBuyPrice}
                     placeholder="0"
                     onChange={(val) => setLastBuyPrice(val)}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm font-mono text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-1">Supplier</label>
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">Supplier</label>
                   <input
                     type="text"
                     value={supplier}
                     onChange={(e) => setSupplier(e.target.value)}
                     placeholder="Nama toko / supplier"
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC]"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)]"
                   />
                 </div>
               </div>
@@ -499,7 +499,7 @@ export const MaterialsView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowForm(false)}
-                  className="min-h-[42px] px-4 py-2 rounded-lg border border-[#232C3D] text-xs font-semibold text-[#94A3B8]"
+                  className="min-h-[42px] px-4 py-2 rounded-lg border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-secondary)]"
                 >
                   Batal
                 </button>
@@ -519,25 +519,25 @@ export const MaterialsView: React.FC = () => {
       {/* Stock Adjustment Modal */}
       {adjustTarget && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#121824] border border-[#232C3D] rounded-2xl w-full max-w-md p-5 space-y-4">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl w-full max-w-md p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-[#F8FAFC]">
+              <h3 className="text-base font-bold text-[var(--text-primary)]">
                 {adjustTarget.mode === 'in' ? 'Restok / Bahan Masuk' : 'Catat Pemakaian Produksi'}
               </h3>
               <button
                 type="button"
                 onClick={() => setAdjustTarget(null)}
-                className="p-1.5 rounded-lg hover:bg-[#182030] text-[#94A3B8] hover:text-white"
+                className="p-1.5 rounded-lg hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-white"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-3 rounded-xl bg-[#0B0F17] border border-[#232C3D] text-xs">
-              <div className="font-semibold text-[#F8FAFC]">{adjustTarget.material.name}</div>
-              <div className="text-[#94A3B8] mt-0.5">
+            <div className="p-3 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-xs">
+              <div className="font-semibold text-[var(--text-primary)]">{adjustTarget.material.name}</div>
+              <div className="text-[var(--text-secondary)] mt-0.5">
                 Stok saat ini:{' '}
-                <span className="font-mono font-bold text-[#F8FAFC]">
+                <span className="font-mono font-bold text-[var(--text-primary)]">
                   {adjustTarget.material.stock} {adjustTarget.material.unit}
                 </span>
               </div>
@@ -545,7 +545,7 @@ export const MaterialsView: React.FC = () => {
 
             <form onSubmit={handleSubmitAdjust} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-medium text-[#94A3B8] mb-1">
+                <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
                   Jumlah ({adjustTarget.material.unit}) *
                 </label>
                 <NumericInput
@@ -556,7 +556,7 @@ export const MaterialsView: React.FC = () => {
                   value={adjQty}
                   placeholder="1"
                   onChange={(val) => setAdjQty(val)}
-                  className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                  className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm font-mono text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                 />
               </div>
 
@@ -564,7 +564,7 @@ export const MaterialsView: React.FC = () => {
                 <>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-medium text-[#94A3B8] mb-1">
+                      <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
                         Harga Beli / {adjustTarget.material.unit}
                       </label>
                       <NumericInput
@@ -572,28 +572,28 @@ export const MaterialsView: React.FC = () => {
                         value={adjPrice}
                         placeholder="0"
                         onChange={(val) => setAdjPrice(val)}
-                        className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                        className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm font-mono text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#94A3B8] mb-1">Tanggal</label>
+                      <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">Tanggal</label>
                       <input
                         type="date"
                         value={adjDate}
                         onChange={(e) => setAdjDate(e.target.value)}
-                        className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC]"
+                        className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)]"
                       />
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-lg bg-[#0B0F17] border border-[#232C3D] flex justify-between text-xs">
-                    <span className="text-[#94A3B8]">Total Belanja Bahan</span>
+                  <div className="p-3 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] flex justify-between text-xs">
+                    <span className="text-[var(--text-secondary)]">Total Belanja Bahan</span>
                     <span className="font-mono font-bold text-amber-400">
                       {formatRp(Math.round(adjQty * adjPrice))}
                     </span>
                   </div>
 
-                  <label className="flex items-center gap-2 text-xs text-[#F8FAFC] cursor-pointer">
+                  <label className="flex items-center gap-2 text-xs text-[var(--text-primary)] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={adjLogCash}
@@ -605,13 +605,13 @@ export const MaterialsView: React.FC = () => {
 
                   {adjLogCash && (
                     <div>
-                      <label className="block text-xs font-medium text-[#94A3B8] mb-1">
+                      <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
                         Metode Bayar
                       </label>
                       <select
                         value={adjMethod}
                         onChange={(e) => setAdjMethod(e.target.value as PaymentMethod)}
-                        className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC]"
+                        className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)]"
                       >
                         <option value="transfer">Transfer</option>
                         <option value="tunai">Tunai</option>
@@ -626,7 +626,7 @@ export const MaterialsView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setAdjustTarget(null)}
-                  className="min-h-[42px] px-4 py-2 rounded-lg border border-[#232C3D] text-xs font-semibold text-[#94A3B8]"
+                  className="min-h-[42px] px-4 py-2 rounded-lg border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-secondary)]"
                 >
                   Batal
                 </button>

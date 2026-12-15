@@ -658,8 +658,8 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
       {/* Header & Primary Action */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-[#F8FAFC]">Order Pelanggan, DP & Nota</h2>
-          <p className="text-xs text-[#94A3B8] mt-0.5">
+          <h2 className="text-lg font-bold text-[var(--text-primary)]">Order Pelanggan, DP & Nota</h2>
+          <p className="text-xs text-[var(--text-secondary)] mt-0.5">
             Pilih produk dari katalog untuk isi harga & HPP otomatis, catat DP/pelunasan, lalu cetak nota berlogo toko.
           </p>
         </div>
@@ -675,20 +675,20 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
 
       {/* Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="bg-[#121824] border border-[#232C3D] rounded-xl px-4 py-3.5">
-          <div className="text-xs text-[#94A3B8]">Total Nilai Order ({filteredOrders.length})</div>
-          <div className="text-lg font-mono font-bold tabular-nums text-[#F8FAFC] mt-1">
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl px-4 py-3.5">
+          <div className="text-xs text-[var(--text-secondary)]">Total Nilai Order ({filteredOrders.length})</div>
+          <div className="text-lg font-mono font-bold tabular-nums text-[var(--text-primary)] mt-1">
             {formatRp(filteredTotals.total)}
           </div>
         </div>
-        <div className="bg-[#121824] border border-[#232C3D] rounded-xl px-4 py-3.5">
-          <div className="text-xs text-[#94A3B8]">Total DP & Pelunasan Masuk</div>
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl px-4 py-3.5">
+          <div className="text-xs text-[var(--text-secondary)]">Total DP & Pelunasan Masuk</div>
           <div className="text-lg font-mono font-bold tabular-nums text-emerald-400 mt-1">
             {formatRp(filteredTotals.paid)}
           </div>
         </div>
-        <div className="bg-[#121824] border border-[#232C3D] rounded-xl px-4 py-3.5">
-          <div className="text-xs text-[#94A3B8]">Sisa Belum Lunas (Piutang)</div>
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl px-4 py-3.5">
+          <div className="text-xs text-[var(--text-secondary)]">Sisa Belum Lunas (Piutang)</div>
           <div className="text-lg font-mono font-bold tabular-nums text-amber-400 mt-1">
             {formatRp(filteredTotals.remaining)}
           </div>
@@ -698,18 +698,18 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
       {/* Filter Bar */}
       <div className="flex flex-col lg:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari pelanggan, nomor nota, atau item pesanan..."
-            className="w-full min-h-[42px] pl-10 pr-4 py-2 rounded-xl bg-[#121824] border border-[#232C3D] text-sm text-[#F8FAFC] placeholder-[#64748B] focus:outline-none focus:border-sky-500"
+            className="w-full min-h-[42px] pl-10 pr-4 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-sky-500"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1 p-1 bg-[#121824] border border-[#232C3D] rounded-xl">
+          <div className="flex items-center gap-1 p-1 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl">
             {(['all', 'belum_bayar', 'dp', 'lunas'] as const).map((st) => (
               <button
                 key={st}
@@ -718,7 +718,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                 className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
                   statusFilter === st
                     ? 'bg-sky-500 text-slate-950'
-                    : 'text-[#94A3B8] hover:text-white'
+                    : 'text-[var(--text-secondary)] hover:text-white'
                 }`}
               >
                 {st === 'all' ? 'Semua' : PAYMENT_LABELS[st]}
@@ -726,7 +726,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
             ))}
           </div>
 
-          <div className="flex items-center gap-1 p-1 bg-[#121824] border border-[#232C3D] rounded-xl">
+          <div className="flex items-center gap-1 p-1 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl">
             {(['all', 'percetakan', 'sablon'] as const).map((div) => (
               <button
                 key={div}
@@ -734,8 +734,8 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                 onClick={() => setDivisionFilter(div)}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors capitalize whitespace-nowrap ${
                   divisionFilter === div
-                    ? 'bg-[#232C3D] text-white'
-                    : 'text-[#94A3B8] hover:text-white'
+                    ? 'bg-[var(--border-subtle)] text-white'
+                    : 'text-[var(--text-secondary)] hover:text-white'
                 }`}
               >
                 {div === 'all' ? 'Semua Divisi' : div}
@@ -750,8 +750,8 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
               overdueOnly
                 ? 'bg-rose-500/20 border-rose-500/50 text-rose-300'
                 : overdueCount > 0
-                  ? 'bg-[#121824] border-rose-500/35 text-rose-400 hover:bg-rose-500/10'
-                  : 'bg-[#121824] border-[#232C3D] text-[#94A3B8] hover:text-white'
+                  ? 'bg-[var(--bg-surface)] border-rose-500/35 text-rose-400 hover:bg-rose-500/10'
+                  : 'bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-white'
             }`}
           >
             <BellRing className="w-3.5 h-3.5" />
@@ -762,9 +762,9 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
 
       {/* Orders List / Table */}
       {filteredOrders.length === 0 ? (
-        <div className="bg-[#121824] border border-[#232C3D] rounded-xl p-10 text-center space-y-3">
-          <p className="text-sm font-semibold text-[#F8FAFC]">Belum ada order yang cocok</p>
-          <p className="text-xs text-[#94A3B8] max-w-md mx-auto">
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-10 text-center space-y-3">
+          <p className="text-sm font-semibold text-[var(--text-primary)]">Belum ada order yang cocok</p>
+          <p className="text-xs text-[var(--text-secondary)] max-w-md mx-auto">
             Tambahkan order percetakan atau sablon baru lengkap dengan DP dan estimasi selesai.
           </p>
           <button
@@ -777,11 +777,11 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
           </button>
         </div>
       ) : (
-        <div className="bg-[#121824] border border-[#232C3D] rounded-xl overflow-hidden">
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#232C3D] text-xs font-semibold text-[#94A3B8] bg-[#0B0F17]/60">
+                <tr className="border-b border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-secondary)] bg-[var(--bg-canvas)]/60">
                   <th className="py-3 px-4">Nota & Pelanggan</th>
                   <th className="py-3 px-4">Pesanan</th>
                   <th className="py-3 px-4">Produksi</th>
@@ -790,14 +790,14 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                   <th className="py-3 px-4 text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232C3D] text-sm">
+              <tbody className="divide-y divide-[var(--border-subtle)] text-sm">
                 {filteredOrders.map((order) => {
                   const due = getOrderDueInfo(order);
                   return (
-                    <tr key={order.id} className="hover:bg-[#182030]/60 transition-colors">
+                    <tr key={order.id} className="hover:bg-[var(--bg-surface-hover)]/60 transition-colors">
                       <td className="py-3.5 px-4 align-top">
-                        <div className="font-semibold text-[#F8FAFC]">{order.customerName}</div>
-                        <div className="text-xs text-[#94A3B8] mt-0.5 flex flex-wrap items-center gap-1.5">
+                        <div className="font-semibold text-[var(--text-primary)]">{order.customerName}</div>
+                        <div className="text-xs text-[var(--text-secondary)] mt-0.5 flex flex-wrap items-center gap-1.5">
                           <span className="font-mono text-sky-400">{order.invoiceNumber}</span>
                           <span aria-hidden="true">·</span>
                           <span className="capitalize">{order.division}</span>
@@ -807,17 +807,17 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                       </td>
 
                       <td className="py-3.5 px-4 align-top max-w-xs">
-                        <div className="text-xs text-[#F8FAFC] space-y-0.5">
+                        <div className="text-xs text-[var(--text-primary)] space-y-0.5">
                           {order.items.slice(0, 2).map((it, idx) => (
                             <div key={idx} className="truncate">
                               {it.name.replace(/\r?\n+/g, ' · ')}{' '}
-                              <span className="text-[#94A3B8] font-mono">
+                              <span className="text-[var(--text-secondary)] font-mono">
                                 ({it.qty} {it.unit})
                               </span>
                             </div>
                           ))}
                           {order.items.length > 2 && (
-                            <div className="text-[#94A3B8]">
+                            <div className="text-[var(--text-secondary)]">
                               +{order.items.length - 2} item lainnya
                             </div>
                           )}
@@ -825,7 +825,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                         {due.status !== 'paid' ? (
                           <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                             {due.dueDate && (
-                              <span className="text-[11px] text-[#94A3B8]">
+                              <span className="text-[11px] text-[var(--text-secondary)]">
                                 Tenggat: {formatDateID(due.dueDate)}
                               </span>
                             )}
@@ -844,7 +844,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                           </div>
                         ) : (
                           order.deadlineDate && (
-                            <div className="text-[11px] text-[#94A3B8] mt-1">
+                            <div className="text-[11px] text-[var(--text-secondary)] mt-1">
                               Deadline: {formatDateID(order.deadlineDate)}
                             </div>
                           )
@@ -874,7 +874,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                               )
                             )
                           }
-                          className="text-xs bg-[#0B0F17] border border-[#232C3D] rounded-lg px-2.5 py-1.5 text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                          className="text-xs bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded-lg px-2.5 py-1.5 text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                         >
                           {(['antrean', 'proses', 'selesai', 'diambil'] as ProductionStatus[]).map(
                             (st) => (
@@ -887,7 +887,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                       </td>
 
                       <td className="py-3.5 px-4 align-top text-right whitespace-nowrap">
-                        <div className="font-mono font-bold tabular-nums text-[#F8FAFC]">
+                        <div className="font-mono font-bold tabular-nums text-[var(--text-primary)]">
                           {formatRp(order.totalAmount)}
                         </div>
                         {order.totalHpp > 0 ? (
@@ -926,7 +926,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                         >
                           {PAYMENT_LABELS[order.paymentStatus]}
                         </div>
-                        <div className="text-xs font-mono tabular-nums text-[#94A3B8] mt-0.5">
+                        <div className="text-xs font-mono tabular-nums text-[var(--text-secondary)] mt-0.5">
                           Masuk {formatRp(order.paidAmount)}
                         </div>
                         {order.remainingAmount > 0 && (
@@ -968,7 +968,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                             type="button"
                             onClick={() => setInvoiceOrderId(order.id)}
                             title="Lihat & Cetak Nota"
-                            className="min-h-[36px] px-2.5 py-1.5 rounded-lg bg-[#0B0F17] hover:bg-[#1E293B] border border-[#232C3D] text-[#F8FAFC] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                            className="min-h-[36px] px-2.5 py-1.5 rounded-lg bg-[var(--bg-canvas)] hover:bg-[#1E293B] border border-[var(--border-subtle)] text-[var(--text-primary)] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                           >
                             <Printer className="w-3.5 h-3.5 text-sky-400" />
                             Nota
@@ -978,7 +978,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                             onClick={() => openEditForm(order)}
                             title="Ubah Nota & Desain"
                             aria-label="Ubah nota dan desain"
-                            className="min-h-[36px] min-w-[36px] rounded-lg hover:bg-[#232C3D] text-[#94A3B8] hover:text-white inline-flex items-center justify-center transition-colors cursor-pointer"
+                            className="min-h-[36px] min-w-[36px] rounded-lg hover:bg-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-white inline-flex items-center justify-center transition-colors cursor-pointer"
                           >
                             <Edit3 className="w-4 h-4" />
                           </button>
@@ -999,7 +999,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                               onClick={() => setConfirmDeleteId(order.id)}
                               title="Hapus Order"
                               aria-label="Hapus order"
-                              className="min-h-[36px] min-w-[36px] rounded-lg hover:bg-rose-500/15 text-[#94A3B8] hover:text-rose-400 inline-flex items-center justify-center transition-colors"
+                              className="min-h-[36px] min-w-[36px] rounded-lg hover:bg-rose-500/15 text-[var(--text-secondary)] hover:text-rose-400 inline-flex items-center justify-center transition-colors"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -1018,19 +1018,19 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
       {/* Create / Edit Order Modal */}
       {showForm && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
-          <div className="bg-[#121824] border border-[#232C3D] rounded-t-2xl sm:rounded-2xl w-full max-w-3xl max-h-[92vh] flex flex-col">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[#232C3D]">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-t-2xl sm:rounded-2xl w-full max-w-3xl max-h-[92vh] flex flex-col">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border-subtle)]">
               <div>
-                <h3 className="text-base font-bold text-[#F8FAFC]">
+                <h3 className="text-base font-bold text-[var(--text-primary)]">
                   {editingOrder ? `Edit Order ${editingOrder.invoiceNumber}` : 'Catat Order Baru'}
                 </h3>
-                <p className="text-xs text-[#94A3B8] mt-0.5 font-mono">{invoiceNumber}</p>
+                <p className="text-xs text-[var(--text-secondary)] mt-0.5 font-mono">{invoiceNumber}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowForm(false)}
                 aria-label="Tutup form"
-                className="min-h-[40px] min-w-[40px] rounded-lg hover:bg-[#182030] text-[#94A3B8] hover:text-white inline-flex items-center justify-center"
+                className="min-h-[40px] min-w-[40px] rounded-lg hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-white inline-flex items-center justify-center"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1040,7 +1040,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
               {/* Customer & Invoice Number */}
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
                     No. Invoice *
                   </label>
                   <input
@@ -1050,11 +1050,11 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                     value={invoiceNumber}
                     onChange={(e) => setInvoiceNumber(e.target.value)}
                     placeholder="INV001"
-                    className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono font-semibold text-sky-400 focus:outline-none focus:border-sky-500"
+                    className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm font-mono font-semibold text-sky-400 focus:outline-none focus:border-sky-500"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
                     Nama Pelanggan *
                   </label>
                   <input
@@ -1063,11 +1063,11 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="Contoh: Komunitas Motor / CV Jaya"
-                    className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                    className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
                     No. WhatsApp / Telp
                   </label>
                   <input
@@ -1075,27 +1075,27 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
                     placeholder="08xxxxxxxxxx"
-                    className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                    className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
                     Divisi Utama
                   </label>
                   <select
                     value={division}
                     onChange={(e) => setDivision(e.target.value as Division)}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                   >
                     <option value="sablon">Divisi Sablon</option>
                     <option value="percetakan">Divisi Percetakan</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
                     Tanggal Order
                   </label>
                   <input
@@ -1103,37 +1103,37 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                     required
                     value={orderDate}
                     onChange={(e) => setOrderDate(e.target.value)}
-                    className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                    className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
                     Jatuh Tempo Pelunasan / Estimasi Selesai
                   </label>
                   <input
                     type="date"
                     value={deadlineDate}
                     onChange={(e) => setDeadlineDate(e.target.value)}
-                    className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                    className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                   />
                 </div>
               </div>
 
               {/* Auto-Fill from Product Catalog */}
-              <div className="p-3.5 rounded-xl bg-[#0B0F17] border border-[#232C3D] space-y-2">
+              <div className="p-3.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] space-y-2">
                 <div className="flex items-center gap-2 text-xs font-semibold text-sky-400">
                   <PackagePlus className="w-4 h-4" />
                   <span>Tambahkan Otomatis dari Daftar Produk</span>
                 </div>
                 {products.length === 0 ? (
-                  <p className="text-xs text-[#94A3B8]">
+                  <p className="text-xs text-[var(--text-secondary)]">
                     Daftar produk masih kosong. Anda bisa mengisi manual di bawah atau menambah katalog di menu Produk & HPP.
                   </p>
                 ) : (
                   <select
                     value={selectedCatalogId}
                     onChange={(e) => handleAddFromCatalog(e.target.value)}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#121824] border border-[#232C3D] text-sm text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                   >
                     <option value="">— Pilih produk dari katalog (otomatis isi harga & HPP) —</option>
                     {products.map((p) => (
@@ -1150,10 +1150,10 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
               <div className="space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <label className="text-xs font-semibold text-[#F8FAFC]">
+                    <label className="text-xs font-semibold text-[var(--text-primary)]">
                       Rincian Item Pesanan &amp; Invoice
                     </label>
-                    <p className="text-[11px] text-[#94A3B8]">
+                    <p className="text-[11px] text-[var(--text-secondary)]">
                       Gunakan tombol ▲▼ untuk atur urutan atas/bawah, Split untuk pecah baris, atau isi Keterangan di bawah produk tertentu.
                     </p>
                   </div>
@@ -1171,10 +1171,10 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                   {items.map((item, idx) => (
                     <div
                       key={idx}
-                      className="p-3 rounded-xl bg-[#0B0F17] border border-[#232C3D] space-y-2.5"
+                      className="p-3 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] space-y-2.5"
                     >
                       {/* Row Header: Nomor + Move Up/Down + Split + Delete */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[#232C3D]/70">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[var(--border-subtle)]/70">
                         <span className="text-[11px] font-bold text-sky-400 font-mono">
                           Produk #{idx + 1}
                         </span>
@@ -1185,7 +1185,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                             onClick={() => moveItemRow(idx, 'up')}
                             title="Geser posisi ke atas"
                             aria-label="Geser ke atas"
-                            className="px-2 py-1 rounded-md border border-[#232C3D] bg-[#121824] hover:bg-[#1E293B] disabled:opacity-35 text-[11px] font-semibold text-[#CBD5E1] inline-flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
+                            className="px-2 py-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:bg-[#1E293B] disabled:opacity-35 text-[11px] font-semibold text-[#CBD5E1] inline-flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
                           >
                             <ArrowUp className="w-3 h-3" />
                             Atas
@@ -1196,7 +1196,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                             onClick={() => moveItemRow(idx, 'down')}
                             title="Geser posisi ke bawah"
                             aria-label="Geser ke bawah"
-                            className="px-2 py-1 rounded-md border border-[#232C3D] bg-[#121824] hover:bg-[#1E293B] disabled:opacity-35 text-[11px] font-semibold text-[#CBD5E1] inline-flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
+                            className="px-2 py-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:bg-[#1E293B] disabled:opacity-35 text-[11px] font-semibold text-[#CBD5E1] inline-flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
                           >
                             <ArrowDown className="w-3 h-3" />
                             Bawah
@@ -1216,7 +1216,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                               onClick={() => removeItemRow(idx)}
                               aria-label="Hapus baris"
                               title="Hapus baris"
-                              className="p-1.5 rounded-md hover:bg-rose-500/15 text-[#94A3B8] hover:text-rose-400 cursor-pointer"
+                              className="p-1.5 rounded-md hover:bg-rose-500/15 text-[var(--text-secondary)] hover:text-rose-400 cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -1227,8 +1227,8 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                       {/* Product Name (multiline supported) + Qty + Unit + Price + HPP */}
                       <div className="grid grid-cols-12 gap-2 items-start">
                         <div className="col-span-12 sm:col-span-4">
-                          <label className="block text-[11px] text-[#94A3B8] mb-1">
-                            Nama Produk / Item * <span className="text-[10px] text-[#64748B]">(Enter = baris baru)</span>
+                          <label className="block text-[11px] text-[var(--text-secondary)] mb-1">
+                            Nama Produk / Item * <span className="text-[10px] text-[var(--text-muted)]">(Enter = baris baru)</span>
                           </label>
                           <textarea
                             rows={2}
@@ -1237,55 +1237,55 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                             value={item.name}
                             onChange={(e) => updateItemField(idx, { name: e.target.value })}
                             placeholder="Kaos Combed 30s&#10;Sablon DTF Depan + Belakang"
-                            className="w-full px-2.5 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC] focus:outline-none focus:border-sky-500 resize-y leading-snug"
+                            className="w-full px-2.5 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-sky-500 resize-y leading-snug"
                           />
                         </div>
                         <div className="col-span-4 sm:col-span-2">
-                          <label className="block text-[11px] text-[#94A3B8] mb-1">Qty</label>
+                          <label className="block text-[11px] text-[var(--text-secondary)] mb-1">Qty</label>
                           <NumericInput
                             min={1}
                             emptyOnZero={false}
                             value={item.qty}
                             onChange={(val) => updateItemField(idx, { qty: val })}
                             placeholder="1"
-                            className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                            className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-mono text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                           />
                         </div>
                         <div className="col-span-4 sm:col-span-2">
-                          <label className="block text-[11px] text-[#94A3B8] mb-1">Satuan</label>
+                          <label className="block text-[11px] text-[var(--text-secondary)] mb-1">Satuan</label>
                           <input
                             type="text"
                             value={item.unit}
                             onChange={(e) => updateItemField(idx, { unit: e.target.value })}
                             placeholder="pcs"
-                            className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                            className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                           />
                         </div>
                         <div className="col-span-6 sm:col-span-2">
-                          <label className="block text-[11px] text-[#94A3B8] mb-1">Harga Jual (Rp)</label>
+                          <label className="block text-[11px] text-[var(--text-secondary)] mb-1">Harga Jual (Rp)</label>
                           <NumericInput
                             min={0}
                             value={item.price}
                             onChange={(val) => updateItemField(idx, { price: val })}
                             placeholder="0"
-                            className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                            className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-mono text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                           />
                         </div>
                         <div className="col-span-6 sm:col-span-2">
-                          <label className="block text-[11px] text-[#94A3B8] mb-1">HPP/Unit (Rp)</label>
+                          <label className="block text-[11px] text-[var(--text-secondary)] mb-1">HPP/Unit (Rp)</label>
                           <NumericInput
                             min={0}
                             value={item.hppUnit}
                             onChange={(val) => updateItemField(idx, { hppUnit: val })}
                             placeholder="0"
-                            className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs font-mono text-[#94A3B8] focus:outline-none focus:border-sky-500"
+                            className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-mono text-[var(--text-secondary)] focus:outline-none focus:border-sky-500"
                           />
                         </div>
                       </div>
 
                       {/* Product-specific description rendered below product name on Invoice */}
                       <div>
-                        <label className="block text-[11px] text-[#94A3B8] mb-1">
+                        <label className="block text-[11px] text-[var(--text-secondary)] mb-1">
                           Keterangan di Bawah Nama Produk (Opsional — tampil pada rincian Invoice)
                         </label>
                         <textarea
@@ -1294,7 +1294,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                           value={item.notes || ''}
                           onChange={(e) => updateItemField(idx, { notes: e.target.value })}
                           placeholder="Contoh: Warna hitam 24s, Size M:5 L:10, Sablon dada kiri & punggung"
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-[11px] text-[#CBD5E1] placeholder-[#64748B] focus:outline-none focus:border-sky-500 resize-y leading-snug"
+                          className="w-full px-2.5 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[11px] text-[#CBD5E1] placeholder-[var(--text-muted)] focus:outline-none focus:border-sky-500 resize-y leading-snug"
                         />
                       </div>
                     </div>
@@ -1305,7 +1305,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
               {/* Payment, DP & Summary */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
                     Diskon (Rp)
                   </label>
                   <NumericInput
@@ -1313,12 +1313,12 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                     value={discount}
                     onChange={(val) => setDiscount(val)}
                     placeholder="0"
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm font-mono text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                   />
                 </div>
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-xs font-medium text-[#94A3B8]">
+                    <label className="text-xs font-medium text-[var(--text-secondary)]">
                       DP / Dibayar Awal (Rp)
                     </label>
                     <button
@@ -1334,7 +1334,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                     value={paidAmount}
                     onChange={(val) => setPaidAmount(val)}
                     placeholder="0"
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm font-mono text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                   />
                   {paidAmount > formSummary.total && formSummary.total > 0 && (
                     <p className="text-[10px] text-amber-400 mt-1">
@@ -1343,13 +1343,13 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                   )}
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
                     Metode Pembayaran
                   </label>
                   <select
                     value={paymentMethod}
                     onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                   >
                     <option value="transfer">Transfer Bank</option>
                     <option value="tunai">Tunai</option>
@@ -1359,7 +1359,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+                <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
                   Catatan Produksi / Pesanan
                 </label>
                 <input
@@ -1367,12 +1367,12 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Contoh: Warna kaos hitam, sablon dada kiri & punggung A3"
-                  className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                  className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                 />
               </div>
 
               {/* Mockup Desain Kaos & Purchase Order Page 2 Section */}
-              <div className="rounded-xl bg-[#0B0F17] border border-[#232C3D] overflow-hidden">
+              <div className="rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] overflow-hidden">
                 <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 bg-[#0F1522]">
                   <label className="flex items-center gap-2.5 cursor-pointer select-none">
                     <input
@@ -1387,10 +1387,10 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                     />
                     <Shirt className="w-4 h-4 text-sky-400 shrink-0" />
                     <div>
-                      <div className="text-xs font-bold text-[#F8FAFC]">
+                      <div className="text-xs font-bold text-[var(--text-primary)]">
                         Mockup Desain Kaos &amp; Purchase Order (Halaman 2 setelah Invoice)
                       </div>
-                      <div className="text-[11px] text-[#94A3B8]">
+                      <div className="text-[11px] text-[var(--text-secondary)]">
                         Upload mockup kaos, catat bahan, warna kaos, ukuran desain &amp; rincian size XS–5XL
                       </div>
                     </div>
@@ -1404,7 +1404,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                       }
                       setShirtEditorOpen((v) => !v);
                     }}
-                    className="px-3 py-1.5 rounded-lg border border-[#232C3D] bg-[#121824] hover:bg-[#182030] text-xs font-semibold text-sky-400 inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] text-xs font-semibold text-sky-400 inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     {shirtEditorOpen ? (
                       <>
@@ -1421,14 +1421,14 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                 </div>
 
                 {shirtEditorOpen && (
-                  <div className="p-4 space-y-5 border-t border-[#232C3D]">
+                  <div className="p-4 space-y-5 border-t border-[var(--border-subtle)]">
                     {/* 1. Model Kaos & Warna Kaos Tak Terbatas */}
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs font-semibold text-[#F8FAFC]">
+                        <span className="text-xs font-semibold text-[var(--text-primary)]">
                           1. Pilih Model Tampilan Kaos &amp; Warna Kaos (Tak Terbatas)
                         </span>
-                        <div className="flex items-center gap-1 p-0.5 bg-[#121824] border border-[#232C3D] rounded-lg">
+                        <div className="flex items-center gap-1 p-0.5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg">
                           {(
                             [
                               { id: 'template_overlay', label: 'Tempel PNG ke Model Kaos' },
@@ -1442,7 +1442,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                               className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition-colors cursor-pointer ${
                                 shirtSpec.mockupDisplayMode === mode.id
                                   ? 'bg-sky-500 text-slate-950'
-                                  : 'text-[#94A3B8] hover:text-white'
+                                  : 'text-[var(--text-secondary)] hover:text-white'
                               }`}
                             >
                               {mode.label}
@@ -1453,7 +1453,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
 
                       {/* Garment Style Selector: Pendek, Panjang, Raglan, Oversize, Hoodie, Polo */}
                       <div>
-                        <label className="block text-[11px] font-medium text-[#94A3B8] mb-1.5">
+                        <label className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1.5">
                           Tampilan Model Pakaian
                         </label>
                         <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
@@ -1474,7 +1474,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                                 className={`min-h-[36px] px-2.5 py-1.5 rounded-lg border text-xs font-bold transition-colors cursor-pointer ${
                                   active
                                     ? 'bg-sky-500 border-sky-400 text-slate-950'
-                                    : 'bg-[#121824] border-[#232C3D] text-[#CBD5E1] hover:border-sky-500/50 hover:text-white'
+                                    : 'bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[#CBD5E1] hover:border-sky-500/50 hover:text-white'
                                 }`}
                               >
                                 {opt.label}
@@ -1486,8 +1486,8 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
 
                       {/* Unlimited Shirt Color Picker + Hex + Raglan Sleeve Color */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div className="p-3 rounded-xl bg-[#121824] border border-[#232C3D] space-y-2">
-                          <label className="block text-[11px] font-medium text-[#94A3B8]">
+                        <div className="p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-2">
+                          <label className="block text-[11px] font-medium text-[var(--text-secondary)]">
                             Warna Kaos Custom (Bebas Pilih / Kode Hex)
                           </label>
                           <div className="flex items-center gap-2">
@@ -1502,7 +1502,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                                 updateShirtSpecField('shirtColorHex', e.target.value.toUpperCase())
                               }
                               title="Pilih warna kaos custom tak terbatas"
-                              className="w-11 h-[38px] rounded bg-[#0B0F17] border border-[#232C3D] cursor-pointer p-0.5 shrink-0"
+                              className="w-11 h-[38px] rounded bg-[var(--bg-canvas)] border border-[var(--border-subtle)] cursor-pointer p-0.5 shrink-0"
                             />
                             <input
                               type="text"
@@ -1513,7 +1513,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                                 updateShirtSpecField('shirtColorHex', val);
                               }}
                               placeholder="#1E293B"
-                              className="w-24 min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-xs font-mono uppercase text-[#F8FAFC]"
+                              className="w-24 min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-xs font-mono uppercase text-[var(--text-primary)]"
                             />
                             <input
                               type="text"
@@ -1521,7 +1521,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                               value={shirtSpec.shirtColor}
                               onChange={(e) => updateShirtSpecField('shirtColor', e.target.value)}
                               placeholder="Nama warna (mis. Sage Green)"
-                              className="flex-1 min-w-0 min-h-[38px] px-3 py-1.5 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-xs text-[#F8FAFC]"
+                              className="flex-1 min-w-0 min-h-[38px] px-3 py-1.5 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
                             />
                           </div>
                           <div className="flex flex-wrap items-center gap-1.5">
@@ -1537,7 +1537,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                                     shirtColorHex: preset.hex,
                                   }))
                                 }
-                                className="px-2 py-0.5 rounded border border-[#232C3D] bg-[#0B0F17] hover:border-sky-500 text-[10px] text-[#CBD5E1] inline-flex items-center gap-1 cursor-pointer"
+                                className="px-2 py-0.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-sky-500 text-[10px] text-[#CBD5E1] inline-flex items-center gap-1 cursor-pointer"
                               >
                                 <span
                                   className="w-2.5 h-2.5 rounded-sm border border-slate-500"
@@ -1549,10 +1549,10 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                           </div>
                         </div>
 
-                        <div className="p-3 rounded-xl bg-[#121824] border border-[#232C3D] space-y-2.5">
+                        <div className="p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-2.5">
                           {(shirtSpec.garmentStyle || 'pendek') === 'raglan' && (
                             <div>
-                              <label className="block text-[11px] font-medium text-[#94A3B8] mb-1">
+                              <label className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
                                 Warna Lengan Raglan Custom
                               </label>
                               <div className="flex items-center gap-2">
@@ -1569,7 +1569,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                                       e.target.value.toUpperCase()
                                     )
                                   }
-                                  className="w-10 h-[36px] rounded bg-[#0B0F17] border border-[#232C3D] cursor-pointer p-0.5 shrink-0"
+                                  className="w-10 h-[36px] rounded bg-[var(--bg-canvas)] border border-[var(--border-subtle)] cursor-pointer p-0.5 shrink-0"
                                 />
                                 <input
                                   type="text"
@@ -1579,9 +1579,9 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                                     updateShirtSpecField('sleeveColorHex', e.target.value)
                                   }
                                   placeholder="#1E293B"
-                                  className="w-24 min-h-[36px] px-2.5 py-1 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-xs font-mono uppercase text-[#F8FAFC]"
+                                  className="w-24 min-h-[36px] px-2.5 py-1 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-xs font-mono uppercase text-[var(--text-primary)]"
                                 />
-                                <span className="text-[11px] text-[#94A3B8]">
+                                <span className="text-[11px] text-[var(--text-secondary)]">
                                   Kombinasi lengan &amp; kerah raglan
                                 </span>
                               </div>
@@ -1589,7 +1589,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                           )}
 
                           <div>
-                            <label className="block text-[11px] font-medium text-[#94A3B8] mb-1">
+                            <label className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
                               Pola Potongan (Untuk Tabel PO)
                             </label>
                             <div className="flex flex-wrap gap-1.5">
@@ -1601,7 +1601,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                                   className={`px-2.5 py-1 rounded-lg border text-[11px] font-bold cursor-pointer ${
                                     shirtSpec.pola === p
                                       ? 'bg-sky-500 border-sky-400 text-slate-950'
-                                      : 'bg-[#0B0F17] border-[#232C3D] text-[#94A3B8] hover:text-white'
+                                      : 'bg-[var(--bg-canvas)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-white'
                                   }`}
                                 >
                                   {p}
@@ -1617,10 +1617,10 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <span className="text-xs font-semibold text-[#F8FAFC]">
+                          <span className="text-xs font-semibold text-[var(--text-primary)]">
                             2. Upload Desain PNG &amp; Atur Posisi Custom pada Kaos
                           </span>
-                          <p className="text-[11px] text-[#94A3B8]">
+                          <p className="text-[11px] text-[var(--text-secondary)]">
                             Hanya menerima format <strong className="text-sky-400">.PNG</strong> (latar transparan). Geser desain langsung di atas kaos atau gunakan slider di bawah.
                           </p>
                         </div>
@@ -1666,10 +1666,10 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                           return (
                             <div
                               key={panel.side}
-                              className="p-3 rounded-xl bg-[#121824] border border-[#232C3D] space-y-2.5"
+                              className="p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-2.5"
                             >
                               <div className="flex items-center justify-between">
-                                <span className="text-xs font-bold text-[#F8FAFC]">
+                                <span className="text-xs font-bold text-[var(--text-primary)]">
                                   {panel.title}
                                 </span>
                                 {panel.dataUrl && (
@@ -1720,7 +1720,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                               </div>
 
                               {/* PNG-Only Upload Button */}
-                              <label className="w-full min-h-[36px] px-3 py-1.5 rounded-lg bg-[#0B0F17] hover:bg-[#182030] border border-[#232C3D] text-xs font-semibold text-[#F8FAFC] inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                              <label className="w-full min-h-[36px] px-3 py-1.5 rounded-lg bg-[var(--bg-canvas)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-primary)] inline-flex items-center justify-center gap-1.5 cursor-pointer">
                                 <Upload className="w-3.5 h-3.5 text-sky-400" />
                                 <span>
                                   {uploadingMockupSide === panel.side
@@ -1739,9 +1739,9 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
 
                               {/* Custom Positioning Controls (for template_overlay mode) */}
                               {shirtSpec.mockupDisplayMode === 'template_overlay' && (
-                                <div className="p-2.5 rounded-lg bg-[#0B0F17] border border-[#232C3D] space-y-2">
+                                <div className="p-2.5 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] space-y-2">
                                   <div className="flex flex-wrap items-center justify-between gap-1">
-                                    <span className="text-[10px] font-semibold text-[#94A3B8] uppercase tracking-wider">
+                                    <span className="text-[10px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">
                                       Posisi &amp; Ukuran PNG
                                     </span>
                                     <button
@@ -1760,7 +1760,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                                         key={preset.label}
                                         type="button"
                                         onClick={() => updatePlacement({ ...preset.val })}
-                                        className="px-2 py-0.5 rounded border border-[#232C3D] bg-[#121824] hover:border-sky-500 text-[10px] font-medium text-[#CBD5E1] cursor-pointer"
+                                        className="px-2 py-0.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-sky-500 text-[10px] font-medium text-[#CBD5E1] cursor-pointer"
                                       >
                                         {preset.label}
                                       </button>
@@ -1769,9 +1769,9 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
 
                                   <div className="grid grid-cols-3 gap-2 pt-0.5">
                                     <div>
-                                      <div className="flex justify-between text-[10px] text-[#94A3B8]">
+                                      <div className="flex justify-between text-[10px] text-[var(--text-secondary)]">
                                         <span>X</span>
-                                        <span className="font-mono text-[#F8FAFC]">
+                                        <span className="font-mono text-[var(--text-primary)]">
                                           {panel.placement.x}%
                                         </span>
                                       </div>
@@ -1790,9 +1790,9 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                                       />
                                     </div>
                                     <div>
-                                      <div className="flex justify-between text-[10px] text-[#94A3B8]">
+                                      <div className="flex justify-between text-[10px] text-[var(--text-secondary)]">
                                         <span>Y</span>
-                                        <span className="font-mono text-[#F8FAFC]">
+                                        <span className="font-mono text-[var(--text-primary)]">
                                           {panel.placement.y}%
                                         </span>
                                       </div>
@@ -1811,9 +1811,9 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                                       />
                                     </div>
                                     <div>
-                                      <div className="flex justify-between text-[10px] text-[#94A3B8]">
+                                      <div className="flex justify-between text-[10px] text-[var(--text-secondary)]">
                                         <span>Skala</span>
-                                        <span className="font-mono text-[#F8FAFC]">
+                                        <span className="font-mono text-[var(--text-primary)]">
                                           {panel.placement.scale}%
                                         </span>
                                       </div>
@@ -1841,13 +1841,13 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                     </div>
 
                     {/* 3. Dynamic Sablon Colors + Material & Ink */}
-                    <div className="p-3 rounded-xl bg-[#121824] border border-[#232C3D] space-y-2.5">
+                    <div className="p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-2.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <span className="text-xs font-semibold text-[#F8FAFC]">
+                          <span className="text-xs font-semibold text-[var(--text-primary)]">
                             3. Warna Sablon dalam Desain ({shirtSpec.swatchColors.length} Warna)
                           </span>
-                          <p className="text-[11px] text-[#94A3B8]">
+                          <p className="text-[11px] text-[var(--text-secondary)]">
                             Tambahkan kotak warna sablon sesuai jumlah warna pada desain Anda (maks. 20 warna).
                           </p>
                         </div>
@@ -1872,7 +1872,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                         {shirtSpec.swatchColors.map((hex, idx) => (
                           <div
                             key={idx}
-                            className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#0B0F17] border border-[#232C3D]"
+                            className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)]"
                           >
                             <input
                               type="color"
@@ -1898,7 +1898,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                                   )
                                 }
                                 title="Hapus warna ini"
-                                className="p-0.5 rounded hover:bg-rose-500/20 text-[#64748B] hover:text-rose-400 cursor-pointer"
+                                className="p-0.5 rounded hover:bg-rose-500/20 text-[var(--text-muted)] hover:text-rose-400 cursor-pointer"
                               >
                                 <X className="w-3 h-3" />
                               </button>
@@ -1911,7 +1911,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                     {/* Shirt Material, Order Title, Ink */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div>
-                        <label className="block text-[11px] font-medium text-[#94A3B8] mb-1">
+                        <label className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
                           Nama Order / Event
                         </label>
                         <input
@@ -1920,11 +1920,11 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                           value={shirtSpec.orderTitle}
                           onChange={(e) => updateShirtSpecField('orderTitle', e.target.value)}
                           placeholder="Contoh: GATHERING PT MEGA"
-                          className="w-full min-h-[38px] px-3 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC]"
+                          className="w-full min-h-[38px] px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-medium text-[#94A3B8] mb-1">
+                        <label className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
                           Bahan Kaos (Material)
                         </label>
                         <input
@@ -1933,11 +1933,11 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                           value={shirtSpec.material}
                           onChange={(e) => updateShirtSpecField('material', e.target.value)}
                           placeholder="Contoh: COMBED 30S"
-                          className="w-full min-h-[38px] px-3 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC]"
+                          className="w-full min-h-[38px] px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-medium text-[#94A3B8] mb-1">
+                        <label className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
                           Jenis Tinta Sablon (Ink)
                         </label>
                         <input
@@ -1946,7 +1946,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                           value={shirtSpec.inkType}
                           onChange={(e) => updateShirtSpecField('inkType', e.target.value)}
                           placeholder="Contoh: PLASTISOL / DTF"
-                          className="w-full min-h-[38px] px-3 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC]"
+                          className="w-full min-h-[38px] px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
                         />
                       </div>
                     </div>
@@ -1954,7 +1954,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                     {/* Design Dimensions & Sablon / Sewing / Finishing Notes */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[11px] font-medium text-[#94A3B8] mb-1">
+                        <label className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
                           Ukuran Desain Depan
                         </label>
                         <input
@@ -1965,11 +1965,11 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                             updateShirtSpecField('frontDesignSize', e.target.value)
                           }
                           placeholder="Contoh: 28 x 35 cm (A3)"
-                          className="w-full min-h-[38px] px-3 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC]"
+                          className="w-full min-h-[38px] px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-medium text-[#94A3B8] mb-1">
+                        <label className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
                           Ukuran Desain Belakang
                         </label>
                         <input
@@ -1980,14 +1980,14 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                             updateShirtSpecField('backDesignSize', e.target.value)
                           }
                           placeholder="Contoh: 28 x 38 cm"
-                          className="w-full min-h-[38px] px-3 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC]"
+                          className="w-full min-h-[38px] px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div className="sm:col-span-1">
-                        <label className="block text-[11px] font-medium text-[#94A3B8] mb-1">
+                        <label className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
                           Keterangan Sablon
                         </label>
                         <textarea
@@ -1996,11 +1996,11 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                           value={shirtSpec.sablonNotes}
                           onChange={(e) => updateShirtSpecField('sablonNotes', e.target.value)}
                           placeholder="Contoh: Dada kiri logo 9cm&#10;Punggung full warna putih"
-                          className="w-full px-3 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC]"
+                          className="w-full px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-medium text-[#94A3B8] mb-1">
+                        <label className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
                           Keterangan Jahit
                         </label>
                         <textarea
@@ -2009,11 +2009,11 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                           value={shirtSpec.sewingNotes}
                           onChange={(e) => updateShirtSpecField('sewingNotes', e.target.value)}
                           placeholder="Contoh: Jahit rantai pundak"
-                          className="w-full px-3 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC]"
+                          className="w-full px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-medium text-[#94A3B8] mb-1">
+                        <label className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
                           Finishing
                         </label>
                         <textarea
@@ -2022,7 +2022,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                           value={shirtSpec.finishingNotes}
                           onChange={(e) => updateShirtSpecField('finishingNotes', e.target.value)}
                           placeholder="Contoh: PRESS DOFF"
-                          className="w-full px-3 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs text-[#F8FAFC]"
+                          className="w-full px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)]"
                         />
                       </div>
                     </div>
@@ -2030,7 +2030,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                     {/* Size Matrix Table */}
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs font-semibold text-[#F8FAFC]">
+                        <span className="text-xs font-semibold text-[var(--text-primary)]">
                           2. Rincian Ukuran &amp; Jumlah Kaos (Total:{' '}
                           <span className="font-mono text-sky-400">
                             {shirtSizeTotals.grandTotal} pcs
@@ -2048,10 +2048,10 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                         )}
                       </div>
 
-                      <div className="overflow-x-auto rounded-lg border border-[#232C3D]">
+                      <div className="overflow-x-auto rounded-lg border border-[var(--border-subtle)]">
                         <table className="w-full text-center border-collapse text-xs">
                           <thead>
-                            <tr className="bg-[#121824] text-[#94A3B8] border-b border-[#232C3D]">
+                            <tr className="bg-[var(--bg-surface)] text-[var(--text-secondary)] border-b border-[var(--border-subtle)]">
                               <th className="py-1.5 px-2 text-left">Size</th>
                               <th className="py-1.5 px-2">Pendek</th>
                               <th className="py-1.5 px-2">Panjang</th>
@@ -2059,10 +2059,10 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                               <th className="py-1.5 px-2">Oversize</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-[#232C3D] bg-[#0B0F17]">
+                          <tbody className="divide-y divide-[var(--border-subtle)] bg-[var(--bg-canvas)]">
                             {shirtSpec.sizeMatrix.map((row) => (
                               <tr key={row.size}>
-                                <td className="py-1 px-2 text-left font-bold text-[#F8FAFC]">
+                                <td className="py-1 px-2 text-left font-bold text-[var(--text-primary)]">
                                   {row.size}
                                 </td>
                                 {(['pendek', 'panjang', 'tigaPerempat', 'oversize'] as const).map(
@@ -2075,14 +2075,14 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                                         onChange={(val) =>
                                           updateShirtSizeCell(row.size, col, val)
                                         }
-                                        className="w-14 sm:w-16 px-1.5 py-1 text-center rounded bg-[#121824] border border-[#232C3D] text-xs font-mono tabular-nums text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                                        className="w-14 sm:w-16 px-1.5 py-1 text-center rounded bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-mono tabular-nums text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                                       />
                                     </td>
                                   )
                                 )}
                               </tr>
                             ))}
-                            <tr className="bg-[#121824] font-bold text-amber-400 tabular-nums">
+                            <tr className="bg-[var(--bg-surface)] font-bold text-amber-400 tabular-nums">
                               <td className="py-1.5 px-2 text-left">Total</td>
                               <td className="py-1.5 px-2">{shirtSizeTotals.pendek}</td>
                               <td className="py-1.5 px-2">{shirtSizeTotals.panjang}</td>
@@ -2098,20 +2098,20 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
               </div>
 
               {/* Optional Borongan & Other Cost for Riwayat HPP + Cash Sync */}
-              <div className="p-4 rounded-xl bg-[#0B0F17] border border-[#232C3D] space-y-3">
+              <div className="p-4 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <div className="text-xs font-bold text-[#F8FAFC]">
+                    <div className="text-xs font-bold text-[var(--text-primary)]">
                       Potongan Gaji Borongan &amp; Biaya Lain-Lain (Riwayat HPP)
                     </div>
-                    <div className="text-[11px] text-[#94A3B8]">
+                    <div className="text-[11px] text-[var(--text-secondary)]">
                       Jika HPP atau biaya produksi diisi, order otomatis masuk ke Riwayat HPP (Laba Kotor &amp; Laba Bersih).
                     </div>
                   </div>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-medium text-[#94A3B8] mb-1">
+                    <label className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
                       Gaji Borongan Order (Rp)
                     </label>
                     <NumericInput
@@ -2119,11 +2119,11 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                       value={boronganCost}
                       onChange={(val) => setBoronganCost(val)}
                       placeholder="0"
-                      className="w-full min-h-[40px] px-3 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                      className="w-full min-h-[40px] px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-mono text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-medium text-[#94A3B8] mb-1">
+                    <label className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
                       Biaya Lain-Lain Order (Rp)
                     </label>
                     <NumericInput
@@ -2131,7 +2131,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                       value={otherCost}
                       onChange={(val) => setOtherCost(val)}
                       placeholder="0"
-                      className="w-full min-h-[40px] px-3 py-1.5 rounded-lg bg-[#121824] border border-[#232C3D] text-xs font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                      className="w-full min-h-[40px] px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-mono text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                     />
                   </div>
                 </div>
@@ -2149,7 +2149,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
               </div>
 
               {!editingOrder ? (
-                <label className="flex items-center gap-2.5 text-xs text-[#F8FAFC] cursor-pointer select-none">
+                <label className="flex items-center gap-2.5 text-xs text-[var(--text-primary)] cursor-pointer select-none">
                   <input
                     type="checkbox"
                     checked={autoLogCash}
@@ -2175,36 +2175,36 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
               )}
 
               {/* Live Totals Preview */}
-              <div className="p-4 rounded-xl bg-[#0B0F17] border border-[#232C3D] space-y-2.5">
+              <div className="p-4 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] space-y-2.5">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div>
-                    <div className="text-[11px] text-[#94A3B8]">Total Tagihan</div>
-                    <div className="text-sm font-mono font-bold tabular-nums text-[#F8FAFC] mt-0.5">
+                    <div className="text-[11px] text-[var(--text-secondary)]">Total Tagihan</div>
+                    <div className="text-sm font-mono font-bold tabular-nums text-[var(--text-primary)] mt-0.5">
                       {formatRp(formSummary.total)}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[11px] text-[#94A3B8]">Sisa Pelunasan</div>
+                    <div className="text-[11px] text-[var(--text-secondary)]">Sisa Pelunasan</div>
                     <div className="text-sm font-mono font-bold tabular-nums text-amber-400 mt-0.5">
                       {formatRp(formSummary.remaining)}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[11px] text-[#94A3B8]">Total HPP</div>
-                    <div className="text-sm font-mono font-semibold tabular-nums text-[#94A3B8] mt-0.5">
+                    <div className="text-[11px] text-[var(--text-secondary)]">Total HPP</div>
+                    <div className="text-sm font-mono font-semibold tabular-nums text-[var(--text-secondary)] mt-0.5">
                       {formatRp(formSummary.totalHpp)}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[11px] text-[#94A3B8]">Estimasi Laba Kotor</div>
+                    <div className="text-[11px] text-[var(--text-secondary)]">Estimasi Laba Kotor</div>
                     <div className="text-sm font-mono font-bold tabular-nums text-emerald-400 mt-0.5">
                       {formatRp(formSummary.estProfit)}
                     </div>
                   </div>
                 </div>
                 {(boronganCost > 0 || otherCost > 0) && (
-                  <div className="pt-2 border-t border-[#232C3D] flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="text-[#94A3B8]">
+                  <div className="pt-2 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="text-[var(--text-secondary)]">
                       Estimasi Laba Bersih Riwayat HPP (setelah Borongan {formatRp(boronganCost)} &amp; Lain {formatRp(otherCost)}):
                     </span>
                     <span
@@ -2242,7 +2242,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                     setShowForm(false);
                     setReopenInvoiceAfterEdit(false);
                   }}
-                  className="min-h-[42px] px-4 py-2 rounded-lg border border-[#232C3D] text-xs font-semibold text-[#94A3B8] hover:text-white cursor-pointer"
+                  className="min-h-[42px] px-4 py-2 rounded-lg border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-secondary)] hover:text-white cursor-pointer"
                 >
                   Batal
                 </button>
@@ -2271,31 +2271,31 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
       {/* Settlement / Add Payment Modal */}
       {payModalOrder && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#121824] border border-[#232C3D] rounded-2xl w-full max-w-md p-5 space-y-4">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl w-full max-w-md p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-[#F8FAFC]">Catat Pelunasan / Cicilan</h3>
+              <h3 className="text-base font-bold text-[var(--text-primary)]">Catat Pelunasan / Cicilan</h3>
               <button
                 type="button"
                 onClick={() => setPayModalOrder(null)}
-                className="p-1.5 rounded-lg hover:bg-[#182030] text-[#94A3B8] hover:text-white"
+                className="p-1.5 rounded-lg hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-white"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#0B0F17] border border-[#232C3D] space-y-1 text-xs">
-              <div className="font-semibold text-[#F8FAFC]">
+            <div className="p-3.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] space-y-1 text-xs">
+              <div className="font-semibold text-[var(--text-primary)]">
                 {payModalOrder.customerName} · {payModalOrder.invoiceNumber}
               </div>
-              <div className="flex justify-between text-[#94A3B8]">
+              <div className="flex justify-between text-[var(--text-secondary)]">
                 <span>Total Tagihan</span>
                 <span className="font-mono tabular-nums">{formatRp(payModalOrder.totalAmount)}</span>
               </div>
-              <div className="flex justify-between text-[#94A3B8]">
+              <div className="flex justify-between text-[var(--text-secondary)]">
                 <span>Sudah Masuk</span>
                 <span className="font-mono tabular-nums">{formatRp(payModalOrder.paidAmount)}</span>
               </div>
-              <div className="flex justify-between font-bold text-amber-400 pt-1 border-t border-[#232C3D]">
+              <div className="flex justify-between font-bold text-amber-400 pt-1 border-t border-[var(--border-subtle)]">
                 <span>Sisa Pelunasan</span>
                 <span className="font-mono tabular-nums">
                   {formatRp(payModalOrder.remainingAmount)}
@@ -2306,7 +2306,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
             <form onSubmit={handleConfirmPayment} className="space-y-3.5">
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs font-medium text-[#94A3B8]">Nominal Diterima (Rp)</label>
+                  <label className="text-xs font-medium text-[var(--text-secondary)]">Nominal Diterima (Rp)</label>
                   <button
                     type="button"
                     onClick={() => setAddedPayment(payModalOrder.remainingAmount)}
@@ -2321,17 +2321,17 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                   value={addedPayment}
                   onChange={(val) => setAddedPayment(val)}
                   placeholder="0"
-                  className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-sky-500"
+                  className="w-full min-h-[42px] px-3.5 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm font-mono text-[var(--text-primary)] focus:outline-none focus:border-sky-500"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-1">Metode</label>
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">Metode</label>
                   <select
                     value={settleMethod}
                     onChange={(e) => setSettleMethod(e.target.value as PaymentMethod)}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC]"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)]"
                   >
                     <option value="transfer">Transfer</option>
                     <option value="tunai">Tunai</option>
@@ -2339,18 +2339,18 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-1">Tanggal</label>
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">Tanggal</label>
                   <input
                     type="date"
                     required
                     value={settleDate}
                     onChange={(e) => setSettleDate(e.target.value)}
-                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[#0B0F17] border border-[#232C3D] text-sm text-[#F8FAFC]"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)]"
                   />
                 </div>
               </div>
 
-              <label className="flex items-center gap-2 text-xs text-[#F8FAFC] cursor-pointer">
+              <label className="flex items-center gap-2 text-xs text-[var(--text-primary)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={settleAutoCash}
@@ -2371,7 +2371,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setPayModalOrder(null)}
-                  className="min-h-[42px] px-4 py-2 rounded-lg border border-[#232C3D] text-xs font-semibold text-[#94A3B8]"
+                  className="min-h-[42px] px-4 py-2 rounded-lg border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-secondary)]"
                 >
                   Batal
                 </button>

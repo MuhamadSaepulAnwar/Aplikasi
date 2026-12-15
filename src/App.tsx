@@ -13,9 +13,11 @@ import {
   X,
 } from 'lucide-react';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { ThemeProvider } from './context/ThemeContext';
 import { WorkspaceProvider, useWorkspace } from './context/WorkspaceContext';
 import { AuthScreen } from './components/AuthScreen';
 import { ShopLogo } from './components/ShopLogo';
+import { ThemeToggle } from './components/ThemeToggle';
 import { DashboardView } from './views/DashboardView';
 import { OrdersView } from './views/OrdersView';
 import { ProductsHppView } from './views/ProductsHppView';
@@ -52,8 +54,8 @@ const MainShell: React.FC = () => {
 
   if (!authReady) {
     return (
-      <div className="min-h-screen bg-[#0B0F17] flex items-center justify-center">
-        <div className="w-8 h-8 rounded-full border-2 border-[#232C3D] border-t-sky-500 animate-spin" />
+      <div className="min-h-screen bg-[var(--bg-canvas)] flex items-center justify-center">
+        <div className="w-8 h-8 rounded-full border-2 border-[var(--border-subtle)] border-t-sky-500 animate-spin" />
       </div>
     );
   }
@@ -97,18 +99,18 @@ const MainShell: React.FC = () => {
   const accentColor = shopProfile.accentColor || '#0EA5E9';
 
   return (
-    <div className="min-h-screen bg-[#0B0F17] text-[#F8FAFC] flex">
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] flex">
       {/* Desktop Fixed Sidebar (256px) */}
-      <aside className="no-print hidden lg:flex lg:flex-col w-64 shrink-0 bg-[#121824] border-r border-[#232C3D] fixed inset-y-0 left-0 z-30">
+      <aside className="no-print hidden lg:flex lg:flex-col w-64 shrink-0 bg-[var(--bg-surface)] border-r border-[var(--border-subtle)] fixed inset-y-0 left-0 z-30">
         {/* White-Label Brand Lockup */}
-        <div className="h-16 px-5 border-b border-[#232C3D] flex items-center gap-3">
+        <div className="h-16 px-5 border-b border-[var(--border-subtle)] flex items-center gap-3">
           <ShopLogo
             logoDataUrl={shopProfile.logoDataUrl}
             shopName={shopProfile.shopName}
             accentColor={accentColor}
             size="sm"
           />
-          <span className="font-bold text-sm tracking-tight text-[#F8FAFC] truncate">
+          <span className="font-bold text-sm tracking-tight text-[var(--text-primary)] truncate">
             {shopProfile.shopName}
           </span>
         </div>
@@ -125,13 +127,13 @@ const MainShell: React.FC = () => {
                 onClick={() => handleNavigate(item.id)}
                 className={`w-full min-h-[42px] px-3.5 py-2 rounded-lg text-sm font-medium flex items-center justify-between gap-3 transition-colors cursor-pointer whitespace-nowrap ${
                   isActive
-                    ? 'bg-[#182030] text-[#F8FAFC] font-semibold'
-                    : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#182030]/50'
+                    ? 'bg-[var(--bg-surface-hover)] text-[var(--text-primary)] font-semibold'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]/50'
                 }`}
               >
                 <span className="flex items-center gap-3 min-w-0">
                   <Icon
-                    className={`w-4 h-4 shrink-0 ${isActive ? 'text-sky-400' : 'text-[#64748B]'}`}
+                    className={`w-4 h-4 shrink-0 ${isActive ? 'text-sky-400' : 'text-[var(--text-muted)]'}`}
                   />
                   <span className="truncate">{item.label}</span>
                 </span>
@@ -159,41 +161,44 @@ const MainShell: React.FC = () => {
         </nav>
 
         {/* Bottom Account Info */}
-        <div className="p-4 border-t border-[#232C3D] text-xs">
-          <div className="font-semibold text-[#F8FAFC] truncate">
+        <div className="p-4 border-t border-[var(--border-subtle)] text-xs">
+          <div className="font-semibold text-[var(--text-primary)] truncate">
             {shopProfile.ownerName || user.displayName || 'Pemilik Usaha'}
           </div>
-          <div className="text-[#64748B] truncate mt-0.5">{user.email}</div>
+          <div className="text-[var(--text-muted)] truncate mt-0.5">{user.email}</div>
         </div>
       </aside>
 
       {/* Main Content Shell */}
       <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
         {/* Desktop Top Header (Clean Single-Row Contract) */}
-        <header className="no-print hidden lg:flex h-16 px-8 border-b border-[#232C3D] bg-[#0B0F17]/95 backdrop-blur-md sticky top-0 z-20 items-center justify-between gap-8">
+        <header className="no-print hidden lg:flex h-16 px-8 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/95 backdrop-blur-md sticky top-0 z-20 items-center justify-between gap-8">
           <div className="flex items-center gap-2 text-sm min-w-0">
-            <span className="text-[#94A3B8] truncate">{shopProfile.shopName}</span>
+            <span className="text-[var(--text-secondary)] truncate">{shopProfile.shopName}</span>
             <span className="text-[#475569]" aria-hidden="true">
               /
             </span>
-            <span className="font-bold text-[#F8FAFC] whitespace-nowrap">
+            <span className="font-bold text-[var(--text-primary)] whitespace-nowrap">
               {currentNavMeta.label}
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={handleOpenQuickOrder}
-            className="min-h-[40px] px-4 py-2 rounded-lg text-slate-950 font-bold text-xs inline-flex items-center gap-2 transition-opacity hover:opacity-90 whitespace-nowrap shrink-0 cursor-pointer"
-            style={{ backgroundColor: accentColor }}
-          >
-            <Plus className="w-4 h-4" />
-            Order Baru
-          </button>
+          <div className="flex items-center gap-3 shrink-0">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={handleOpenQuickOrder}
+              className="min-h-[40px] px-4 py-2 rounded-lg text-slate-950 font-bold text-xs inline-flex items-center gap-2 transition-opacity hover:opacity-90 whitespace-nowrap shrink-0 cursor-pointer"
+              style={{ backgroundColor: accentColor }}
+            >
+              <Plus className="w-4 h-4" />
+              Order Baru
+            </button>
+          </div>
         </header>
 
         {/* Mobile Compact Top App Bar (52px) */}
-        <header className="no-print lg:hidden h-[52px] px-4 border-b border-[#232C3D] bg-[#121824]/95 backdrop-blur-md sticky top-0 z-30 flex items-center justify-between gap-3">
+        <header className="no-print lg:hidden h-[52px] px-4 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur-md sticky top-0 z-30 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <ShopLogo
               logoDataUrl={shopProfile.logoDataUrl}
@@ -201,20 +206,23 @@ const MainShell: React.FC = () => {
               accentColor={accentColor}
               size="sm"
             />
-            <span className="text-sm font-bold text-[#F8FAFC] truncate">
+            <span className="text-sm font-bold text-[var(--text-primary)] truncate">
               {activeTab === 'dashboard' ? shopProfile.shopName : currentNavMeta.label}
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={handleOpenQuickOrder}
-            className="min-h-[36px] px-3 py-1.5 rounded-lg text-slate-950 font-bold text-xs inline-flex items-center gap-1 whitespace-nowrap shrink-0"
-            style={{ backgroundColor: accentColor }}
-          >
-            <Plus className="w-3.5 h-3.5" />
-            Order
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <ThemeToggle compact />
+            <button
+              type="button"
+              onClick={handleOpenQuickOrder}
+              className="min-h-[36px] px-3 py-1.5 rounded-lg text-slate-950 font-bold text-xs inline-flex items-center gap-1 whitespace-nowrap shrink-0"
+              style={{ backgroundColor: accentColor }}
+            >
+              <Plus className="w-3.5 h-3.5" />
+              Order
+            </button>
+          </div>
         </header>
 
         {/* Viewport Workspace Content */}
@@ -253,7 +261,7 @@ const MainShell: React.FC = () => {
         </main>
 
         {/* Mobile Fixed Bottom Navigation Bar (5 Ergonomic Thumb Tabs) */}
-        <nav className="no-print lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#121824]/95 backdrop-blur-md border-t border-[#232C3D] pb-safe">
+        <nav className="no-print lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--bg-surface)]/95 backdrop-blur-md border-t border-[var(--border-subtle)] pb-safe">
           <div className="grid grid-cols-5 h-16 items-center">
             {(['dashboard', 'orders', 'products', 'cash'] as NavTab[]).map((tabId) => {
               const item = NAV_ITEMS.find((n) => n.id === tabId)!;
@@ -265,7 +273,7 @@ const MainShell: React.FC = () => {
                   type="button"
                   onClick={() => handleNavigate(tabId)}
                   className={`min-h-[44px] flex flex-col items-center justify-center gap-1 transition-colors ${
-                    isActive ? 'text-sky-400' : 'text-[#94A3B8]'
+                    isActive ? 'text-sky-400' : 'text-[var(--text-secondary)]'
                   }`}
                 >
                   <Icon className="w-5 h-5" />
@@ -282,7 +290,7 @@ const MainShell: React.FC = () => {
               className={`min-h-[44px] flex flex-col items-center justify-center gap-1 transition-colors ${
                 mobileMenuOpen || MOBILE_MORE_TABS.includes(activeTab)
                   ? 'text-sky-400'
-                  : 'text-[#94A3B8]'
+                  : 'text-[var(--text-secondary)]'
               }`}
             >
               <Menu className="w-5 h-5" />
@@ -298,17 +306,17 @@ const MainShell: React.FC = () => {
             onClick={() => setMobileMenuOpen(false)}
           >
             <div
-              className="w-full bg-[#121824] border-t border-[#232C3D] rounded-t-3xl p-5 pb-8 space-y-4"
+              className="w-full bg-[var(--bg-surface)] border-t border-[var(--border-subtle)] rounded-t-3xl p-5 pb-8 space-y-4"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="w-10 h-1.5 rounded-full bg-[#334155] mx-auto" />
               <div className="flex items-center justify-between">
-                <span className="text-sm font-bold text-[#F8FAFC]">Menu Operasional</span>
+                <span className="text-sm font-bold text-[var(--text-primary)]">Menu Operasional</span>
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="Tutup menu"
-                  className="min-h-[40px] min-w-[40px] rounded-lg hover:bg-[#182030] text-[#94A3B8] inline-flex items-center justify-center"
+                  className="min-h-[40px] min-w-[40px] rounded-lg hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] inline-flex items-center justify-center"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -325,8 +333,8 @@ const MainShell: React.FC = () => {
                       onClick={() => handleNavigate(tabId)}
                       className={`min-h-[56px] p-3.5 rounded-xl border text-left flex items-center gap-3 transition-colors ${
                         isActive
-                          ? 'bg-[#182030] border-sky-500/50 text-[#F8FAFC]'
-                          : 'bg-[#0B0F17] border-[#232C3D] text-[#94A3B8]'
+                          ? 'bg-[var(--bg-surface-hover)] border-sky-500/50 text-[var(--text-primary)]'
+                          : 'bg-[var(--bg-canvas)] border-[var(--border-subtle)] text-[var(--text-secondary)]'
                       }`}
                     >
                       <Icon className={`w-5 h-5 shrink-0 ${isActive ? 'text-sky-400' : ''}`} />
@@ -346,9 +354,11 @@ const MainShell: React.FC = () => {
 export default function App() {
   return (
     <ErrorBoundary>
-      <WorkspaceProvider>
-        <MainShell />
-      </WorkspaceProvider>
+      <ThemeProvider>
+        <WorkspaceProvider>
+          <MainShell />
+        </WorkspaceProvider>
+      </ThemeProvider>
     </ErrorBoundary>
   );
 }

@@ -19,8 +19,8 @@ export const ToastContainer: React.FC<{
         <div
           key={t.id}
           role="status"
-          className={`flex items-start gap-3 px-4 py-3 rounded-xl border bg-[#121824] shadow-xl text-sm ${
-            t.type === 'success' ? 'border-emerald-500/40 text-[#F8FAFC]' : 'border-rose-500/40 text-[#F8FAFC]'
+          className={`flex items-start gap-3 px-4 py-3 rounded-xl border bg-[var(--bg-surface)] shadow-xl text-sm ${
+            t.type === 'success' ? 'border-emerald-500/40 text-[var(--text-primary)]' : 'border-rose-500/40 text-[var(--text-primary)]'
           }`}
         >
           {t.type === 'success' ? (
@@ -33,7 +33,7 @@ export const ToastContainer: React.FC<{
             type="button"
             onClick={() => onDismiss(t.id)}
             aria-label="Tutup notifikasi"
-            className="text-[#94A3B8] hover:text-white transition-colors"
+            className="text-[var(--text-secondary)] hover:text-white transition-colors"
           >
             <X className="w-4 h-4" />
           </button>

@@ -213,16 +213,16 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ order, shop, onClose
     <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 overflow-y-auto">
       <div className="w-full max-w-4xl my-auto space-y-3">
         {/* Toolbar (hidden on print) */}
-        <div className="no-print bg-[#121824] border border-[#232C3D] rounded-xl px-4 py-3 space-y-2.5">
+        <div className="no-print bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl px-4 py-3 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-1 p-1 bg-[#0B0F17] border border-[#232C3D] rounded-lg">
+            <div className="flex items-center gap-1 p-1 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded-lg">
               <button
                 type="button"
                 onClick={() => setPrintMode('a4')}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                   printMode === 'a4'
                     ? 'bg-sky-500 text-slate-950'
-                    : 'text-[#94A3B8] hover:text-white'
+                    : 'text-[var(--text-secondary)] hover:text-white'
                 }`}
               >
                 Invoice A4
@@ -233,7 +233,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ order, shop, onClose
                 className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                   printMode === 'thermal'
                     ? 'bg-sky-500 text-slate-950'
-                    : 'text-[#94A3B8] hover:text-white'
+                    : 'text-[var(--text-secondary)] hover:text-white'
                 }`}
               >
                 Struk Thermal 80mm
@@ -255,7 +255,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ order, shop, onClose
               <button
                 type="button"
                 onClick={handleCopyWhatsApp}
-                className="min-h-[38px] px-3 py-1.5 rounded-lg border border-[#232C3D] bg-[#0B0F17] hover:bg-[#182030] text-xs font-semibold text-[#F8FAFC] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
+                className="min-h-[38px] px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-surface-hover)] text-xs font-semibold text-[var(--text-primary)] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
               >
                 {copied ? (
                   <>
@@ -316,7 +316,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ order, shop, onClose
                 type="button"
                 onClick={onClose}
                 aria-label="Tutup pratinjau invoice"
-                className="min-h-[38px] min-w-[38px] rounded-lg border border-[#232C3D] hover:bg-[#182030] text-[#94A3B8] hover:text-white inline-flex items-center justify-center transition-colors cursor-pointer"
+                className="min-h-[38px] min-w-[38px] rounded-lg border border-[var(--border-subtle)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-white inline-flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -324,7 +324,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ order, shop, onClose
           </div>
 
           {hasPage2 && (
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs bg-[#0B0F17] border border-[#232C3D] rounded-lg px-3 py-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded-lg px-3 py-2">
               <div className="flex items-center gap-2 text-[#CBD5E1]">
                 <Shirt className="w-3.5 h-3.5 text-sky-400 shrink-0" />
                 {printMode === 'a4' ? (
@@ -713,11 +713,11 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ order, shop, onClose
         {printMode === 'a4' && hasPage2 && order.shirtSpec && (
           <>
             <div className="no-print flex items-center gap-3 py-1">
-              <div className="flex-1 h-px bg-[#232C3D]" />
-              <span className="text-[11px] font-semibold text-[#94A3B8] whitespace-nowrap">
+              <div className="flex-1 h-px bg-[var(--border-subtle)]" />
+              <span className="text-[11px] font-semibold text-[var(--text-secondary)] whitespace-nowrap">
                 Halaman 2 · Purchase Order &amp; Mockup Desain Kaos
               </span>
-              <div className="flex-1 h-px bg-[#232C3D]" />
+              <div className="flex-1 h-px bg-[var(--border-subtle)]" />
             </div>
 
             <div

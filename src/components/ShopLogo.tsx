@@ -38,7 +38,7 @@ export const ShopLogo: React.FC<ShopLogoProps> = ({
     return (
       <div
         className={`${dim} shrink-0 overflow-hidden flex items-center justify-center border ${
-          lightSurface ? 'bg-white border-slate-200' : 'bg-[#0B0F17] border-[#232C3D]'
+          lightSurface ? 'bg-white border-slate-200' : 'bg-[var(--bg-canvas)] border-[var(--border-subtle)]'
         }`}
       >
         <img
