@@ -6,9 +6,20 @@ declare global {
   var _postgresPool: Pool | undefined;
 }
 
+function sanitizeDatabaseUrl(rawUrl: string): string {
+  try {
+    const parsed = new URL(rawUrl.trim().replace(/^['"]|['"]$/g, ''));
+    parsed.searchParams.delete('channel_binding');
+    return parsed.toString();
+  } catch {
+    return rawUrl;
+  }
+}
+
 export const createPool = () => {
   if (!global._postgresPool) {
-    const connectionString = process.env.DATABASE_URL;
+    const rawUrl = process.env.DATABASE_URL;
+    const connectionString = rawUrl ? sanitizeDatabaseUrl(rawUrl) : undefined;
     global._postgresPool = new Pool(
       connectionString
         ? {

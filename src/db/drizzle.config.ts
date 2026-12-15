@@ -3,7 +3,21 @@ import * as dotenv from 'dotenv';
 
 dotenv.config();
 
-const databaseUrl = process.env.DATABASE_URL;
+function sanitizeDatabaseUrl(rawUrl: string): string {
+  try {
+    const parsed = new URL(rawUrl.trim().replace(/^['"]|['"]$/g, ''));
+    parsed.searchParams.delete('channel_binding');
+    if (parsed.searchParams.get('sslmode') === 'require') {
+      parsed.searchParams.set('sslmode', 'no-verify');
+    }
+    return parsed.toString();
+  } catch {
+    return rawUrl;
+  }
+}
+
+const rawDatabaseUrl = process.env.DATABASE_URL;
+const databaseUrl = rawDatabaseUrl ? sanitizeDatabaseUrl(rawDatabaseUrl) : undefined;
 const sqlHost = process.env.SQL_HOST;
 const sqlDbName = process.env.SQL_DB_NAME;
 const user = process.env.SQL_ADMIN_USER || process.env.SQL_USER;
